@@ -24,14 +24,14 @@ const LOCAL=(()=>{
  function table(b){const v=new DataView(b.buffer,b.byteOffset),w=o=>v.getUint16(o,true),i=o=>v.getInt32(o,true),many=(o,n)=>Array.from({length:n},(_,k)=>w(o+2*k)),sides=[];
   for(const p of[0,1]){const o=p*0x50A,field=[];
    for(let s=0;s<6;s++){const q=o+0x1A4+s*0x88;if(!b[q+6]){field.push(null);continue}
-    field.push({cards:many(q,b[q+6]),energy:many(q+8,b[q+0x20]),tool:w(q+0x22),damage:w(q+0x2C),cond:b[q+0x2E],hp:i(0xAC0+4*(p*6+s)),played:w(q+0x30),gives:Array.from({length:b[q+0x20]},(_,k)=>i(0xAC0+48+4*((p*6+s)*12+k))).map(x=>[x&255,x>>8])})}
+    field.push({cards:many(q,b[q+6]),energy:many(q+8,b[q+0x20]),tool:w(q+0x22),damage:w(q+0x2C),cond:b[q+0x2E],hp:i(0xAC0+4*(p*6+s)),played:w(q+0x30),gives:Array.from({length:b[q+0x20]},(_,k)=>i(0xAC0+48+4*((p*6+s)*12+k))).map(x=>[x&255,x>>8]),off:i(0xAC0+624+4*(p*6+s))})}
    sides.push({deck:many(o,b[o+0x80]).reverse(),hand:many(o+0x82,b[o+0x102]),discard:many(o+0x104,b[o+0x194]),prizes:b[o+0x1A2],field,supporter:b[o+0x4D4],attached:b[o+0x4D5],retreated:b[o+0x4D6]})}
   return{sides,turn:i(0xA24),player:i(0xA1C),first:i(0xA20),stadium:w(0xA28),owner:b[0xA2C],winner:i(0xA30)}}
  const say=(k,a,c,card,on)=>{const x=C[card];switch(k){case 0:return'play '+name(card);case 1:return`evolve ${name(on)} into ${name(card)}`;case 2:return`attach ${name(card)} to ${name(on)}`;case 3:return'play '+name(card)+(on!=NONE?' on '+name(on):'');
   case 4:return'retreat for '+name(card);case 5:return`use ${name(card)}'s ${x?.powers[c]?.name||'power'}`;case 6:return'attack with '+(x?.attacks[a]?.name||'another attack');case 7:return`discard ${name(card)} from play`;case 8:return'use the Stadium'}return'end the turn'};
  function action(t,p,act){const k=act&255,a=act>>8&255,c=act>>16&255,s=t.sides[p],f=s.field,top=i=>i<6&&f[i]?f[i].cards.at(-1):NONE,card=k<4&&a<s.hand.length?s.hand[a]:k==4||k==5||k==7?top(a):k==6?top(0):NONE;
   const on=k==1||k==2||k==3&&card!=NONE&&C[card].stage==3?c:k==4||k==5||k==7?a:k==6?0:-1;let text=say(k,a,c,card,k<4&&on>=0?top(on):NONE);
-  if(on>=0&&[1,2,3,7].includes(k)&&[0,1,2,3,4,5].filter(i=>top(i)==top(on)).length>1)text+=on?` (Bench ${on})`:' (Active)';return{act,text,hand:k<4?a:-1,on}}
+  if(on>=0&&[1,2,3,4,5,7].includes(k)&&[0,1,2,3,4,5].filter(i=>name(top(i))==name(top(on))).length>1)text+=on?` (Bench ${on})`:' (Active)';return{act,text,hand:k<4?a:-1,on}}
  const TITLE=['Choose the Active Pokemon','Choose Pokemon for the Bench','How many cards to draw?','Choose the new Active Pokemon','Choose Energy','Switch with which Pokemon?',"Choose one of the rival's Benched Pokemon","Choose one of the rival's Pokemon",'Choose one of your Pokemon','Choose one of your Benched Pokemon','Choose from the deck','Choose from the discard pile','Choose from the hand','Where to put a damage counter?','Yes or no?','Choose a type','Choose an attack',"Choose from the rival's hand",'Choose an HP number','Choose a Prize card'];
  function option(words,t,h,v){const[p,kind,,,,other]=h,me=t.sides[p],they=t.sides[p^1],src=other?they:me,x={value:v},spot=()=>h[9]>=0&&h[9]<6&&(h[10]==0||h[10]==1)?t.sides[h[10]].field[h[9]]:null,card=pile=>{if(v>=0&&v<pile.length)x.card=pile[v],x.text=name(pile[v])};
   if(kind==0||kind==1)card(me.hand);else if(kind==12)card(src.hand);else if(kind==17)card(they.hand);else if(kind==10)card([...src.deck].reverse());else if(kind==11)card(src.discard);else if(kind==4){if(spot())card(spot().energy)}
@@ -77,7 +77,7 @@ const LOCAL=(()=>{
  const about=x=>({id:x.id,seed:x.setup.seed,decks:x.setup.decks,ais:x.setup.ai.map(a=>a.name),human:x.human,forced:x.forced.length});
  async function start(setup,forced,human){if(duel){const busy=!duel.waiting&&duel.done!='end';duel.done='stopped';duel.tell();duel=null;if(busy)await fresh()}duel=new Duel(setup,forced,human);return about(duel)}
  const calls={
-  '/cards':()=>C,'/setup':()=>({decks:DATA.decks.map(d=>d.name),ais:DATA.ais.map(({id,name})=>({id,name})),facts:DATA.facts,now:duel&&duel.done!='stopped'?[about(duel)]:[]}),
+  '/cards':()=>C,'/setup':()=>({decks:DATA.decks.map(d=>d.name),kinds:DATA.decks.map(d=>d.kind),ais:DATA.ais.map(({id,name})=>({id,name})),facts:DATA.facts,now:duel&&duel.done!='stopped'?[about(duel)]:[]}),
   '/items':async q=>{const x=duel,a=+q.get('from');if(!x||x.id!=q.get('id'))return{gone:true};if(x.items.length<=a+1&&!x.done&&!(x.waiting&&x.items.length>a&&!q.has('seen')))await new Promise(f=>{x.wake.push(f);setTimeout(f,2000)});return{items:x.items.slice(a,a+40),more:x.items.length>a+40,waiting:x.waiting,done:x.done}},
   '/new':d=>{const pick=i=>DATA.decks[/^\d+$/.test(i)&&+i<DATA.decks.length?+i:Math.floor(Math.random()*DATA.decks.length)],decks=d.decks.map(pick),ai=d.ais.map(x=>DATA.ais.find(a=>a.id==x)||DATA.ais[0]);return start({seed:(+d.seed>>>0)||1+Math.floor(Math.random()*4294967294),cards:decks.map(x=>x.cards),decks:decks.map(x=>x.name.toUpperCase()),ai,coach:DATA.ais[0].brain},[],[+(d.you===0),+(d.you===1)])},
   '/answer':d=>({ok:!!duel&&duel.id==d.id&&duel.answer(d.decision,d.picks)}),

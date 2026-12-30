@@ -1,6 +1,7 @@
 /* How an AI of the arena judges a position, and how it chooses inside card effects. See brain.h for its numbers. */
 #include "duel.h"
 #include "brain.h"
+#include "see.h"
 
 const int *gBrain, *gBrains[2];
 
@@ -280,6 +281,15 @@ static int crystal(const Duel *d, int p)
     return more > 0 ? each * least(more, 3) : more ? 0 : each / 3;
 }
 
+/* The Active Pokemon has the Energy to attack, but nothing it does gets through (Shedinja's Wonder Guard, Safeguard). The fifth number after CHAIN: points
+ * that this costs, so that another Pokemon gets a turn */
+static int wall(Duel *d, int p, const See *s)
+{
+    int no;
+    if (!gBrain[CHAIN + 5] || gBrain[CHAIN] || s->real[0][3] || !d->player[p ^ 1].field[0].cardCount || !d->player[p].field[0].cardCount) return 0;
+    return power(d, p, 0, &no) > 0 ? -gBrain[CHAIN + 5] : 0;
+}
+
 static int plan_points(const Duel *d, int p)
 {
     int b = gBrain == gBrains[1], i, a = 0, r;
@@ -313,7 +323,7 @@ int __wrap_Ai_ScorePosition(Duel *d, int p)
     if (gBrain[USE_JUDGE] < 0) {
         static See s;
         Net_See(d, p, &s);
-        return Net_Value(-1 - gBrain[USE_JUDGE], &s) + set_up(d, p) + plan_points(d, p) + crystal(d, p);
+        return Net_Value(-1 - gBrain[USE_JUDGE], &s) + set_up(d, p) + plan_points(d, p) + crystal(d, p) + wall(d, p, &s);
     }
     Brain_Facts(d, p, f);
     phase = Brain_Phase(d);

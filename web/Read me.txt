@@ -10,7 +10,7 @@ If it doesn't open well, use a new version of Chrome, Edge or Firefox.
 Card pictures come from the internet, unless there is a "cards" folder next to Play.html.
 
 HOW TO PLAY
-Pick your deck, the rival's deck and an AI. "True champion" is the strongest, "Original game, easy level" the gentlest.
+Pick your deck, the rival's deck and an AI. "Decks in use" switches kinds of decks, or single decks, on and off. "True champion" is the strongest, "Original game, easy level" the gentlest.
 On your turn, click a card with a blue edge or one of the moves on the right. You can take a move back at any time.
 "Show the champion's advice" shows what the AI would do in your place.
 The AI may think for a few seconds on its turn.

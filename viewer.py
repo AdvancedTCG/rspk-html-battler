@@ -10,6 +10,11 @@ PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
 FOLDER = HERE + "/engine/rspk"; NET = FOLDER + "/true.net"
 if os.path.exists(NET): duels.NETS[:] = [NET]
 G = duels.Game(HERE + "/engine/rspk"); G.decks = list({tuple(sorted(d["cards"])): d for d in reversed(G.decks)}.values())[::-1]
+def kinds():
+    """What kind of deck each one is, from the full list in engine/all.txt"""
+    known = {tuple(sorted(d["cards"])): d["source"] for d in G.read_decks(open(HERE + "/engine/all.txt", encoding="utf-8").read())}
+    return ["starter" if "starters" in d["source"] else {"limitless": "limitless", "themes": "theme", "starters": "starter"}.get(known.get(tuple(sorted(d["cards"]))), "more") for d in G.decks]
+KINDS = kinds()
 NONE = 0xFFFF; FACTS = len(duels.FACTS); STEPS = 14; STEP = 8; WHY = 20 + STEPS * STEP + 4 * (FACTS + 1)
 
 def cards():
@@ -56,6 +61,7 @@ def table(b):
     w = lambda o: struct.unpack_from("<H", b, o)[0]; many = lambda o, n: list(struct.unpack_from("<%dH" % n, b, o)); i32 = lambda o: struct.unpack_from("<i", b, o)[0]
     hp = struct.unpack_from("<12i", b, 0xAC0); sides = []
     gives = struct.unpack_from("<144i", b, 0xAC0 + 48) if len(b) >= 0xAC0 + 624 else None           # each attached Energy: how many it gives now, and which types
+    off = struct.unpack_from("<12i", b, 0xAC0 + 624) if len(b) >= 0xAC0 + 672 else None             # what turns its Powers off: 1 + the card, or -1
     for p in (0, 1):
         o = p * 0x50A; field = []
         for s in range(6):
@@ -63,6 +69,7 @@ def table(b):
             if not b[q + 6]: field.append(None); continue
             field.append(dict(cards=many(q, b[q + 6]), energy=many(q + 8, b[q + 0x20]), tool=w(q + 0x22), damage=w(q + 0x2C), cond=b[q + 0x2E], hp=hp[p * 6 + s], played=w(q + 0x30)))
             if gives: field[-1]["gives"] = [[v & 255, v >> 8] for v in gives[(p * 6 + s) * 12:][:b[q + 0x20]]]
+            if off and off[p * 6 + s]: field[-1]["off"] = off[p * 6 + s]
         sides.append(dict(deck=many(o, b[o + 0x80])[::-1], hand=many(o + 0x82, b[o + 0x102]), discard=many(o + 0x104, b[o + 0x194]), prizes=b[o + 0x1A2], field=field,
                           supporter=b[o + 0x4D4], attached=b[o + 0x4D5], retreated=b[o + 0x4D6]))
     return dict(sides=sides, turn=i32(0xA24), player=i32(0xA1C), first=i32(0xA20), stadium=w(0xA28), owner=b[0xA2C], winner=i32(0xA30))
@@ -85,7 +92,7 @@ def action(t, p, act):
     card = s["hand"][a] if k < 4 and a < len(s["hand"]) else top(a) if k in (4, 5, 7) else top(0) if k == 6 else NONE
     on = c if k in (1, 2) or (k == 3 and card != NONE and CARDS[card]["stage"] == 3) else a if k in (4, 5, 7) else 0 if k == 6 else -1
     text = step(struct.pack("<4B2H", k, a, c, 0, card, top(on) if k < 4 and on >= 0 else NONE), 0)
-    if on >= 0 and k in (1, 2, 3, 7) and sum(1 for i in range(6) if top(i) == top(on)) > 1: text += " (Active)" if on == 0 else " (Bench %d)" % on
+    if on >= 0 and k in (1, 2, 3, 4, 5, 7) and sum(1 for i in range(6) if name(top(i)) == name(top(on))) > 1: text += " (Active)" if on == 0 else " (Bench %d)" % on
     return dict(act=act, text=text, hand=a if k < 4 else -1, on=on)
 
 class Duel:
@@ -262,7 +269,7 @@ class Page(http.server.BaseHTTPRequestHandler):
         try:
             if u.path == "/": return s.send(open(HERE + "/viewer.html", "rb").read(), "text/html; charset=utf-8")
             if u.path == "/cards": return s.send(CARDS)
-            if u.path == "/setup": return s.send(dict(decks=[d["name"].title() for d in G.decks], ais=[dict(id=x["id"], name=x["name"]) for x in brains()], facts=duels.FACTS, now=[about(x) for x in NOW.values()]))
+            if u.path == "/setup": return s.send(dict(decks=[d["name"].title() for d in G.decks], kinds=KINDS, ais=[dict(id=x["id"], name=x["name"]) for x in brains()], facts=duels.FACTS, now=[about(x) for x in NOW.values()]))
             if u.path.startswith("/card/"):
                 i = PICTURES.get(u.path[6:])
                 if not i:

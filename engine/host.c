@@ -153,9 +153,11 @@ static void tell(int kind, const void *p, int n, const void *q, int m)
 }
 extern int Duel_FullHp(Duel *, int, int);
 extern int Ex_Provides(Duel *, int, int, int, unsigned *);
+extern int Duel_AbilityIsBlocked(Duel *, int, int);
+extern const int gCardCount;
 static void tell_table(Duel *d)
 {
-    int hp[156], i, k;
+    int hp[168], i, k;
     for (i = 0; i < 12; i++) hp[i] = d->player[i / 6].field[i % 6].cardCount ? Duel_FullHp(d, i / 6, i % 6) : 0;
     for (i = 0; i < 12; i++)        /* what each attached Energy gives now: how many, and which types */
         for (k = 0; k < 12; k++) {
@@ -163,6 +165,11 @@ static void tell_table(Duel *d)
             hp[12 + i * 12 + k] = at->cardCount && k < at->energyCount ? Ex_Provides(d, i / 6, i % 6, at->energy[k], &types) : 0;
             hp[12 + i * 12 + k] |= types << 8;
         }
+    for (i = 0; i < 12; i++) {      /* what turns its Powers off: 1 + the card, or -1 for something else, such as an attack */
+        const char *by = d->player[i / 6].field[i % 6].cardCount ? (const char *)Duel_AbilityIsBlocked(d, i / 6, i % 6) : 0;
+        hp[156 + i] = by ? -1 : 0;
+        for (k = 0; by && k < gCardCount; k++) if (gCards[k].name == by) { hp[156 + i] = k + 1; break; }
+    }
     tell(SEE_TABLE, d, sizeof(Duel), hp, sizeof hp);
 }
 static int hear(void)

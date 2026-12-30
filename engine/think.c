@@ -148,11 +148,33 @@ static int end_value(Duel *d, int q)          /* the table if q ends the turn no
     return t.winner >= 0 ? (t.winner == q ? 30000 : -30000) : __wrap_Ai_ScorePosition(&t, q);
 }
 
+/* Can q win this turn with an attack, if need be after an Energy and a retreat? Then that is what happens. Only looked at when 1 or 2 Prizes are left */
+static Duel win_try[3];
+static int win_with(Duel *d, int q, int deep)
+{
+    u8 list[484];
+    int n = Duel_ListActions(d, list), i, k;
+    Duel *t = &win_try[deep];
+    for (i = n - 1; i >= 0; i--) {
+        const u8 *a = list + i * 3;
+        if (a[0] != 6 && a[0] != 4 && (a[0] != 2 || deep)) continue;
+        if (a[0] == 4 && deep > 1) continue;
+        for (k = 0; k < i; k++) if (same(&d->player[q], a, list + k * 3)) break;
+        if (k < i) continue;
+        copy(t, d, sizeof(Duel));
+        Duel_DoAction(t, a[0] | a[1] << 8 | a[2] << 16);
+        if (t->winner == q) return 1;
+        if (a[0] != 6 && t->winner < 0 && t->turnPlayer == q && win_with(t, q, a[0] == 4 ? 2 : 1)) return 1;
+    }
+    return 0;
+}
+
 static void net_turn(Duel *d)       /* a quick but sensible turn: takes whatever improves its table most, then the best attack */
 {
     int q = d->turnPlayer, n, i, k, high, now, step;
     u8 list[484], act[4] = {9};
     if (d->winner >= 0) return;
+    if (gBrain[CHAIN + 6] > 1 && d->player[q].prizesLeft <= 2 && win_with(d, q, 0)) { d->winner = q; return; }
     now = end_value(d, q);
     for (step = 0; step < 14; step++) {
         int found = 0;
@@ -308,6 +330,28 @@ static void explain_net(int p, const int *best, int firsts)
     }
 }
 
+/* An Energy for the Active Pokemon can look useless when it is only there to pay for the retreat, and an Energy on the Bench when that Pokemon then
+ * comes in and attacks. So the plan is ranked by the best table after the retreat too. The sixth number after CHAIN turns this on */
+static int behind(int p, u32 seed, const u8 *act, int value)
+{
+    static Duel t;
+    u8 list[484];
+    int n, i, was = value;
+    if (!gBrain[CHAIN + 6] || gBrain[CHAIN] || act[0] != 2) return value;
+    n = Duel_ListActions(&trial, list);
+    for (i = 0; i < n; i++) {
+        const u8 *a = list + i * 3;
+        int v;
+        if (a[0] != 4 || (act[2] && a[1] != act[2])) continue;
+        copy(&t, &trial, sizeof(Duel));
+        Duel_DoAction(&t, a[0] | a[1] << 8 | a[2] << 16);
+        if (t.winner >= 0 || t.turnPlayer != p) continue;
+        v = turn_end(&t, p, seed, 0);
+        if (v > value) value = v;
+    }
+    return value > was ? value - 1 : was;
+}
+
 static Script first_script[2][WIDEST];
 
 /* One guess at the hidden cards. Adds the value of every first action to total */
@@ -383,6 +427,7 @@ static void think(const Duel *now, int p, u32 seed, const u8 *first, int firsts,
                         }
                     }
                     if (go) {
+                        value = behind(p, seed, act, value);
                         for (k = next; k > 0 && about[from ^ 1][k - 1].score < value; k--);
                         if (k < width) {
                             if (next < width) next++;

@@ -20,7 +20,7 @@ The page has everything in it: the cards, the decks, the duel engine as WebAssem
 
 ## How to play
 
-1. Pick your deck, the rival's deck and the AI. "True champion" is the strongest, and "Original game, easy level" is the gentlest.
+1. Pick your deck, the rival's deck and the AI. Under "Decks in use" you can switch decks off, by kind (Limitless, other tournaments, theme, starter) or one by one. "True champion" is the strongest, and "Original game, easy level" is the gentlest.
 2. On your turn, choose one of the listed moves. The viewer can also show what the AI would do in your place.
 3. You can go back to an earlier decision and try something else.
 
