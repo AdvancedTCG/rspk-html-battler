@@ -17,7 +17,7 @@ SKIP = ("gMaps", "gSprites", "gSpriteBob", "gMusic_event_duel_theme")      # onl
 
 def tables(rom, syms, used):
     """The game file with everything empty that the duel code doesn't read"""
-    first = syms["gCards"] & -CARDS_BLOCK; last = first + CARDS_BLOCK; end = ROM + len(rom)
+    first = syms["gCards"]; last = min([first + CARDS_BLOCK] + [a for n, a in syms.items() if n.startswith("gCardArt") and a > first]); end = ROM + len(rom)
     places = sorted({a for a in syms.values() if ROM <= a < end} | {end}); skip = {syms.get(n) for n in SKIP}
     todo = [a for a in used if ROM <= a < end and a not in skip] + [syms["gCardsEnd"]]; seen, out = set(), bytearray(len(rom))
     while todo:

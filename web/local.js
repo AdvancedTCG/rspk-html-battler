@@ -46,7 +46,7 @@ const LOCAL=(()=>{
  function fresh(){thread?.terminate();thread=new Worker(URL.createObjectURL(new Blob([`(${engineThread})()`],{type:'text/javascript'})));
   return new Promise((yes,no)=>{thread.onmessage=e=>{if(e.data.ready){thread.onmessage=e=>duel?.hear(e.data);yes()}else no(e.data.error)};thread.onerror=e=>no(e.message);thread.postMessage({parts:LOCAL.parts})})}
  class Duel{
-  constructor(setup,forced,human){Object.assign(this,{id:Math.random().toString(36).slice(2),setup,human,forced,answers:[],items:[],done:'',waiting:false,wake:[],buf:new Uint8Array(0),count:0});this.run(forced,false)}
+  constructor(setup,forced,human){Object.assign(this,{id:Math.random().toString(36).slice(2),setup,human,forced,answers:[],items:[],before:[],done:'',waiting:false,wake:[],buf:new Uint8Array(0),count:0});this.run(forced,false)}
   run(answers,quiet){this.buf=new Uint8Array(0);const s=this.setup,whole=b=>{const a=new Int32Array(S.brain);a.set(b);return a},job=new Uint8Array(8+8*S.brain+240),v=new DataView(job.buffer);
    v.setUint32(0,s.seed,true);job.set([s.ai[0].level??1,s.ai[1].level??1,3,0],4);job.set(new Uint8Array(whole(s.ai[0].brain).buffer),8);job.set(new Uint8Array(whole(s.ai[1].brain).buffer),8+4*S.brain);job.set(new Uint8Array(Uint16Array.from(s.cards.flat()).buffer),8+8*S.brain);
    const view=Int32Array.of(...this.human,answers.length,1,...whole(s.coach));thread.postMessage({job,view:new Uint8Array(view.buffer),answers,quiet})}
@@ -57,7 +57,7 @@ const LOCAL=(()=>{
    while(this.buf.length>=8){const[k,n]=new Int32Array(this.buf.slice(0,8).buffer);if(this.buf.length<8+n)break;const x=this.buf.slice(8,8+n);this.buf=this.buf.slice(8+n);this.take(k,x)}}
   take(kind,b){const v=new DataView(b.buffer),i=o=>v.getInt32(o,true),ints=(o,n)=>Array.from({length:n},(_,k)=>i(o+4*k)),shorts=(o,n)=>Array.from({length:n},(_,k)=>v.getInt16(o+2*k,true)),last=()=>this.items.at(-1),known=who=>who==2;
    if(kind==1)this.now=table(b);
-   else if(kind==2){if(this.items.length)(last().events??=[]).push(ints(0,4))}
+   else if(kind==2){if(this.items.length)(last().events??=[]).push(ints(0,4));else this.before.push(ints(0,4))}
    else if(kind==5)this.why=this.reasons(b);
    else if(kind==3){const[p,who,m]=ints(0,3),options=Array.from({length:m},(_,k)=>action(this.now,p,b[12+3*k]|b[13+3*k]<<8|b[14+3*k]<<16));this.items.push({t:'move',p,state:this.now,why:this.why??null,options,asked:who==1,decision:this.answers.length});if(known(who))this.answers.push(this.forced[this.answers.length]);this.why=null;this.asked=true}
    else if(kind==6){const[p,act]=ints(0,2),x=action(this.now,p,act);if(this.asked)last().act=x;else{this.items.push({t:'move',p,state:this.now,why:this.why??null,act:x,decision:this.answers.length});this.answers.push([act])}this.why=null;this.asked=false}
@@ -66,7 +66,7 @@ const LOCAL=(()=>{
    else if(kind==7){const[h,list]=this.ask,n=h[2],who=h[12],scores=ints(0,b.length-2*h[13]>>2),idea=shorts(b.length-2*h[13],h[13]),q=this.words[0],x={t:'choice',p:h[0],state:this.now,title:q?cap(q.split('|')[0]):this.words[1]&&h[1]==14?`Use ${this.words[1]}?`:TITLE[h[1]]||'Choose',options:list.map(v=>option(this.words,this.now,h,v)),least:h[3],most:h[4],scores:scores.length==n?scores:[],asked:who==1,decision:this.answers.length};
     if(who==1)x.idea=idea;else{const got=who?this.forced[this.answers.length]:idea;this.answers.push(got);x.picks=got}this.items.push(x)}
    else if(kind==8){this.items.push({t:'end',state:this.now,p:this.now.winner});this.done='end'}
-   this.tell()}
+   if(this.items.length==1&&this.before.length)this.items[0].before=this.before;this.tell()}
   reasons(b){const v=new DataView(b.buffer),i=o=>v.getInt32(o,true),now=this.now,p=now.player,who=i(0),F=S.facts,out={coach:!!who,plays:action(now,p,i(4)),rule:0,lines:[],net:+((who?this.setup.coach:this.setup.ai[p].brain)[S.judge]<0)};
    for(let n=i(12),k=0;k<n;k++){const o=16+k*S.why,[score,first,guesses,ends,steps]=[0,4,8,12,16].map(q=>i(o+q));if(!guesses)continue;
     out.lines.push({score,first,text:action(now,p,first).text,ends,stop:k==n-1,line:Array.from({length:steps},(_,j)=>{const q=o+20+S.step*j;return say(b[q],b[q+1],b[q+2],v.getUint16(q+4,true),v.getUint16(q+6,true))}),worth:Array.from({length:F+1},(_,j)=>i(o+20+S.steps*S.step+4*j))})}

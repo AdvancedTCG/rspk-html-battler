@@ -98,7 +98,7 @@ def action(t, p, act):
 class Duel:
     def __init__(s, setup, forced=(), human=None):
         s.id = "%x" % random.getrandbits(40); s.setup = dict(setup); s.lock = threading.Condition(); s.items, s.answers, s.forced = [], [], [list(x) for x in forced]
-        s.human = [0, 0] if human is None else human; s.waiting = False; s.done = ""; s.touched = time.time()
+        s.human = [0, 0] if human is None else human; s.waiting = False; s.done = ""; s.before = []; s.touched = time.time()
         a, b = setup["ai"]; coach = setup["coach"]
         s.p = subprocess.Popen([FOLDER + "/runner", FOLDER + "/rom", FOLDER + "/ram"] + duels.NETS, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         s.p.stdin.write(duels.pack(*setup["cards"], setup["seed"], a["brain"], b["brain"], (a.get("level", 1), b.get("level", 1)), 3))
@@ -125,7 +125,7 @@ class Duel:
                 e = struct.unpack("<4i", b)
                 with s.lock:
                     if s.items: s.items[-1].setdefault("events", []).append(e)
-                    else: s.before = getattr(s, "before", []) + [e]
+                    else: s.before.append(e)            # the opening hands and mulligans, before the first choice
             elif kind == 5: why = s.reasons(b, now)
             elif kind == 3:
                 p, who, m = struct.unpack_from("<3i", b); q = b[12:]
@@ -135,7 +135,7 @@ class Duel:
                 p, act = struct.unpack("<2i", b); x = action(now, p, act)
                 with s.lock:
                     if asked: s.items[-1].update(act=x)
-                    else: s.items.append(dict(t="move", p=p, state=now, why=why, act=x, decision=len(s.answers))); s.answers.append([act])
+                    else: s.items.append(s.first(dict(t="move", p=p, state=now, why=why, act=x, decision=len(s.answers)))); s.answers.append([act])
                     s.lock.notify_all()
                 why = asked = None
             elif kind == 9: s.words = [b[i:i + 96].split(b"\0")[0].decode("latin1") for i in (0, 96)]
@@ -154,7 +154,10 @@ class Duel:
                 with s.lock: s.items.append(dict(t="end", state=now, p=r[0])); s.done = "end"; s.lock.notify_all()
                 s.p.stdin.close(); s.save(); return
     def add(s, x):
-        with s.lock: s.items.append(x); s.lock.notify_all()
+        with s.lock: s.items.append(s.first(x)); s.lock.notify_all()
+    def first(s, x):
+        if not s.items and s.before: x["before"] = s.before
+        return x
     def reply(s, who):
         k = len(s.answers)
         if who == 2: a = s.forced[k]; s.answers.append(a)
