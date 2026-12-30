@@ -143,10 +143,17 @@ static void tell(int kind, const void *p, int n, const void *q, int m)
     if (m) all(4, 1, (void *)q, m);
 }
 extern int Duel_FullHp(Duel *, int, int);
+extern int Ex_Provides(Duel *, int, int, int, unsigned *);
 static void tell_table(Duel *d)
 {
-    int hp[12], i;
+    int hp[156], i, k;
     for (i = 0; i < 12; i++) hp[i] = d->player[i / 6].field[i % 6].cardCount ? Duel_FullHp(d, i / 6, i % 6) : 0;
+    for (i = 0; i < 12; i++)        /* what each attached Energy gives now: how many, and which types */
+        for (k = 0; k < 12; k++) {
+            unsigned types = 0; InPlay *at = &d->player[i / 6].field[i % 6];
+            hp[12 + i * 12 + k] = at->cardCount && k < at->energyCount ? Ex_Provides(d, i / 6, i % 6, at->energy[k], &types) : 0;
+            hp[12 + i * 12 + k] |= types << 8;
+        }
     tell(SEE_TABLE, d, sizeof(Duel), hp, sizeof hp);
 }
 static int hear(void)

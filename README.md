@@ -66,7 +66,7 @@ In best-of-five matches with random decks it beat the game's original AI about 9
 | `training/` | Makes jobs, trains the network, measures one AI against another. See its README |
 | `rules.py`, `chains.py`, `lab.py` | The rule-based AIs from before the network. The viewer still offers some of them |
 
-`runner` must fit `data.xz`: both come from the same RSPK build, and `pack.py` makes them together. This version is from RSPK commit `62967da`.
+`runner` must fit `data.xz`: both come from the same RSPK build, and `pack.py` makes them together. This version is from RSPK commit `7e1a9ae`.
 
 **What stays out of this repo:** ROMs, card scans, saved duels and personal details. `python3 tools/check_repo.py` finds ROMs and generated files. Turn on the check for every commit with `git config core.hooksPath .githooks`.
 
