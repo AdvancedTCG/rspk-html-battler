@@ -257,7 +257,7 @@ def picture(cid):
         with open(new, "wb") as o: o.write(b)
         os.replace(new, f); return b
     except (OSError, ValueError): return b""
-KNOWN = {c["id"] for c in CARDS}
+KNOWN = {c["id"] for c in CARDS} | {"ex10-" + x for x in (*"ABCDEFGHIJKLMNOPQRSTUVWXYZ!", "question")}      # the pictures of the Unown have letters. See art() in viewer.html
 
 class Page(http.server.BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"

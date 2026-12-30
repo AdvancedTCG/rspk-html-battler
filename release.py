@@ -41,7 +41,7 @@ def main():
     os.makedirs(HERE + "/release", exist_ok=True); out = HERE + "/release/battle-viewer.zip"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("Battle Viewer/Play.html", page); z.write(HERE + "/web/Read me.txt", "Battle Viewer/Read me.txt")
-        known = {c["id"] for c in V.CARDS}; n = 0
+        known = V.KNOWN; n = 0
         for f, src in pictures.items():
             if f.rsplit(".", 1)[0] in known: n += 1; z.writestr(zipfile.ZipInfo("Battle Viewer/cards/" + f), zipfile.ZipFile(src).read(f))
     print("%s: %.1f MB, %d cards, %d decks, %d pictures" % (out, os.path.getsize(out) / 1e6, len(V.CARDS), len(V.G.decks), n))

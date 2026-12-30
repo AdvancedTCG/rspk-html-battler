@@ -281,13 +281,63 @@ static int crystal(const Duel *d, int p)
     return more > 0 ? each * least(more, 3) : more ? 0 : each / 3;
 }
 
-/* The Active Pokemon has the Energy to attack, but nothing it does gets through (Shedinja's Wonder Guard, Safeguard). The fifth number after CHAIN: points
- * that this costs, so that another Pokemon gets a turn */
-static int wall(Duel *d, int p, const See *s)
+/* The race of the two decks: whoever has to draw from an empty deck loses. The fifth number after CHAIN: points for each card more than the rival has.
+ * It counts more as the smaller deck gets smaller, and double when our own deck would run out first within a few turns */
+static int cards_left(const Duel *d, int p, int each)
 {
-    int no;
-    if (!gBrain[CHAIN + 5] || gBrain[CHAIN] || s->real[0][3] || !d->player[p ^ 1].field[0].cardCount || !d->player[p].field[0].cardCount) return 0;
-    return power(d, p, 0, &no) > 0 ? -gBrain[CHAIN + 5] : 0;
+    int mine = d->player[p].deckCount, theirs = d->player[p ^ 1].deckCount, low = least(mine, theirs), more, v;
+    if (!each || gBrain[CHAIN] || low > 40) return 0;
+    if (d->turnPlayer == p) theirs--; else mine--;          /* who draws next */
+    more = mine - theirs;
+    if (more > 15) more = 15;
+    if (more < -15) more = -15;
+    v = each * more * (45 - low) / 30;
+    if (mine < 8 && more < 0) v -= each * (8 - mine) * 2;
+    if (theirs < 8 && more >= 0) v += each * (8 - theirs) * 2;
+    return v;
+}
+
+/* Less than 0: the points for a rival that can't do damage in its turn: the Active Pokemon has no paid attack, sleeps or is paralyzed. Double if nothing
+ * on the Bench could take over, or the Active can't get away */
+static int hold(Duel *d, int p, int each)
+{
+    const Player *they = &d->player[p ^ 1];
+    const InPlay *at = &they->field[0];
+    int i, no, ready = 0;
+    if (!at->cardCount) return 0;
+    if (!(at->conditions & 12) && power(d, p ^ 1, 0, &no) > 0) return 0;
+    for (i = 1; i < SLOTS; i++) if (they->field[i].cardCount && power(d, p ^ 1, i, &no) > 0) ready++;
+    return !ready || (at->conditions & 12) || at->energyCount < gCards[top(at)].retreat ? 2 * each : each;
+}
+
+static int race(Duel *d, int p)
+{
+    int each = gBrain[CHAIN + 5];
+    if (each < 0 && !gBrain[CHAIN]) return hold(d, p, -each);
+    return cards_left(d, p, each);
+}
+/* "As long as Wobbuffet is an Evolved Pokemon": put down as a Basic Pokemon it is half a card. The fourth number after CHAIN: points that this costs
+ * for each one, as long as a Pokemon it could be put on (Wynaut) is still in the hand, in the deck or in play */
+static int unripe(const Duel *d, int p)
+{
+    const Player *me = &d->player[p];
+    int each = gBrain[CHAIN + 4], i, k, n, v = 0;
+    if (!each || gBrain[CHAIN]) return 0;
+    for (i = 0; i < SLOTS; i++) {
+        const InPlay *at = &me->field[i];
+        const Card *c;
+        int hope = 0;
+        if (at->cardCount != 1 || !(n = number[top(at)])) continue;
+        c = &gCards[top(at)];
+        if (c->kind || c->stage || !c->abilityCount || !Text_Contains(c->abilities[0].text, "is an Evolved")) continue;
+        for (k = 0; k < me->handCount + me->deckCount + SLOTS && !hope; k++) {
+            int card = k < SLOTS ? me->field[k].cardCount == 1 ? top(&me->field[k]) : -1 : k < SLOTS + me->handCount ? me->hand[k - SLOTS] : me->deck[k - SLOTS - me->handCount];
+            int m = card < 0 ? 0 : number[card];
+            hope = m && known[n].from[m >> 5] >> (m & 31) & 1;
+        }
+        v -= hope * each;
+    }
+    return v;
 }
 
 static int plan_points(const Duel *d, int p)
@@ -323,7 +373,7 @@ int __wrap_Ai_ScorePosition(Duel *d, int p)
     if (gBrain[USE_JUDGE] < 0) {
         static See s;
         Net_See(d, p, &s);
-        return Net_Value(-1 - gBrain[USE_JUDGE], &s) + set_up(d, p) + plan_points(d, p) + crystal(d, p) + wall(d, p, &s);
+        return Net_Value(-1 - gBrain[USE_JUDGE], &s) + set_up(d, p) + plan_points(d, p) + crystal(d, p) + race(d, p) + unripe(d, p);
     }
     Brain_Facts(d, p, f);
     phase = Brain_Phase(d);

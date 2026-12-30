@@ -33,7 +33,9 @@ const TYPES='Grass Fire Water Lightning Psychic Fighting Darkness Metal Dragon C
 let CARDS=[],SETUP,D=null,items=[],at=0,playing=false,timer=0,waiting=false,done='',sel=null,picked=[],line=-1,reveal=false,hint=false,polling=0,follow=true;
 // The program behind the page: viewer.py, or in the zip version web/local.js
 const alone=typeof LOCAL!='undefined',get=p=>alone?LOCAL(p):fetch(p).then(r=>r.json()),post=(p,d)=>alone?LOCAL(p,d):fetch(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(r=>r.json()),nm=c=>CARDS[c]?CARDS[c].name:'nothing',you=()=>D&&D.human[0]?0:D&&D.human[1]?1:-1,low=()=>you()==1?1:0,who=p=>p==you()?'You':D.ais[p]+(you()<0&&D.ais[0]==D.ais[1]?p?' (top)':' (bottom)':'');
-const pic=c=>`<img loading="lazy" src="${alone?LOCAL.card(CARDS[c].id):'/card/'+esc(CARDS[c].id)}" alt="${esc(nm(c))}">`;
+// The game numbers the 28 Unown of Unseen Forces ex10-118 to 145. Their pictures are named after the letters: ex10-A to Z, ! and ?
+const art=id=>{const n=/^ex10-(\d+)$/.exec(id)?.[1]-118;return n>=0&&n<28?'ex10-'+('ABCDEFGHIJKLMNOPQRSTUVWXYZ!'[n]||'question'):id};
+const pic=c=>{const id=art(CARDS[c].id);return `<img loading="lazy" src="${alone?LOCAL.card(id):'/card/'+esc(id)}" alt="${esc(nm(c))}">`};
 async function init(){[CARDS,SETUP]=await Promise.all([get('/cards'),get('/setup')]);const ai=SETUP.ais.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('');$('a0').innerHTML='<option value="you">You</option>'+ai;$('a1').innerHTML=ai;
  for(const s of['d0','d1'])$(s).innerHTML='';kinds();if(SETUP.now.length)open_(SETUP.now[0])}
 // Small things that the browser remembers
