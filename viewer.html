@@ -29,14 +29,15 @@ textarea{width:100%;min-height:54px}
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const TYPES='Grass Fire Water Lightning Psychic Fighting Darkness Metal Dragon Colorless'.split(' '),TC=['#3c8f3c','#d2502d','#2f7fc4','#b98a00','#8a4aa5','#a85a28','#3f4a57','#77818a','#8a7a1f','#8b8880'],COND=[[1,'Poisoned'],[2,'Burned'],[4,'Asleep'],[8,'Paralyzed'],[16,'Confused']];
 let CARDS=[],SETUP,D=null,items=[],at=0,playing=false,timer=0,waiting=false,done='',sel=null,picked=[],line=-1,reveal=false,hint=false,polling=0,follow=true;
-const post=(p,d)=>fetch(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(r=>r.json()),nm=c=>CARDS[c]?CARDS[c].name:'nothing',you=()=>D&&D.human[0]?0:D&&D.human[1]?1:-1,low=()=>you()==1?1:0,who=p=>p==you()?'You':D.ais[p]+(you()<0&&D.ais[0]==D.ais[1]?p?' (top)':' (bottom)':'');
-const pic=c=>`<img loading="lazy" src="/card/${esc(CARDS[c].id)}" alt="${esc(nm(c))}">`;
-async function init(){[CARDS,SETUP]=await Promise.all([fetch('/cards').then(r=>r.json()),fetch('/setup').then(r=>r.json())]);const ai=SETUP.ais.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('');$('a0').innerHTML='<option value="you">You</option>'+ai;$('a1').innerHTML=ai;
+// The program behind the page: viewer.py, or in the zip version web/local.js
+const alone=typeof LOCAL!='undefined',get=p=>alone?LOCAL(p):fetch(p).then(r=>r.json()),post=(p,d)=>alone?LOCAL(p,d):fetch(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(r=>r.json()),nm=c=>CARDS[c]?CARDS[c].name:'nothing',you=()=>D&&D.human[0]?0:D&&D.human[1]?1:-1,low=()=>you()==1?1:0,who=p=>p==you()?'You':D.ais[p]+(you()<0&&D.ais[0]==D.ais[1]?p?' (top)':' (bottom)':'');
+const pic=c=>`<img loading="lazy" src="${alone?LOCAL.card(CARDS[c].id):'/card/'+esc(CARDS[c].id)}" alt="${esc(nm(c))}">`;
+async function init(){[CARDS,SETUP]=await Promise.all([get('/cards'),get('/setup')]);const ai=SETUP.ais.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('');$('a0').innerHTML='<option value="you">You</option>'+ai;$('a1').innerHTML=ai;
  const o='<option value="any">By chance</option>'+SETUP.decks.map((d,i)=>[d,i]).sort((a,b)=>a[0].localeCompare(b[0])).map(([d,i])=>`<option value="${i}">${esc(d)}</option>`).join('');$('d0').innerHTML=$('d1').innerHTML=o;if(SETUP.now.length)open_(SETUP.now[0])}
 $('go').onclick=async()=>{const a=$('a0').value;open_(await post('/new',{ais:[a=='you'?'champion':a,$('a1').value],decks:[$('d0').value,$('d1').value],seed:$('seed').value.replace(/\D/g,''),you:a=='you'?0:null}))};
 function open_(d,to){D=d;items=[];done='';waiting=false;sel=null;picked=[];line=-1;reveal=you()<0;hint=false;follow=true;at=0;$('start').hidden=true;$('duel').hidden=false;$('seed').value='';jump=to||0;play(you()>=0||!to);poll(++polling)}
 let jump=0;
-async function poll(n){while(n==polling&&D){const from=Math.max(0,items.length-1);let r;try{r=await fetch(`/items?id=${D.id}&from=${from}${items.length&&waiting?'&seen=1':''}`).then(r=>r.json())}catch(e){$('where').textContent='The viewer program has stopped. Start it again.';await new Promise(r=>setTimeout(r,2000));continue}
+async function poll(n){while(n==polling&&D){const from=Math.max(0,items.length-1);let r;try{r=await get(`/items?id=${D.id}&from=${from}${items.length&&waiting?'&seen=1':''}`)}catch(e){$('where').textContent='The viewer program has stopped. Start it again.';await new Promise(r=>setTimeout(r,2000));continue}
   if(n!=polling)return;if(r.gone){polling++;items=[];D=null;$('duel').hidden=true;$('start').hidden=false;return}
   const was=items.length,w=waiting;items.splice(from,items.length,...r.items);waiting=r.waiting&&!r.more;done=r.more?'':r.done;
   if(jump&&items.length>=jump){at=Math.min(jump,items.length-1);jump=0}
@@ -45,7 +46,7 @@ function play(on){playing=on;clearTimeout(timer);$('play').textContent=on?'⏸ P
 function tick(){clearTimeout(timer);if(!playing)return;const mine=you()>=0&&at==items.length-1&&waiting;if(at<items.length-1&&!jump){go(at+1,true)}else if(done){play(false);return}timer=setTimeout(tick,mine||at>=items.length-1?120:+$('speed').value*(items[at]&&items[at].p==you()?.35:1))}
 function go(i,auto){i=Math.max(0,Math.min(items.length-1,i));if(i==at&&auto)return;at=i;sel=null;picked=[];line=-1;if(!auto)play(false);draw()}
 $('play').onclick=()=>play(!playing);$('first').onclick=()=>go(0);$('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);$('last').onclick=()=>go(1e9);$('slide').oninput=e=>go(+e.target.value);
-$('new').onclick=async()=>{play(false);SETUP=await fetch('/setup').then(r=>r.json());$('duel').hidden=true;$('start').hidden=false;$('back').hidden=false};$('back').onclick=()=>{$('start').hidden=true;$('duel').hidden=false};
+$('new').onclick=async()=>{play(false);SETUP=await get('/setup');$('duel').hidden=true;$('start').hidden=false;$('back').hidden=false};$('back').onclick=()=>{$('start').hidden=true;$('duel').hidden=false};
 addEventListener('keydown',e=>{if(e.key=='Escape')$('pile').hidden=true;if(!D||$('duel').hidden||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key=='ArrowLeft')go(at-1);else if(e.key=='ArrowRight')go(at+1);else if(e.key==' '){e.preventDefault();play(!playing)}});
 // ---- Sizes: the cards fill the window. Two sliders make cards and text bigger or smaller, and stay as they were ----
 const keep=(k,v)=>{try{if(v===undefined)return localStorage[k];localStorage[k]=v}catch(e){}};
@@ -112,12 +113,12 @@ addEventListener('click',async e=>{const x=items[at],t=k=>e.target.closest(`[dat
  if((v=t('a'))!=null)return send([+v]);if(t('x'))return sel=null,draw();if((v=t('p'))!=null)return toggle(x,+v);if(e.target.id=='ok')return send(picked);if(e.target.id=='hint')return hint=e.target.checked,draw();
  if((v=t('go'))!=null)return go(+v);if((v=t('l'))!=null)return line=+v,draw();if(t('r'))return reveal=!reveal,draw();
  if((v=t('w'))!=null){const k=at;const d=await post('/again',{id:D.id,decision:x.decision,you:+v});polling++;return open_(d,k)}
- if(e.target.id=='flag'){const r=await post('/flag',{id:D.id,item:at,note:$('note').value});$('saved').textContent=r.ok?'Saved in the folder runs/flags.':'Not saved.';return}
+ if(e.target.id=='flag'){const r=await post('/flag',{id:D.id,item:at,note:$('note').value});$('saved').textContent=r.ok?alone?'Saved as a file in your downloads. Send it to whoever gave you this.':'Saved in the folder runs/flags.':'Not saved.';return}
  if(live(x)&&x.t=='move'){if((v=t('h'))!=null){const [p,i]=v.split('-').map(Number);if(p!=x.p)return;const H=x.state.sides[p].hand,k=x.options.find(a=>a.hand>=0&&H[a.hand]==H[i])?.hand,o=x.options.filter(a=>a.hand==k);if(k==null)return;if(o.length==1&&o[0].on<0)return send([o[0].act]);sel={hand:k};return draw()}
   if((v=t('s'))!=null){const [p,i]=v.split('-').map(Number);if(p!=x.p)return;const o=(sel?slotActs(x):x.options.filter(a=>a.hand<0)).filter(a=>a.on==i);if(o.length==1&&sel)return send([o[0].act]);$('right').scrollTop=0}}
  if(live(x)&&x.t=='choice'&&(v=t('s'))!=null){const [p,i]=v.split('-').map(Number),o=x.options.find(o=>o.side==p&&o.slot==i);if(o)toggle(x,o.value)}});
 addEventListener('mouseover',e=>{const c=e.target.closest('[data-c]'),z=$('zoom');if(!c){z.hidden=true;return}const k=CARDS[c.dataset.c],q=c.dataset.q&&items[at].state.sides[+c.dataset.q[0]].field[+c.dataset.q[2]],cost=a=>a.map(t=>`<i class="dot" style="display:inline-block;background:${TC[t]||'#777'}">${TYPES[t]?.[0]||''}</i>`).join('');
  z.innerHTML=pic(c.dataset.c)+`<b>${esc(k.name)}</b>${k.hp?` · ${k.hp} HP`:''}`+k.powers.map(p=>`<p><b>${esc(p.name)}</b>: ${esc(p.text)}</p>`).join('')+k.attacks.map(a=>`<p>${cost(a.cost)} <b>${esc(a.name)}</b> ${a.damage||''}<br>${esc(a.text)}</p>`).join('')+(k.text?`<p>${esc(k.text)}</p>`:'')+(q?`<p class="soft">Attached: ${esc([...q.energy,...(q.tool!=65535?[q.tool]:[])].map(nm).join(', ')||'nothing')}${q.cards.length>1?'. Evolved from '+esc(q.cards.slice(0,-1).map(nm).join(', ')):''}</p>`:'');
  z.hidden=false;const r=c.getBoundingClientRect(),w=330,h=z.offsetHeight;z.style.left=(r.right+w+12<innerWidth?r.right+8:Math.max(4,r.left-w-8))+'px';z.style.top=Math.max(4,Math.min(innerHeight-h-4,r.top))+'px'});
-init().catch(()=>$('intro').textContent='The viewer program is not answering. Start it with "Start viewer.cmd".');
+init().catch(e=>{console.error(e);$('intro').textContent=alone?'This browser is too old for the battle engine. Try a new version of Chrome, Edge, Firefox or Safari.':'The viewer program is not answering. Start it with "Start viewer.cmd".'});
 </script></html>

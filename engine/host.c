@@ -38,6 +38,13 @@ typedef struct { int winner, turns, actions, first, positions, prizes[2]; } Resu
 #define LEVEL 25
 #define RANDOM 17                            /* the AI's own random numbers live between the settings */
 
+#ifdef __wasm__
+/* In a web page: page.js reads and writes for us, and has put the game's data, the start memory and the network in place */
+__attribute__((import_name("io"))) extern int io(int call, int fd, void *p, int n);
+__attribute__((import_name("stopped"))) extern void stopped(void);
+static int sys(int n, int a, int b, int c) { if (n == 1) stopped(); return 0; }
+static int all(int call, int fd, void *p, int n) { return io(call, fd, p, n); }
+#else
 static int sys(int n, int a, int b, int c)
 {
     int r;
@@ -67,6 +74,8 @@ static void map(u32 at, u32 size, int fd)
     u32 a[6] = {at, size, 7, 0x02 | 0x10 | (fd < 0 ? 0x20 : 0), fd, 0};     /* private, at exactly this address */
     if (sys(90, (int)a, 0, 0) != (int)at) stop("runner: cannot place the game's memory\n");
 }
+
+#endif
 
 static u32 duel_sum(const u8 *d)
 {
@@ -327,10 +336,21 @@ static void play(void)
     out.prizes[1] = d->player[1].prizesLeft;
 }
 
+#ifdef __wasm__
+static void serve(void);
+__attribute__((export_name("start"))) void web_start(int nets)
+{
+    int i;
+    for (i = 0; i < sizeof start; i++) start[i] = ((u8 *)0x02F00000)[i];
+    gNets = nets;
+    serve();
+}
+#else
+static void serve(void);
 __attribute__((used)) void begin(int *sp)
 {
     char **argv = (char **)(sp + 1);
-    int fd, size, t[4] = {0, 0, 0, 0};
+    int fd, size;
 
     if (sp[0] < 3) stop("runner ROM RAM\n");
     fd = sys(5, (int)argv[1], 0, 0);
@@ -348,6 +368,14 @@ __attribute__((used)) void begin(int *sp)
         if (fd < 0 || !all(3, fd, (void *)(0x50000000 + gNets * 0x100000), gNetSize)) stop("runner: cannot read the network\n");
         sys(6, fd, 0, 0);
     }
+    serve();
+}
+__asm__(".globl _start\n_start: xor %ebp,%ebp\n mov %esp,%eax\n and $-16,%esp\n sub $12,%esp\n push %eax\n call begin\n");
+#endif
+
+static void serve(void)
+{
+    int t[4] = {0, 0, 0, 0};
     while (all(3, 0, &job, sizeof job)) {
         t[2] = 900;
         if (job.trace == 3) { t[2] = 7200; if (!all(3, 0, &view, sizeof view)) break; }
@@ -362,4 +390,3 @@ __attribute__((used)) void begin(int *sp)
     }
     sys(1, 0, 0, 0);
 }
-__asm__(".globl _start\n_start: xor %ebp,%ebp\n mov %esp,%eax\n and $-16,%esp\n sub $12,%esp\n push %eax\n call begin\n");

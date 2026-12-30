@@ -8,7 +8,12 @@ typedef struct {
     float slot[4][SLOT][OUT], slotb[4][OUT], a[WIDE][A], ab[A], b[A][B], bb[B], c[B], skip[DENSE], mean[DENSE], scale[DENSE], bias[1];
 } Net;
 int gNets, gNetSize = sizeof(Net);
-#define NET(n) ((const Net *)(0x50000000 + (n) * 0x100000))        /* host.c puts them there */
+#define NET(n) ((const Net *)(NET_AT + (n) * 0x100000))        /* host.c puts them there */
+#ifdef __wasm__
+#define NET_AT 0x0C000000        /* a web page has less room. See web.py */
+#else
+#define NET_AT 0x50000000
+#endif
 typedef char fits_in_the_gap[sizeof(Net) <= 0x100000 ? 1 : -1];
 
 static void add(float *to, const float *from, int n, float by) { for (int i = 0; i < n; i++) to[i] += from[i] * by; }

@@ -1,0 +1,21 @@
+Battle Viewer
+
+Play Pokemon TCG duels against a battle AI, with the cards from Ruby & Sapphire to Power Keepers.
+
+HOW TO START
+1. Extract the whole zip first (Windows: right-click it, "Extract All").
+2. Double-click Play.html. It opens in your browser. Nothing has to be installed.
+
+If it doesn't open well, use a new version of Chrome, Edge or Firefox.
+Card pictures come from the internet, unless there is a "cards" folder next to Play.html.
+
+HOW TO PLAY
+Pick your deck, the rival's deck and an AI. "True champion" is the strongest, "Original game, easy level" the gentlest.
+On your turn, click a card with a blue edge or one of the moves on the right. You can take a move back at any time.
+"Show the champion's advice" shows what the AI would do in your place.
+The AI may think for a few seconds on its turn.
+The duel is lost when you close or reload the page.
+
+SOMETHING WRONG?
+Write what happened in the box on the right and press "Save this moment". Your browser downloads a small file.
+Send that file to whoever gave you this. The page itself sends nothing.

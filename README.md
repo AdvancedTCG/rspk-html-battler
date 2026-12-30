@@ -4,23 +4,19 @@ Play Pokemon TCG duels in your browser against a strong battle AI, or watch two 
 
 You don't need the RSPK game or any ROM for this.
 
-## Play it on Windows
+## Play it: the zip
 
-You need Windows 10 or 11 on a PC from about 2014 or newer, and an internet connection for the card pictures.
+1. Get `battle-viewer.zip` from whoever invited you. Right-click it and choose **Extract All**.
+2. Double-click **Play.html**. It opens in your browser, and nothing has to be installed.
 
-**Once:**
+It needs a new version of Chrome, Edge, Firefox or Safari on a computer. Card pictures come from the internet, unless the zip has a `cards` folder.
 
-1. Right-click the Start button and open **Terminal (Admin)**. Type `wsl --install -d Ubuntu` and press Enter. This installs WSL, a free add-on from Microsoft that runs Linux programs.
-2. Restart the PC. Open **Ubuntu** from the Start menu once, and choose a name and password when it asks.
-3. On this page, press the green **Code** button, then **Download ZIP**. Right-click the downloaded file and choose **Extract All**.
+**Making the zip** (needs Python 3):
 
-**Every time:**
+    python3 release.py                              release/battle-viewer.zip, about 1 MB
+    python3 release.py --pictures A.zip B.zip       with card pictures (`ex1-1.webp`, ...), for playing offline
 
-Double-click **Start viewer.cmd** in the extracted folder. Your browser opens the viewer after a few seconds. Keep the black window open while you play.
-
-If Windows warns about the file, choose **More info**, then **Run anyway**.
-
-**On Linux:** run `python3 viewer.py` and open http://localhost:8765. Only Python 3 is needed. Macs aren't supported.
+The page has everything in it: the cards, the decks, the duel engine as WebAssembly and the AI. It plays the same duels as the program below.
 
 ## How to play
 
@@ -30,7 +26,7 @@ If Windows warns about the file, choose **More info**, then **Run anyway**.
 
 You play against the AI on your own PC. Playing against another person isn't possible.
 
-If the AI does something silly, write a note and press **Save this moment**. That makes a small file in `runs/flags`, which you can pass on. Duels you play are kept in `runs/played`. Nothing is sent anywhere by itself.
+If the AI does something silly, write a note and press **Save this moment**. That makes a small file (a download, or in `runs/flags` with the server version), which you can pass on. Nothing is sent anywhere by itself.
 
 ## If something goes wrong
 
@@ -51,7 +47,29 @@ To get a newer version, download the ZIP again. Copy your `runs` folder over if 
 
 In best-of-five matches with random decks it beat the game's original AI about 94 times out of 100. It plays fast decks better than decks that need a long set-up.
 
+## The version with a server, for testing
+
+It also keeps your duels in `runs/played` and offers more AIs.
+
+You need Windows 10 or 11 on a PC from about 2014 or newer, and an internet connection for the card pictures.
+
+**Once:**
+
+1. Right-click the Start button and open **Terminal (Admin)**. Type `wsl --install -d Ubuntu` and press Enter. This installs WSL, a free add-on from Microsoft that runs Linux programs.
+2. Restart the PC. Open **Ubuntu** from the Start menu once, and choose a name and password when it asks.
+3. On this page, press the green **Code** button, then **Download ZIP**. Right-click the downloaded file and choose **Extract All**.
+
+**Every time:**
+
+Double-click **Start viewer.cmd** in the extracted folder. Your browser opens the viewer after a few seconds. Keep the black window open while you play.
+
+If Windows warns about the file, choose **More info**, then **Run anyway**.
+
+**On Linux:** run `python3 viewer.py` and open http://localhost:8765. Only Python 3 is needed. Macs aren't supported.
+
 ## For maintainers
+
+**After a new RSPK build:** `python3 engine/pack.py RSPK/build/ex`, then `python3 engine/web.py RSPK/build/ex` (needs clang, llvm and lld), then `python3 release.py`. `web/local.js` does in the page what `viewer.py` does on a PC, so a change in one usually belongs in the other too.
 
 | File or folder | What it is |
 |---|---|

@@ -4,6 +4,7 @@ cards/*
 !cards/README.md
 engine/rspk/rom
 engine/new/
+release/
 engine/old/
 __pycache__/
 
