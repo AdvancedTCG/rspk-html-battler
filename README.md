@@ -32,12 +32,10 @@ If the AI does something silly, write a note and press **Save this moment**. Tha
 
 | What you see | What to do |
 |---|---|
-| "The viewer needs WSL with Ubuntu" | Do the first two steps above again. `wsl -l -v` in Terminal should list Ubuntu with version 2. If it says 1, type `wsl --set-version Ubuntu 2` |
-| The browser says it can't connect | Wait a few seconds and reload the page. The black window must still be open |
-| "Address already in use" | The viewer is already running in another window. Close that one |
-| Names but no card pictures | The pictures come from images.pokemontcg.io the first time a card is shown. Check the internet connection |
+| "This browser is too old for the battle engine" | Use a new version of Chrome, Edge, Firefox or Safari |
+| Names but no card pictures | The pictures come from images.pokemontcg.io. Check the internet connection. If the zip has a `cards` folder, extract the whole zip and keep that folder next to `Play.html` |
 
-To get a newer version, download the ZIP again. Copy your `runs` folder over if you want to keep your saved duels.
+The duel is lost when you close or reload the page. To get a newer version, ask for the new zip.
 
 ## The AI
 
@@ -66,6 +64,16 @@ Double-click **Start viewer.cmd** in the extracted folder. Your browser opens th
 If Windows warns about the file, choose **More info**, then **Run anyway**.
 
 **On Linux:** run `python3 viewer.py` and open http://localhost:8765. Only Python 3 is needed. Macs aren't supported.
+
+If something goes wrong with this version:
+
+| What you see | What to do |
+|---|---|
+| "The viewer needs WSL with Ubuntu" | Do the first two steps under "Once" again. `wsl -l -v` in Terminal should list Ubuntu with version 2. If it says 1, type `wsl --set-version Ubuntu 2` |
+| The browser says it can't connect | Wait a few seconds and reload the page. The black window must still be open |
+| "Address already in use" | The viewer is already running in another window. Close that one |
+
+To get a newer version, download the ZIP again. Copy your `runs` folder over if you want to keep your saved duels.
 
 ## For maintainers
 
