@@ -25,7 +25,7 @@ const LOCAL=(()=>{
   for(const p of[0,1]){const o=p*0x50A,field=[];
    for(let s=0;s<6;s++){const q=o+0x1A4+s*0x88;if(!b[q+6]){field.push(null);continue}
     field.push({cards:many(q,b[q+6]),energy:many(q+8,b[q+0x20]),tool:w(q+0x22),damage:w(q+0x2C),cond:b[q+0x2E],hp:i(0xAC0+4*(p*6+s)),played:w(q+0x30),gives:Array.from({length:b[q+0x20]},(_,k)=>i(0xAC0+48+4*((p*6+s)*12+k))).map(x=>[x&255,x>>8]),off:i(0xAC0+624+4*(p*6+s))})}
-   sides.push({deck:many(o,b[o+0x80]).reverse(),hand:many(o+0x82,b[o+0x102]),discard:many(o+0x104,b[o+0x194]),prizes:b[o+0x1A2],field,supporter:b[o+0x4D4],attached:b[o+0x4D5],retreated:b[o+0x4D6]})}
+   sides.push({deck:many(o,b[o+0x80]).reverse(),hand:many(o+0x82,b[o+0x102]),discard:many(o+0x104,b[o+0x194]),prizes:b[o+0x1A2],prize:many(o+0x196,b[o+0x1A2]),field,supporter:b[o+0x4D4],attached:b[o+0x4D5],retreated:b[o+0x4D6]})}
   return{sides,turn:i(0xA24),player:i(0xA1C),first:i(0xA20),stadium:w(0xA28),owner:b[0xA2C],winner:i(0xA30)}}
  const say=(k,a,c,card,on)=>{const x=C[card];switch(k){case 0:return'play '+name(card);case 1:return`evolve ${name(on)} into ${name(card)}`;case 2:return`attach ${name(card)} to ${name(on)}`;case 3:return'play '+name(card)+(on!=NONE?' on '+name(on):'');
   case 4:return'retreat for '+name(card);case 5:return`use ${name(card)}'s ${x?.powers[c]?.name||'power'}`;case 6:return'attack with '+(x?.attacks[a]?.name||'another attack');case 7:return`discard ${name(card)} from play`;case 8:return'use the Stadium'}return'end the turn'};

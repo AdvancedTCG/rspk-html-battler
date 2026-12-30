@@ -70,7 +70,7 @@ def table(b):
             field.append(dict(cards=many(q, b[q + 6]), energy=many(q + 8, b[q + 0x20]), tool=w(q + 0x22), damage=w(q + 0x2C), cond=b[q + 0x2E], hp=hp[p * 6 + s], played=w(q + 0x30)))
             if gives: field[-1]["gives"] = [[v & 255, v >> 8] for v in gives[(p * 6 + s) * 12:][:b[q + 0x20]]]
             if off and off[p * 6 + s]: field[-1]["off"] = off[p * 6 + s]
-        sides.append(dict(deck=many(o, b[o + 0x80])[::-1], hand=many(o + 0x82, b[o + 0x102]), discard=many(o + 0x104, b[o + 0x194]), prizes=b[o + 0x1A2], field=field,
+        sides.append(dict(deck=many(o, b[o + 0x80])[::-1], hand=many(o + 0x82, b[o + 0x102]), discard=many(o + 0x104, b[o + 0x194]), prizes=b[o + 0x1A2], prize=many(o + 0x196, b[o + 0x1A2]), field=field,
                           supporter=b[o + 0x4D4], attached=b[o + 0x4D5], retreated=b[o + 0x4D6]))
     return dict(sides=sides, turn=i32(0xA24), player=i32(0xA1C), first=i32(0xA20), stadium=w(0xA28), owner=b[0xA2C], winner=i32(0xA30))
 
