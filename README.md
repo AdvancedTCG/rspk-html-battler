@@ -1,0 +1,73 @@
+# RSPK HTML Battler
+
+Play Pokemon TCG duels in your browser against a strong battle AI, or watch two AIs play each other. The cards are those from Ruby & Sapphire to Power Keepers (RSPK), with the duel rules of that time and 250 ready-made decks.
+
+You don't need the RSPK game or any ROM for this.
+
+## Play it on Windows
+
+You need Windows 10 or 11 on a PC from about 2014 or newer, and an internet connection for the card pictures.
+
+**Once:**
+
+1. Right-click the Start button and open **Terminal (Admin)**. Type `wsl --install -d Ubuntu` and press Enter. This installs WSL, a free add-on from Microsoft that runs Linux programs.
+2. Restart the PC. Open **Ubuntu** from the Start menu once, and choose a name and password when it asks.
+3. On this page, press the green **Code** button, then **Download ZIP**. Right-click the downloaded file and choose **Extract All**.
+
+**Every time:**
+
+Double-click **Start viewer.cmd** in the extracted folder. Your browser opens the viewer after a few seconds. Keep the black window open while you play.
+
+If Windows warns about the file, choose **More info**, then **Run anyway**.
+
+**On Linux:** run `python3 viewer.py` and open http://localhost:8765. Only Python 3 is needed. Macs aren't supported.
+
+## How to play
+
+1. Pick your deck, the rival's deck and the AI. "True champion" is the strongest, and "Original game, easy level" is the gentlest.
+2. On your turn, choose one of the listed moves. The viewer can also show what the AI would do in your place.
+3. You can go back to an earlier decision and try something else.
+
+You play against the AI on your own PC. Playing against another person isn't possible.
+
+If the AI does something silly, write a note and press **Save this moment**. That makes a small file in `runs/flags`, which you can pass on. Duels you play are kept in `runs/played`. Nothing is sent anywhere by itself.
+
+## If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| "The viewer needs WSL with Ubuntu" | Do the first two steps above again. `wsl -l -v` in Terminal should list Ubuntu with version 2. If it says 1, type `wsl --set-version Ubuntu 2` |
+| The browser says it can't connect | Wait a few seconds and reload the page. The black window must still be open |
+| "Address already in use" | The viewer is already running in another window. Close that one |
+| Names but no card pictures | The pictures come from images.pokemontcg.io the first time a card is shown. Check the internet connection |
+
+To get a newer version, download the ZIP again. Copy your `runs` folder over if you want to keep your saved duels.
+
+## The AI
+
+* A neural network looks at the whole table and says how likely each side is to win. It learned from duels that the AI played against itself.
+* A planner tries many ways to play the turn, including the choices inside cards, and keeps the ones the network likes best.
+* It then plays the best of them on, through the rival's reply and its own next turn, with several guesses at the hidden cards.
+
+In best-of-five matches with random decks it beat the game's original AI about 94 times out of 100. It plays fast decks better than decks that need a long set-up.
+
+## For maintainers
+
+| File or folder | What it is |
+|---|---|
+| `viewer.py`, `viewer.html` | The viewer: a small local web server and its page |
+| `engine/rspk/` | The released engine and AI. `runner` is the duel code compiled for Linux, `data.xz` the card and rule tables, `true.net` and `true.json` the network and its settings, `start.json` the AI before it |
+| `engine/*.c` | The AI and the runner. `brain.c` scores positions, `think.c` plans, `see.c` and `net.c` are the network, `chain.c` plays by rules, `host.c` runs the duels |
+| `engine/pack.py`, `build.py` | Make a new `engine/rspk` from the RSPK repo: `make rspk` there, then `python3 engine/pack.py RSPK/build/ex` here |
+| `engine/check.py` | Compares the engine with the real game code in a processor emulator. Needs `pip install unicorn`, and the engine folder that `build.py` makes, because it needs the whole game file |
+| `engine/all.txt`, `limitless.txt` | Deck lists for tests: all 368, and the 74 tournament decks |
+| `rank.py`, `Rank the decks.cmd` | ELO ranking of all decks |
+| `worker.py`, `Test worker.cmd` | Plays test jobs from `runs/worker` on all processor threads |
+| `training/` | Makes jobs, trains the network, measures one AI against another. See its README |
+| `rules.py`, `chains.py`, `lab.py` | The rule-based AIs from before the network. The viewer still offers some of them |
+
+`runner` must fit `data.xz`: both come from the same RSPK build, and `pack.py` makes them together. This version is from RSPK commit `62967da`.
+
+**What stays out of this repo:** ROMs, card scans, saved duels and personal details. `python3 tools/check_repo.py` finds ROMs and generated files. Turn on the check for every commit with `git config core.hooksPath .githooks`.
+
+This is an unofficial fan project. It isn't connected to Nintendo, Creatures, GAME FREAK or The Pokemon Company.

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+engine/rspk/runner binary
+engine/rspk/ram binary
+*.net binary
+*.xz binary

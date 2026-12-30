@@ -1,0 +1,12 @@
+# What you make by playing and testing stays on your PC
+runs/
+cards/*
+!cards/README.md
+engine/rspk/rom
+engine/new/
+engine/old/
+__pycache__/
+
+# ROMs and saves: never commit these
+*.gba
+*.sav

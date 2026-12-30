@@ -1,0 +1,1987 @@
+# The 74 tournament decks from Limitless that the decision chains are tested with
+[0] ZAPDOS  (EX Yokohama Open, 2025-01-04)
+4 ex2-36 Elekid
+3 ex6-116 Zapdos ex
+2 ex15-29 Electabuzz
+1 ex4-64 Team Magma's Numel
+1 ex12-8 Lapras
+1 ex4-92 Raikou ex
+1 ex4-19 Team Magma's Camerupt
+1 ex15-97 Rayquaza ex
+1 ex16-101 Jolteon ~
+4 ex3-88 TV Reporter
+3 ex2-87 Lanette's Net Search
+3 ex10-86 Mary's Request
+2 ex7-86 Rocket's Admin.
+1 ex6-88 Celio's Network
+4 ex6-99 Super Scoop Up
+4 ex1-87 Pokemon Reversal
+4 ex1-80 Energy Removal 2
+2 ex14-85 Windstorm
+1 ex7-84 Pokemon Retriever
+2 ex4-74 Strength Charm
+1 ex12-75 Giant Stump
+14 ex1-109 Lightning Energy
+
+[1] FOSSIL BOX  (Brew City Showdown Summer Event - Day 1: EX, 2026-08-08)
+3 ex2-39 Kabuto
+1 ex12-36 Kabuto
+3 ex12-7 Kabutops
+3 ex2-70 Omanyte
+1 ex12-60 Omanyte
+2 ex13-13 Omastar
+1 ex12-23 Omastar
+1 ex2-19 Omastar
+1 ex2-42 Lileep
+1 ex16-7 Cradily
+1 ex10-57 Gligar
+1 ex11-22 Holon's Magneton
+2 ex7-86 Rocket's Admin.
+2 ex3-87 Mr. Briney's Compassion
+2 ex9-84 Scott
+2 ex6-88 Celio's Network
+2 ex14-72 Castaway
+1 ex13-85 Holon Adventurer
+1 ex11-92 Holon Lass
+1 ex11-97 Holon Scientist
+3 ex11-98 Holon Transceiver
+3 ex13-86 Holon Fossil
+1 ex2-91 Mysterious Fossil
+1 ex6-100 VS Seeker
+1 ex7-84 Pokemon Retriever
+2 ex10-91 Sitrus Berry
+1 ex10-92 Solid Rage
+4 ex12-77 Strange Cave
+2 ex12-72 Cursed Stone
+6 ex1-105 Fighting Energy
+2 ex1-107 Psychic Energy
+1 ex4-88 Double Rainbow Energy
+1 ex8-94 Heal Energy
+
+[2] TEAM AQUA  (Scramble Series I, 2025-06-07)
+4 ex4-3 Team Aqua's Kyogre
+3 ex4-24 Team Aqua's Cacnea
+3 ex4-1 Team Aqua's Cacturne
+1 ex12-68 Voltorb
+1 ex6-107 Electrode ex
+4 ex14-72 Castaway
+2 ex3-87 Mr. Briney's Compassion
+2 ex7-86 Rocket's Admin.
+1 ex5-92 Steven's Advice
+1 pop4-9 Pokemon Fan Club
+1 ex10-89 Professor Elm's Training Method
+1 ex4-71 Archie
+1 ex9-84 Scott
+4 ex4-75 Team Aqua Ball
+3 ex6-100 VS Seeker
+1 ex4-85 Warp Point
+3 ex4-79 Team Aqua Technical Machine 01
+4 ex14-74 Cessation Crystal
+1 ex4-76 Team Aqua Belt
+3 ex5-88 Desert Ruins
+5 ex1-106 Water Energy
+4 ex4-86 Aqua Energy
+4 ex1-93 Darkness Energy
+3 ex1-104 Grass Energy
+
+[3] FERALIGATR DELTA  ()
+4 ex15-67 Totodile
+2 ex15-27 Croconaw
+4 ex15-2 Feraligatr
+2 ex14-61 Spearow
+2 ex14-18 Fearow
+2 ex13-44 Holon's Castform
+2 ex11-70 Holon's Magnemite
+1 ex14-68 Treecko
+1 ex14-96 Sceptile ex
+1 ex15-63 Shellder
+1 ex15-14 Cloyster
+1 ex8-9 Jirachi
+4 ex7-86 Rocket's Admin.
+3 ex11-93 Holon Mentor
+3 ex5-92 Steven's Advice
+1 ex11-95 Holon Researcher
+1 ex13-85 Holon Adventurer
+1 ex11-97 Holon Scientist
+4 ex11-98 Holon Transceiver
+4 ex2-88 Rare Candy
+3 ex14-85 Windstorm
+2 ex7-84 Pokemon Retriever
+1 ex7-92 Swoop! Teleporter
+1 ex1-92 Switch
+1 ex8-89 Meteor Falls
+4 ex8-95 Scramble Energy
+4 ex4-88 Double Rainbow Energy
+
+[4] FLYGON DELTA JOLTEON  ()
+4 ex13-84 Trapinch
+2 ex13-54 Vibrava
+3 ex15-92 Flygon ex
+2 ex13-7 Flygon
+4 ex13-44 Holon's Castform
+2 ex11-69 Eevee
+2 ex11-109 Jolteon ex
+1 ex16-92 Absol ex
+1 ex13-37 Chimecho
+4 ex7-86 Rocket's Admin.
+3 ex11-93 Holon Mentor
+1 ex11-97 Holon Scientist
+1 ex11-95 Holon Researcher
+1 ex13-85 Holon Adventurer
+1 ex10-89 Professor Elm's Training Method
+4 ex11-98 Holon Transceiver
+4 ex2-88 Rare Candy
+2 ex14-85 Windstorm
+2 ex4-85 Warp Point
+2 ex6-99 Super Scoop Up
+1 ex7-84 Pokemon Retriever
+6 ex1-107 Psychic Energy
+4 ex13-98 ^ Rainbow Energy
+3 ex1-109 Lightning Energy
+
+[5] VILEPLUME  ()
+4 ex10-64 Oddish
+2 ex13-42 Gloom
+4 ex5-100 Vileplume ex
+1 ex11-21 Holon's Electrode
+4 ex7-86 Rocket's Admin.
+3 ex2-89 Wally's Training
+3 ex10-89 Professor Elm's Training Method
+3 ex7-83 Copycat
+3 ex3-88 TV Reporter
+2 ex5-92 Steven's Advice
+4 ex1-80 Energy Removal 2
+4 ex1-87 Pokemon Reversal
+4 ex2-88 Rare Candy
+2 ex4-85 Warp Point
+4 ex12-72 Cursed Stone
+1 ex14-75 Crystal Beach
+12 ex1-104 Grass Energy
+
+[6] FORETRESS MUK  (The Stambler Open [Spring 2024], 2024-05-18)
+4 ex10-66 Pineco
+4 ex10-6 Forretress
+3 ex12-54 Grimer
+3 ex12-11 Muk
+1 ex12-92 Registeel ~
+4 ex7-86 Rocket's Admin.
+2 ex11-93 Holon Mentor
+2 ex11-97 Holon Scientist
+2 ex5-92 Steven's Advice
+1 ex6-88 Celio's Network
+1 ex7-83 Copycat
+1 ex13-85 Holon Adventurer
+1 ex11-95 Holon Researcher
+4 ex11-98 Holon Transceiver
+4 ex2-91 Mysterious Fossil
+3 ex2-90 Claw Fossil
+2 ex4-85 Warp Point
+1 ex7-84 Pokemon Retriever
+1 ex6-100 VS Seeker
+3 ex12-72 Cursed Stone
+4 ex4-88 Double Rainbow Energy
+4 ex1-94 Metal Energy
+3 ex1-104 Grass Energy
+2 ex8-95 Scramble Energy
+
+[7] MEWTRIC  (Sunday Afternoon EX (Double Elim.), 2022-07-10)
+4 ex8-59 Electrike
+4 ex8-101 Manectric ex
+4 ex12-88 Mew ex
+4 ex3-88 TV Reporter
+4 ex10-89 Professor Elm's Training Method
+4 ex7-86 Rocket's Admin.
+4 ex9-84 Scott
+1 ex5-92 Steven's Advice
+4 ex4-72 Dual Ball
+4 ex6-92 Great Ball
+2 ex1-92 Switch
+2 ex12-72 Cursed Stone
+2 ex14-75 Crystal Beach
+13 ex1-109 Lightning Energy
+4 ex2-93 Multi Energy
+
+[8] METAGROSS  (Sunday Afternoon EX (Double Elim.), 2022-02-13)
+4 ex5-29 Beldum
+2 ex5-44 Metang
+3 ex16-95 Metagross ex
+2 ex5-11 Metagross
+1 ex11-11 Metagross
+1 ex8-11 Metagross
+2 ex11-80 Porygon
+2 ex11-25 Porygon2
+2 ex11-21 Holon's Electrode
+1 ex15-96 Latios ex
+4 ex7-86 Rocket's Admin.
+2 ex11-93 Holon Mentor
+2 ex5-92 Steven's Advice
+1 ex13-85 Holon Adventurer
+4 ex6-99 Super Scoop Up
+4 ex11-98 Holon Transceiver
+4 ex2-88 Rare Candy
+4 ex14-85 Windstorm
+3 ex4-85 Warp Point
+2 ex7-84 Pokemon Retriever
+2 ex1-92 Switch
+4 ex1-94 Metal Energy
+4 ex7-94 Dark Metal Energy
+
+[9] JOLTEON  (Surprise! Rocket Battle, 2026-12-12)
+2 ex2-63 Eevee
+2 ex11-69 Eevee
+4 ex11-109 Jolteon ex
+1 ex10-102 Espeon ex
+3 ex14-47 Cacnea
+4 ex14-15 Cacturne
+1 ex8-9 Jirachi
+1 ex13-44 Holon's Castform
+1 ex11-71 Holon's Voltorb
+1 ex15-101 Mew ~
+1 ex12-8 Lapras
+4 ex7-86 Rocket's Admin.
+2 ex11-93 Holon Mentor
+2 ex5-92 Steven's Advice
+1 ex11-97 Holon Scientist
+1 ex13-85 Holon Adventurer
+4 ex11-98 Holon Transceiver
+4 ex7-91 Surprise! Time Machine
+4 ex14-85 Windstorm
+2 ex4-85 Warp Point
+2 ex7-84 Pokemon Retriever
+2 ex7-92 Swoop! Teleporter
+2 ex5-85 Ancient Technical Machine [Rock]
+5 ex1-105 Fighting Energy
+4 ex2-93 Multi Energy
+
+[10] SWAMPERT METAGROSS  (EX Yokohama Open, 2025-01-04)
+2 ex5-29 Beldum
+1 ex5-44 Metang
+2 ex16-95 Metagross ex
+1 ex11-11 Metagross
+2 ex14-57 Mudkip
+1 ex14-38 Marshtomp
+2 ex14-98 Swampert ex
+1 ex8-9 Jirachi
+1 ex5-8 Jirachi
+1 ex6-61 Diglett
+1 ex14-5 Dugtrio
+1 ex6-73 Pidgey
+1 ex6-10 Pidgeot
+1 pop5-3 Mew
+4 ex7-86 Rocket's Admin.
+2 ex11-93 Holon Mentor
+1 ex13-85 Holon Adventurer
+1 ex11-97 Holon Scientist
+1 ex5-92 Steven's Advice
+4 ex11-98 Holon Transceiver
+4 ex2-88 Rare Candy
+3 ex4-85 Warp Point
+3 ex14-85 Windstorm
+2 ex7-85 Pow! Hand Extension
+1 ex7-84 Pokemon Retriever
+2 ex14-75 Crystal Beach
+1 ex5-89 Island Cave
+4 ex1-94 Metal Energy
+4 ex1-95 Rainbow Energy
+3 ex10-100 Warp Energy
+2 ex10-99 Cyclone Energy
+
+[11] ESPEON BANETTE  (The Stambler Open [Spring 2024], 2024-05-18)
+3 ex2-63 Eevee
+3 ex10-102 Espeon ex
+3 ex5-72 Shuppet
+1 ex12-85 Banette ex
+1 ex5-1 Banette
+1 ex14-1 Banette
+2 ex6-47 Porygon
+2 ex11-25 Porygon2
+1 ex8-41 Minun
+3 ex11-93 Holon Mentor
+3 ex10-89 Professor Elm's Training Method
+3 ex6-98 Prof. Oak's Research
+3 ex7-83 Copycat
+2 ex9-79 Mr. Stone's Project
+2 ex14-72 Castaway
+2 ex7-86 Rocket's Admin.
+1 ex9-84 Scott
+3 ex1-80 Energy Removal 2
+1 ex7-85 Pow! Hand Extension
+1 ex7-84 Pokemon Retriever
+2 ex10-85 Fluffy Berry
+1 ex5-91 Magnetic Storm
+1 ex8-89 Meteor Falls
+1 ex12-76 Power Tree
+14 ex1-107 Psychic Energy
+
+[12] NINJASK FOSSILS  (The Stambler Open [Winter 2024], 2024-01-13)
+4 ex11-71 Holon's Voltorb
+3 ex3-67 Nincada
+3 ex8-14 Shedinja
+1 ex3-11 Shedinja
+1 ex3-18 Ninjask
+2 ex6-61 Diglett
+2 ex14-5 Dugtrio
+2 ex5-8 Jirachi
+1 ex3-73 Spoink
+1 ex9-29 Grumpig
+1 ex8-41 Minun
+1 ex2-94 Aerodactyl ex
+1 ex13-44 Holon's Castform
+1 ex7-47 Rocket's Wobbuffet
+1 ex12-31 Dunsparce
+4 ex11-93 Holon Mentor
+2 ex5-92 Steven's Advice
+2 ex6-98 Prof. Oak's Research
+1 ex11-97 Holon Scientist
+1 ex13-85 Holon Adventurer
+1 ex7-86 Rocket's Admin.
+4 ex11-98 Holon Transceiver
+4 ex2-90 Claw Fossil
+4 ex2-91 Mysterious Fossil
+3 ex7-84 Pokemon Retriever
+2 ex7-85 Pow! Hand Extension
+2 ex14-85 Windstorm
+1 ex7-92 Swoop! Teleporter
+1 ex3-82 Balloon Berry
+1 ex10-92 Solid Rage
+1 ex8-95 Scramble Energy
+1 ex10-99 Cyclone Energy
+
+[13] DARK STEELIX  (The Stambler Open [Winter 2024], 2024-01-13)
+4 ex7-69 Onix
+4 ex7-10 Dark Steelix
+1 ex7-80 Voltorb
+1 ex6-107 Electrode ex
+3 ex3-88 TV Reporter
+3 ex7-88 Rocket's Mission
+2 ex10-86 Mary's Request
+2 ex7-86 Rocket's Admin.
+2 ex14-72 Castaway
+1 ex10-89 Professor Elm's Training Method
+4 ex6-92 Great Ball
+4 ex5-90 Life Herb
+3 ex7-89 Rocket's Poke Ball
+1 ex7-85 Pow! Hand Extension
+1 ex1-87 Pokemon Reversal
+1 ex7-84 Pokemon Retriever
+4 ex14-74 Cessation Crystal
+3 ex7-87 Rocket's Hideout
+4 ex1-93 Darkness Energy
+4 ex8-94 Heal Energy
+4 ex1-94 Metal Energy
+4 ex1-105 Fighting Energy
+
+[14] METANITE  (The Stambler Open [Winter 2024], 2024-01-13)
+4 ex11-59 Beldum
+2 ex11-49 Metang
+3 ex11-11 Metagross
+1 ex8-11 Metagross
+4 ex13-44 Holon's Castform
+3 ex11-66 Dratini
+1 ex11-42 Dragonair
+3 ex11-3 Dragonite
+1 ex14-68 Treecko
+1 ex15-101 Mew ~
+1 ex14-96 Sceptile ex
+1 ex10-105 Lugia ex
+1 ex11-70 Holon's Magnemite
+1 ex14-12 Tauros
+3 ex11-93 Holon Mentor
+2 ex11-95 Holon Researcher
+1 ex11-97 Holon Scientist
+1 ex13-85 Holon Adventurer
+1 ex7-86 Rocket's Admin.
+1 ex3-87 Mr. Briney's Compassion
+4 ex11-98 Holon Transceiver
+4 ex2-88 Rare Candy
+3 ex14-85 Windstorm
+1 ex7-84 Pokemon Retriever
+1 ex6-100 VS Seeker
+1 ex7-85 Pow! Hand Extension
+6 ex1-109 Lightning Energy
+4 ex1-94 Metal Energy
+
+[15] QUAD RAYQUAZA DELTA  (Retro Card Challenger Series 2026 - 7th Stop, 2026-09-13)
+3 ex13-16 Rayquaza
+1 ex11-13 Rayquaza
+4 ex14-72 Castaway
+4 ex10-86 Mary's Request
+3 ex5-92 Steven's Advice
+2 ex3-88 TV Reporter
+2 ex7-86 Rocket's Admin.
+4 ex1-80 Energy Removal 2
+4 ex1-91 Potion
+4 ex5-90 Life Herb
+4 ex1-87 Pokemon Reversal
+2 ex7-92 Swoop! Teleporter
+4 ex14-74 Cessation Crystal
+3 ex14-75 Crystal Beach
+4 ex1-94 Metal Energy
+4 ex11-105 Holon Energy GL
+3 ex1-106 Water Energy
+2 ex1-109 Lightning Energy
+2 ex11-106 Holon Energy WP
+1 ex1-104 Grass Energy
+
+[16] MAGMA GROUDON  (NY Snowed In 4 - Retro Edition., 2026-02-23)
+4 ex10-32 Stantler
+3 ex4-9 Team Magma's Groudon
+1 ex5-93 Groudon ex
+1 ex8-41 Minun
+1 ex7-47 Rocket's Wobbuffet
+1 pop5-17 Umbreon ~
+4 ex14-72 Castaway
+4 ex7-86 Rocket's Admin.
+2 ex2-87 Lanette's Net Search
+2 ex3-87 Mr. Briney's Compassion
+2 ex5-92 Steven's Advice
+1 ex9-84 Scott
+1 ex4-82 Team Magma Conspirator
+2 ex1-80 Energy Removal 2
+2 ex7-85 Pow! Hand Extension
+1 ex7-84 Pokemon Retriever
+1 ex14-85 Windstorm
+2 ex4-84 Team Magma Technical Machine 01
+4 ex14-74 Cessation Crystal
+1 ex3-82 Balloon Berry
+2 ex12-72 Cursed Stone
+2 ex5-88 Desert Ruins
+8 ex1-105 Fighting Energy
+4 ex1-93 Darkness Energy
+3 ex4-87 Magma Energy
+1 ex1-107 Psychic Energy
+
+[17] SALAMENCE  ()
+4 ex11-57 Bagon
+2 ex15-38 Shelgon
+3 ex8-103 Salamence ex
+1 ex3-10 Salamence
+2 ex13-77 Pidgey
+4 ex6-10 Pidgeot
+2 ex15-65 Swablu
+2 ex15-90 Altaria ex
+2 ex8-9 Jirachi
+1 ex13-37 Chimecho
+2 ex11-93 Holon Mentor
+2 ex7-86 Rocket's Admin.
+2 ex5-92 Steven's Advice
+1 ex13-85 Holon Adventurer
+1 ex11-97 Holon Scientist
+4 ex11-98 Holon Transceiver
+4 ex4-85 Warp Point
+4 ex14-85 Windstorm
+4 ex2-88 Rare Candy
+1 ex7-84 Pokemon Retriever
+1 ex7-92 Swoop! Teleporter
+1 ex4-74 Strength Charm
+4 ex8-93 Boost Energy
+3 ex1-108 Fire Energy
+3 ex1-106 Water Energy
+
+[18] JOLTEON ABSOL  (Retro Card Challenger Series 2026 - 4th Stop, 2026-05-03)
+4 ex11-69 Eevee
+3 ex11-109 Jolteon ex
+1 ex10-102 Espeon ex
+3 ex16-92 Absol ex
+2 ex6-73 Pidgey
+1 ex6-45 Pidgeotto
+2 ex6-10 Pidgeot
+1 ex16-98 Skarmory ex
+1 ex12-8 Lapras
+4 ex5-92 Steven's Advice
+4 ex7-86 Rocket's Admin.
+3 ex11-93 Holon Mentor
+1 ex10-89 Professor Elm's Training Method
+4 ex8-88 Master Ball
+4 ex6-99 Super Scoop Up
+3 ex14-85 Windstorm
+2 ex4-85 Warp Point
+2 ex7-84 Pokemon Retriever
+2 ex2-88 Rare Candy
+1 ex6-94 Mt. Moon
+4 ex1-109 Lightning Energy
+4 ex1-95 Rainbow Energy
+4 ex1-93 Darkness Energy
+
+[19] CRADILY  (Retro Card Challenger Series 2026 - 4th Stop, 2026-05-03)
+4 ex2-42 Lileep
+2 ex2-3 Cradily
+2 ex16-7 Cradily
+2 ex8-9 Jirachi
+1 ex7-72 Rattata
+1 ex6-48 Raticate
+1 ex11-22 Holon's Magneton
+1 ex15-101 Mew ~
+1 ex15-97 Rayquaza ex
+1 ex12-31 Dunsparce
+4 ex7-86 Rocket's Admin.
+2 ex5-92 Steven's Advice
+2 ex14-72 Castaway
+2 ex6-88 Celio's Network
+2 ex3-88 TV Reporter
+1 ex3-87 Mr. Briney's Compassion
+1 ex9-84 Scott
+4 ex7-85 Pow! Hand Extension
+2 ex2-92 Root Fossil
+1 ex7-84 Pokemon Retriever
+1 ex6-100 VS Seeker
+2 ex10-85 Fluffy Berry
+2 ex14-74 Cessation Crystal
+3 ex12-77 Strange Cave
+1 ex12-72 Cursed Stone
+3 ex4-88 Double Rainbow Energy
+2 ex11-105 Holon Energy GL
+2 ex10-100 Warp Energy
+2 ex8-95 Scramble Energy
+2 ex1-104 Grass Energy
+2 ex1-109 Lightning Energy
+1 ex13-98 ^ Rainbow Energy
+
+[20] MAROWAK DELTA STANTLER  ()
+3 ex7-51 Cubone
+4 ex11-10 Marowak
+3 ex10-32 Stantler
+1 ex15-101 Mew ~
+1 ex8-41 Minun
+1 ex15-97 Rayquaza ex
+1 pop5-3 Mew
+4 ex14-72 Castaway
+4 ex7-86 Rocket's Admin.
+1 ex11-95 Holon Researcher
+1 ex5-92 Steven's Advice
+1 ex9-84 Scott
+1 ex2-87 Lanette's Net Search
+4 ex7-85 Pow! Hand Extension
+4 ex1-80 Energy Removal 2
+1 ex7-84 Pokemon Retriever
+1 ex7-92 Swoop! Teleporter
+2 ex5-85 Ancient Technical Machine [Rock]
+4 ex14-74 Cessation Crystal
+1 ex3-82 Balloon Berry
+2 ex12-72 Cursed Stone
+4 ex1-105 Fighting Energy
+4 ex13-98 ^ Rainbow Energy
+4 ex1-94 Metal Energy
+2 ex8-95 Scramble Energy
+1 ex1-109 Lightning Energy
+
+[21] GOREBYSS GARDEVOIR  ()
+4 ex12-51 Clamperl
+4 ex5-18 Gorebyss
+3 ex15-61 Ralts
+2 ex15-33 Kirlia
+2 ex1-7 Gardevoir
+1 ex9-4 Gardevoir
+3 ex13-44 Holon's Castform
+1 ex5-8 Jirachi
+1 ex8-9 Jirachi
+1 ex14-68 Treecko
+1 ex14-19 Grovyle
+1 ex14-96 Sceptile ex
+1 ex11-70 Holon's Magnemite
+1 ex11-22 Holon's Magneton
+3 ex11-93 Holon Mentor
+3 ex7-86 Rocket's Admin.
+2 ex5-92 Steven's Advice
+2 ex10-89 Professor Elm's Training Method
+1 ex11-97 Holon Scientist
+1 ex13-85 Holon Adventurer
+4 ex11-98 Holon Transceiver
+4 ex14-85 Windstorm
+3 ex2-88 Rare Candy
+2 ex4-85 Warp Point
+1 ex7-84 Pokemon Retriever
+8 ex1-107 Psychic Energy
+
+[22] HARIYAMA  (Late Night EX (Single Elim.), 2022-01-17)
+4 ex1-58 Makuhita
+4 ex8-100 Hariyama ex
+3 ex12-20 Lunatone
+2 ex12-25 Solrock
+1 ex12-16 Girafarig
+1 pop5-17 Umbreon ~
+1 ex11-22 Holon's Magneton
+4 ex7-86 Rocket's Admin.
+4 ex10-89 Professor Elm's Training Method
+2 ex9-84 Scott
+1 ex11-97 Holon Scientist
+1 ex11-93 Holon Mentor
+1 ex13-85 Holon Adventurer
+4 ex1-80 Energy Removal 2
+4 ex7-92 Swoop! Teleporter
+2 ex11-98 Holon Transceiver
+1 ex7-84 Pokemon Retriever
+2 ex14-75 Crystal Beach
+2 ex12-72 Cursed Stone
+1 ex5-91 Magnetic Storm
+14 ex1-105 Fighting Energy
+1 ex2-93 Multi Energy
+
+[23] TYPHLOSION  ()
+4 ex10-54 Cyndaquil
+2 ex15-36 Quilava
+1 ex10-45 Quilava
+3 ex10-17 Typhlosion
+1 ex15-12 Typhlosion
+3 ex8-9 Jirachi
+2 ex15-44 Chikorita
+1 ex15-26 Bayleef
+2 ex15-4 Meganium
+1 ex16-101 Jolteon ~
+1 ex6-115 Moltres ex
+4 ex7-86 Rocket's Admin.
+3 ex11-93 Holon Mentor
+2 ex11-97 Holon Scientist
+1 ex13-85 Holon Adventurer
+1 ex6-88 Celio's Network
+4 ex11-98 Holon Transceiver
+2 ex2-88 Rare Candy
+2 ex7-85 Pow! Hand Extension
+1 ex4-85 Warp Point
+3 ex14-74 Cessation Crystal
+2 ex10-83 Energy Root
+2 ex5-88 Desert Ruins
+1 ex12-72 Cursed Stone
+7 ex1-108 Fire Energy
+4 ex8-95 Scramble Energy
+
+[24] CROBAT MAWILE  (Sky High Special 2026, 2026-05-23)
+3 ex7-82 Zubat
+1 ex5-83 Zubat
+1 ex8-31 Golbat
+4 ex11-2 Crobat
+4 ex14-9 Mawile
+1 ex7-3 Dark Crobat
+4 ex7-86 Rocket's Admin.
+3 ex9-84 Scott
+1 ex6-88 Celio's Network
+1 ex11-97 Holon Scientist
+1 ex11-93 Holon Mentor
+1 ex11-95 Holon Researcher
+1 ex5-92 Steven's Advice
+1 ex14-72 Castaway
+4 ex2-88 Rare Candy
+4 ex7-92 Swoop! Teleporter
+1 ex1-90 Energy Search
+1 ex11-98 Holon Transceiver
+1 ex7-85 Pow! Hand Extension
+1 ex7-84 Pokemon Retriever
+4 ex14-74 Cessation Crystal
+1 ex8-85 Crystal Shard
+1 ex14-75 Crystal Beach
+1 ex12-72 Cursed Stone
+1 ex5-88 Desert Ruins
+5 ex1-104 Grass Energy
+4 ex1-94 Metal Energy
+3 ex11-105 Holon Energy GL
+1 ex1-109 Lightning Energy
+
+[25] EXPLOUD  ()
+4 np-19 Whismur
+2 ex9-35 Loudred
+3 ex14-92 Exploud ex
+1 ex5-6 Exploud
+2 ex6-73 Pidgey
+1 ex6-45 Pidgeotto
+2 ex6-10 Pidgeot
+1 ex8-9 Jirachi
+1 ex5-8 Jirachi
+1 ex12-42 Roselia
+4 ex7-86 Rocket's Admin.
+3 ex10-89 Professor Elm's Training Method
+2 ex5-92 Steven's Advice
+2 ex11-93 Holon Mentor
+1 ex13-85 Holon Adventurer
+1 ex11-97 Holon Scientist
+1 ex3-87 Mr. Briney's Compassion
+4 ex2-88 Rare Candy
+4 ex11-98 Holon Transceiver
+1 ex7-85 Pow! Hand Extension
+1 ex7-84 Pokemon Retriever
+4 ex12-72 Cursed Stone
+4 ex10-99 Cyclone Energy
+4 ex12-82 React Energy
+2 ex10-100 Warp Energy
+2 ex8-93 Boost Energy
+2 ex8-94 Heal Energy
+
+[26] POLITOED  (Sunday Afternoon EX (Double Elim.), 2022-05-15)
+3 ex10-67 Poliwag
+3 ex6-46 Poliwhirl
+3 ex10-107 Politoed ex
+2 ex12-31 Dunsparce
+1 ex6-61 Diglett
+1 ex14-5 Dugtrio
+1 ex11-22 Holon's Magneton
+4 ex10-89 Professor Elm's Training Method
+3 ex5-92 Steven's Advice
+2 ex7-86 Rocket's Admin.
+2 ex7-83 Copycat
+2 ex15-76 Island Hermit
+2 ex9-84 Scott
+4 ex2-90 Claw Fossil
+4 ex2-91 Mysterious Fossil
+4 ex2-92 Root Fossil
+3 ex6-92 Great Ball
+4 ex9-75 Battle Frontier
+8 ex1-106 Water Energy
+4 ex11-106 Holon Energy WP
+
+[27] ELECTABUZZ  (Sunday Afternoon EX (Double Elim.), 2022-02-27)
+3 ex2-36 Elekid
+1 ex15-48 Elekid
+3 ex10-22 Electabuzz
+1 ex15-29 Electabuzz
+2 ex8-74 Slugma
+2 ex8-20 Magcargo
+1 ex10-41 Magcargo
+2 ex5-80 Voltorb
+2 ex6-107 Electrode ex
+1 ex5-5 Electrode
+1 ex16-49 Chinchou
+1 ex5-38 Lanturn
+1 ex11-12 Mewtwo
+1 ex6-116 Zapdos ex
+1 ex10-34 Aipom
+4 ex6-88 Celio's Network
+4 ex10-86 Mary's Request
+4 ex2-87 Lanette's Net Search
+2 ex14-85 Windstorm
+2 ex4-85 Warp Point
+1 ex7-84 Pokemon Retriever
+1 ex7-91 Surprise! Time Machine
+1 ex4-74 Strength Charm
+1 ex5-85 Ancient Technical Machine [Rock]
+11 ex1-109 Lightning Energy
+4 ex8-93 Boost Energy
+2 ex4-88 Double Rainbow Energy
+
+[28] ARMALDO  (Sunday Afternoon EX (Double Elim.), 2022-01-30)
+4 ex12-29 Anorith
+4 ex2-1 Armaldo
+4 ex8-23 Sableye
+3 ex11-21 Holon's Electrode
+1 ex13-35 Aerodactyl
+1 ex2-94 Aerodactyl ex
+4 ex7-83 Copycat
+4 ex6-88 Celio's Network
+3 ex9-84 Scott
+3 ex7-86 Rocket's Admin.
+4 ex1-80 Energy Removal 2
+3 ex1-87 Pokemon Reversal
+2 ex1-92 Switch
+2 ex2-90 Claw Fossil
+4 ex12-77 Strange Cave
+6 ex1-105 Fighting Energy
+4 ex1-93 Darkness Energy
+4 ex2-93 Multi Energy
+
+[29] ELECTRODE  ()
+4 ex5-80 Voltorb
+4 ex6-107 Electrode ex
+2 ex15-97 Rayquaza ex
+2 ex12-8 Lapras
+1 ex12-16 Girafarig
+1 ex15-101 Mew ~
+4 ex10-89 Professor Elm's Training Method
+4 ex7-86 Rocket's Admin.
+3 ex3-88 TV Reporter
+2 ex2-87 Lanette's Net Search
+4 ex7-85 Pow! Hand Extension
+4 ex1-80 Energy Removal 2
+4 ex4-72 Dual Ball
+3 ex14-85 Windstorm
+3 ex6-99 Super Scoop Up
+8 ex1-109 Lightning Energy
+4 ex13-98 ^ Rainbow Energy
+3 ex1-95 Rainbow Energy
+
+[30] BOMBSAUR  ()
+4 ex6-54 Bulbasaur
+1 ex14-35 Ivysaur
+1 ex14-34 Ivysaur
+1 ex6-35 Ivysaur
+4 ex14-28 Venusaur
+1 ex6-112 Venusaur ex
+2 ex12-68 Voltorb
+2 ex6-107 Electrode ex
+2 ex12-42 Roselia
+1 ex13-44 Holon's Castform
+1 ex8-9 Jirachi
+4 ex7-86 Rocket's Admin.
+2 ex5-92 Steven's Advice
+2 ex11-93 Holon Mentor
+1 ex11-97 Holon Scientist
+1 ex13-85 Holon Adventurer
+4 ex11-98 Holon Transceiver
+4 ex14-85 Windstorm
+3 ex7-85 Pow! Hand Extension
+3 ex2-88 Rare Candy
+1 ex7-84 Pokemon Retriever
+1 ex5-84 Ancient Technical Machine [Ice]
+4 ex12-82 React Energy
+3 ex4-88 Double Rainbow Energy
+2 ex8-94 Heal Energy
+2 ex8-95 Scramble Energy
+2 ex10-100 Warp Energy
+1 ex1-95 Rainbow Energy
+
+[31] SHIFTRY  ()
+2 ex8-71 Seedot
+1 ex12-61 Seedot
+3 ex8-43 Nuzleaf
+3 ex5-14 Shiftry
+1 ex11-72 Koffing
+1 ex8-62 Koffing
+2 ex8-51 Weezing
+2 ex10-32 Stantler
+1 ex8-41 Minun
+4 ex14-72 Castaway
+4 ex7-86 Rocket's Admin.
+2 ex3-87 Mr. Briney's Compassion
+2 ex2-87 Lanette's Net Search
+2 ex6-88 Celio's Network
+2 ex7-83 Copycat
+1 ex9-84 Scott
+1 ex5-92 Steven's Advice
+1 ex2-88 Rare Candy
+1 ex4-85 Warp Point
+1 ex6-100 VS Seeker
+4 ex14-74 Cessation Crystal
+1 ex10-83 Energy Root
+2 ex5-88 Desert Ruins
+2 ex12-72 Cursed Stone
+4 ex4-88 Double Rainbow Energy
+4 ex1-104 Grass Energy
+4 ex1-93 Darkness Energy
+1 ex2-93 Multi Energy
+1 ex10-100 Warp Energy
+
+[32] WALREIN  ()
+4 ex5-74 Spheal
+3 ex12-43 Sealeo
+1 ex5-47 Sealeo
+2 ex16-99 Walrein ex
+2 ex12-89 Walrein ex
+2 ex13-77 Pidgey
+1 ex6-45 Pidgeotto
+2 ex6-10 Pidgeot
+2 ex5-8 Jirachi
+1 ex14-94 Jirachi ex
+1 ex11-70 Holon's Magnemite
+1 ex15-96 Latios ex
+3 ex7-86 Rocket's Admin.
+2 ex5-92 Steven's Advice
+2 ex11-93 Holon Mentor
+1 ex11-97 Holon Scientist
+1 ex13-85 Holon Adventurer
+4 ex11-98 Holon Transceiver
+4 ex6-99 Super Scoop Up
+4 ex2-88 Rare Candy
+3 ex7-91 Surprise! Time Machine
+2 ex14-85 Windstorm
+1 ex7-84 Pokemon Retriever
+2 ex14-75 Crystal Beach
+7 ex1-106 Water Energy
+1 ex1-107 Psychic Energy
+1 ex2-93 Multi Energy
+
+[33] EXPLOUD  ()
+4 np-19 Whismur
+4 ex9-35 Loudred
+4 ex5-6 Exploud
+1 ex14-92 Exploud ex
+2 ex6-37 Lickitung
+1 ex3-58 Horsea
+1 ex7-12 Kingdra
+4 ex6-88 Celio's Network
+4 ex5-92 Steven's Advice
+2 ex7-86 Rocket's Admin.
+2 ex11-93 Holon Mentor
+1 ex11-97 Holon Scientist
+4 ex2-88 Rare Candy
+3 ex11-98 Holon Transceiver
+1 ex5-85 Ancient Technical Machine [Rock]
+4 ex14-74 Cessation Crystal
+4 ex12-72 Cursed Stone
+6 ex1-106 Water Energy
+4 ex8-94 Heal Energy
+4 ex8-93 Boost Energy
+
+[34] DARK SLOWKING  (Sunday Evening EX (Double Elim.), 2022-04-10)
+4 ex10-72 Slowpoke
+4 ex7-9 Dark Slowking
+2 ex10-14 Slowking
+1 ex12-16 Girafarig
+4 ex10-86 Mary's Request
+3 ex5-92 Steven's Advice
+3 ex14-72 Castaway
+3 ex1-89 Professor Birch
+2 ex7-86 Rocket's Admin.
+4 ex6-92 Great Ball
+3 ex7-89 Rocket's Poke Ball
+2 ex7-84 Pokemon Retriever
+4 ex6-91 EXP.ALL
+2 ex14-74 Cessation Crystal
+1 ex14-81 Mysterious Shard
+1 ex8-85 Crystal Shard
+3 ex14-75 Crystal Beach
+10 ex1-107 Psychic Energy
+4 ex1-93 Darkness Energy
+
+[35] MEDICHAM  (Sunday Afternoon EX (Double Elim.), 2022-01-23)
+4 ex9-55 Meditite
+4 ex9-95 Medicham ex
+4 ex8-9 Jirachi
+1 ex2-26 Wobbuffet
+1 ex11-22 Holon's Magneton
+4 ex7-86 Rocket's Admin.
+4 ex10-89 Professor Elm's Training Method
+3 ex10-86 Mary's Request
+2 ex5-92 Steven's Advice
+2 ex9-84 Scott
+4 ex7-85 Pow! Hand Extension
+4 ex7-92 Swoop! Teleporter
+3 ex1-80 Energy Removal 2
+3 ex5-89 Island Cave
+2 ex4-78 Team Aqua Hideout
+6 ex1-105 Fighting Energy
+5 ex1-107 Psychic Energy
+4 ex1-94 Metal Energy
+
+[36] ZRE  (Ruby & Sapphire Championship , 2026-12-11)
+4 ex7-44 Magmar
+3 ex5-80 Voltorb
+4 ex6-107 Electrode ex
+2 ex8-102 Rayquaza ex
+2 ex12-8 Lapras
+2 ex6-116 Zapdos ex
+1 ex12-25 Solrock
+1 ex12-20 Lunatone
+1 ex12-16 Girafarig
+4 ex7-86 Rocket's Admin.
+4 ex3-88 TV Reporter
+2 ex2-87 Lanette's Net Search
+4 ex7-85 Pow! Hand Extension
+3 ex14-85 Windstorm
+3 ex4-72 Dual Ball
+2 ex4-85 Warp Point
+2 ex9-75 Battle Frontier
+10 ex1-109 Lightning Energy
+6 ex1-108 Fire Energy
+
+[37] MUK  (Late Night EX (Single Elim.), 2022-02-14)
+4 ex12-54 Grimer
+4 ex3-96 Muk ex
+4 ex10-86 Mary's Request
+4 ex3-88 TV Reporter
+3 ex10-89 Professor Elm's Training Method
+2 ex5-92 Steven's Advice
+4 ex6-92 Great Ball
+4 ex1-80 Energy Removal 2
+4 ex1-87 Pokemon Reversal
+3 ex4-85 Warp Point
+1 ex7-84 Pokemon Retriever
+1 ex6-100 VS Seeker
+4 ex12-72 Cursed Stone
+3 ex14-75 Crystal Beach
+15 ex1-104 Grass Energy
+
+[38] RAT LOCK  (Scramble Series I, 2025-06-07)
+3 ex7-72 Rattata
+2 ex6-48 Raticate
+2 ex3-80 Treecko
+1 ex14-19 Grovyle
+2 ex14-96 Sceptile ex
+2 ex6-73 Pidgey
+4 ex6-10 Pidgeot
+2 ex11-70 Holon's Magnemite
+2 ex8-9 Jirachi
+1 pop5-16 Espeon ~
+1 ex12-71 Wynaut
+1 ex10-32 Stantler
+1 ex7-47 Rocket's Wobbuffet
+1 ex12-28 Wobbuffet
+1 ex10-122 Unown
+1 ex10-30 Murkrow
+3 ex11-93 Holon Mentor
+3 ex7-86 Rocket's Admin.
+2 ex3-87 Mr. Briney's Compassion
+1 ex11-97 Holon Scientist
+1 ex13-85 Holon Adventurer
+4 ex11-98 Holon Transceiver
+4 ex2-88 Rare Candy
+4 ex7-85 Pow! Hand Extension
+2 ex14-85 Windstorm
+1 ex7-84 Pokemon Retriever
+1 ex14-75 Crystal Beach
+1 ex12-75 Giant Stump
+1 ex4-78 Team Aqua Hideout
+3 ex1-107 Psychic Energy
+1 ex10-100 Warp Energy
+1 ex10-99 Cyclone Energy
+
+[39] BOMBTAR  (Brew City Showdown Summer Event - Day 1: EX, 2026-08-08)
+3 ex11-73 Larvitar
+2 ex7-41 Dark Pupitar
+3 ex7-19 Dark Tyranitar
+2 ex7-80 Voltorb
+2 ex6-107 Electrode ex
+2 ex6-73 Pidgey
+3 ex6-10 Pidgeot
+2 ex8-9 Jirachi
+1 ex11-71 Holon's Voltorb
+4 ex7-86 Rocket's Admin.
+2 ex11-93 Holon Mentor
+1 ex13-85 Holon Adventurer
+1 ex11-97 Holon Scientist
+1 ex5-92 Steven's Advice
+1 ex3-87 Mr. Briney's Compassion
+4 ex11-98 Holon Transceiver
+4 ex7-85 Pow! Hand Extension
+4 ex2-88 Rare Candy
+3 ex4-85 Warp Point
+2 ex14-85 Windstorm
+1 ex6-100 VS Seeker
+2 ex5-85 Ancient Technical Machine [Rock]
+1 ex10-92 Solid Rage
+4 ex1-93 Darkness Energy
+3 ex8-95 Scramble Energy
+2 ex8-94 Heal Energy
+
+[40] RAYLER  (Brew City Showdown Day 1: EX, 2025-07-19)
+4 ex10-32 Stantler
+3 ex15-97 Rayquaza ex
+1 ex8-41 Minun
+4 ex14-72 Castaway
+4 ex7-86 Rocket's Admin.
+4 ex10-86 Mary's Request
+2 pop4-9 Pokemon Fan Club
+1 ex9-79 Mr. Stone's Project
+4 ex6-100 VS Seeker
+4 ex7-85 Pow! Hand Extension
+4 ex6-99 Super Scoop Up
+4 ex1-80 Energy Removal 2
+1 ex1-87 Pokemon Reversal
+4 ex14-74 Cessation Crystal
+1 ex3-82 Balloon Berry
+2 ex12-72 Cursed Stone
+13 ex1-109 Lightning Energy
+
+[41] DRAGTRODE SNEASEL  (The Holon Open - October, 2026-10-25)
+4 ex7-103 Rocket's Sneasel ex
+3 ex7-53 Dratini
+3 ex7-31 Dark Dragonair
+3 ex7-15 Dark Dragonite
+2 ex12-68 Voltorb
+2 ex7-4 Dark Electrode
+2 ex11-21 Holon's Electrode
+4 ex5-92 Steven's Advice
+3 ex11-93 Holon Mentor
+2 ex7-86 Rocket's Admin.
+2 ex15-80 Professor Oak's Research
+1 ex11-97 Holon Scientist
+1 ex13-85 Holon Adventurer
+4 ex11-98 Holon Transceiver
+4 ex7-89 Rocket's Poke Ball
+4 ex14-85 Windstorm
+4 ex4-85 Warp Point
+4 ex1-93 Darkness Energy
+4 ex7-95 R Energy
+4 ex7-94 Dark Metal Energy
+
+[42] RAI-EGGS  ()
+4 ex13-65 Exeggcute
+4 ex13-41 Exeggutor
+4 ex13-79 Pikachu
+4 ex13-15 Raichu
+2 ex11-70 Holon's Magnemite
+2 ex13-44 Holon's Castform
+4 ex6-98 Prof. Oak's Research
+4 ex11-93 Holon Mentor
+4 ex5-92 Steven's Advice
+1 ex13-85 Holon Adventurer
+1 ex11-95 Holon Researcher
+1 ex11-97 Holon Scientist
+4 ex1-80 Energy Removal 2
+4 ex11-98 Holon Transceiver
+4 ex7-84 Pokemon Retriever
+1 ex5-85 Ancient Technical Machine [Rock]
+4 ex12-72 Cursed Stone
+4 ex4-88 Double Rainbow Energy
+4 ex8-95 Scramble Energy
+
+[43] GARDEVOIR DELTA  ()
+4 ex2-74 Ralts
+2 ex15-33 Kirlia
+2 ex15-93 Gardevoir ex
+2 ex11-6 Gardevoir
+1 ex1-7 Gardevoir
+2 ex13-77 Pidgey
+4 ex6-10 Pidgeot
+2 ex13-44 Holon's Castform
+2 ex8-9 Jirachi
+1 ex14-68 Treecko
+1 ex14-96 Sceptile ex
+1 ex5-98 Regirock ex
+1 ex15-101 Mew ~
+1 ex11-70 Holon's Magnemite
+2 ex5-92 Steven's Advice
+2 ex7-86 Rocket's Admin.
+2 ex11-93 Holon Mentor
+1 ex11-97 Holon Scientist
+1 ex11-95 Holon Researcher
+1 ex13-85 Holon Adventurer
+4 ex11-98 Holon Transceiver
+4 ex14-85 Windstorm
+4 ex2-88 Rare Candy
+4 ex4-85 Warp Point
+2 ex7-84 Pokemon Retriever
+1 ex7-85 Pow! Hand Extension
+1 ex12-75 Giant Stump
+3 ex1-107 Psychic Energy
+2 ex10-100 Warp Energy
+
+[44] OTHER  (The Holon Open - January, 2026-01-25)
+2 ex2-74 Ralts
+1 ex15-61 Ralts
+1 ex11-47 Kirlia
+1 ex15-33 Kirlia
+2 ex11-6 Gardevoir
+1 ex15-93 Gardevoir ex
+3 ex13-44 Holon's Castform
+2 ex13-77 Pidgey
+1 ex13-49 Pidgeotto
+2 ex6-10 Pidgeot
+1 ex5-8 Jirachi
+1 ex8-9 Jirachi
+1 ex14-68 Treecko
+1 ex14-19 Grovyle
+1 ex14-96 Sceptile ex
+1 ex10-32 Stantler
+1 ex5-98 Regirock ex
+1 ex11-70 Holon's Magnemite
+1 ex15-101 Mew ~
+3 ex7-86 Rocket's Admin.
+3 ex11-93 Holon Mentor
+1 ex11-95 Holon Researcher
+1 ex13-85 Holon Adventurer
+1 ex11-97 Holon Scientist
+1 ex7-111 Here Comes Team Rocket!
+4 ex14-85 Windstorm
+4 ex11-98 Holon Transceiver
+3 ex2-88 Rare Candy
+2 ex7-84 Pokemon Retriever
+2 ex4-85 Warp Point
+1 ex7-85 Pow! Hand Extension
+1 ex12-75 Giant Stump
+3 ex10-100 Warp Energy
+2 ex13-98 ^ Rainbow Energy
+1 ex1-94 Metal Energy
+1 ex10-99 Cyclone Energy
+1 ex1-107 Psychic Energy
+
+[45] CAMLER  (EX Mega Battle  July 2022 ( Grinch Bonus), 2022-07-03)
+4 ex3-70 Numel
+3 ex8-4 Camerupt
+4 ex10-32 Stantler
+1 ex10-122 Unown
+4 ex7-86 Rocket's Admin.
+4 ex14-72 Castaway
+2 ex6-88 Celio's Network
+2 ex9-84 Scott
+1 ex10-86 Mary's Request
+1 ex2-87 Lanette's Net Search
+1 pop4-9 Pokemon Fan Club
+1 ex5-92 Steven's Advice
+4 ex7-85 Pow! Hand Extension
+4 ex1-80 Energy Removal 2
+4 ex14-74 Cessation Crystal
+1 ex10-85 Fluffy Berry
+1 ex3-82 Balloon Berry
+3 ex12-72 Cursed Stone
+2 ex4-78 Team Aqua Hideout
+10 ex1-108 Fire Energy
+3 ex8-94 Heal Energy
+
+[46] ARMALDO GROUDON  (Sunday Afternoon EX (Double Elim.), 2022-02-20)
+3 ex12-29 Anorith
+2 ex12-84 Armaldo ex
+1 ex2-1 Armaldo
+1 ex12-1 Aerodactyl
+1 ex13-35 Aerodactyl
+1 ex5-93 Groudon ex
+1 ex11-22 Holon's Magneton
+4 ex7-86 Rocket's Admin.
+4 ex14-72 Castaway
+3 ex10-89 Professor Elm's Training Method
+3 ex10-86 Mary's Request
+2 ex9-84 Scott
+1 ex3-88 TV Reporter
+1 ex7-83 Copycat
+4 ex1-91 Potion
+1 ex4-85 Warp Point
+3 ex1-85 Oran Berry
+1 ex4-74 Strength Charm
+1 ex8-85 Crystal Shard
+1 ex3-83 Buffer Piece
+4 ex12-77 Strange Cave
+10 ex1-105 Fighting Energy
+4 ex12-82 React Energy
+2 ex10-100 Warp Energy
+1 ex8-95 Scramble Energy
+
+[47] BANETTE  (The Holon Open - October, 2026-10-25)
+4 ex14-40 Shuppet
+3 ex12-85 Banette ex
+1 ex14-1 Banette
+1 ex14-94 Jirachi ex
+1 pop5-3 Mew
+1 ex15-101 Mew ~
+1 ex8-36 Lunatone
+1 ex12-25 Solrock
+1 ex12-16 Girafarig
+1 ex15-17 Jynx
+1 ex10-31 Smoochum
+1 ex11-12 Mewtwo
+1 ex11-70 Holon's Magnemite
+4 ex11-93 Holon Mentor
+3 ex5-92 Steven's Advice
+2 ex7-86 Rocket's Admin.
+2 ex13-85 Holon Adventurer
+2 ex11-97 Holon Scientist
+4 ex11-98 Holon Transceiver
+3 ex14-85 Windstorm
+3 ex1-87 Pokemon Reversal
+2 ex4-85 Warp Point
+1 ex7-92 Swoop! Teleporter
+1 ex7-84 Pokemon Retriever
+3 ex8-85 Crystal Shard
+6 ex1-107 Psychic Energy
+4 ex1-95 Rainbow Energy
+2 ex10-100 Warp Energy
+
+[48] SWAMPERT STEELIX  (EX Yokohama Open, 2025-01-04)
+2 ex6-73 Pidgey
+4 ex6-10 Pidgeot
+2 ex14-57 Mudkip
+1 ex9-36 Marshtomp
+2 ex14-98 Swampert ex
+2 ex10-65 Onix
+2 ex10-109 Steelix ex
+2 ex8-9 Jirachi
+1 ex13-44 Holon's Castform
+1 pop5-3 Mew
+1 ex14-94 Jirachi ex
+4 ex7-86 Rocket's Admin.
+2 ex13-85 Holon Adventurer
+2 ex11-93 Holon Mentor
+4 ex11-98 Holon Transceiver
+4 ex2-88 Rare Candy
+3 ex14-85 Windstorm
+2 ex7-84 Pokemon Retriever
+2 ex7-85 Pow! Hand Extension
+1 ex4-85 Warp Point
+1 ex12-75 Giant Stump
+1 ex5-89 Island Cave
+4 ex1-95 Rainbow Energy
+4 ex1-94 Metal Energy
+4 ex10-100 Warp Energy
+2 ex8-94 Heal Energy
+
+[49] BLASTOISE LUGIA  (EX Yokohama Open, 2025-01-04)
+4 ex13-44 Holon's Castform
+2 ex6-73 Pidgey
+1 ex6-45 Pidgeotto
+2 ex6-10 Pidgeot
+2 ex6-83 Squirtle
+1 ex6-50 Wartortle
+2 ex6-104 Blastoise ex
+2 ex10-105 Lugia ex
+1 ex8-9 Jirachi
+1 ex5-8 Jirachi
+1 ex6-61 Diglett
+1 ex14-5 Dugtrio
+1 ex14-99 Alakazam ~
+1 ex10-15 Sudowoodo
+1 ex11-71 Holon's Voltorb
+1 ex6-4 Ditto
+1 pop2-17 Celebi ex
+1 pop5-3 Mew
+1 ex13-37 Chimecho
+1 ex14-95 Kyogre ex
+4 ex11-93 Holon Mentor
+2 ex7-86 Rocket's Admin.
+1 ex11-97 Holon Scientist
+1 ex13-85 Holon Adventurer
+4 ex11-98 Holon Transceiver
+4 ex2-88 Rare Candy
+3 ex7-84 Pokemon Retriever
+2 ex14-85 Windstorm
+2 ex4-85 Warp Point
+1 ex7-85 Pow! Hand Extension
+2 ex12-76 Power Tree
+1 ex12-75 Giant Stump
+5 ex1-106 Water Energy
+
+[50] FLARIADOS  ()
+4 ex10-75 Spinarak
+4 ex10-2 Ariados
+3 ex2-63 Eevee
+1 ex11-69 Eevee
+4 ex11-108 Flareon ex
+1 ex10-102 Espeon ex
+1 ex12-16 Girafarig
+1 ex11-22 Holon's Magneton
+1 ex6-4 Ditto
+4 ex10-89 Professor Elm's Training Method
+4 ex7-86 Rocket's Admin.
+4 ex10-86 Mary's Request
+3 ex5-92 Steven's Advice
+4 ex6-99 Super Scoop Up
+3 ex6-92 Great Ball
+2 ex14-85 Windstorm
+3 ex12-74 Full Flame
+1 ex9-75 Battle Frontier
+6 ex1-104 Grass Energy
+4 ex2-93 Multi Energy
+2 ex1-108 Fire Energy
+
+[51] LATIAS MEWTWO DELTA  (Holon Cup NA 2026, 2026-06-14)
+3 ex13-44 Holon's Castform
+2 ex15-95 Latias ex
+2 ex11-12 Mewtwo
+2 ex14-94 Jirachi ex
+2 ex15-96 Latios ex
+1 ex5-98 Regirock ex
+1 ex5-94 Kyogre ex
+1 ex5-93 Groudon ex
+1 ex12-8 Lapras
+1 ex10-105 Lugia ex
+1 ex11-70 Holon's Magnemite
+1 ex14-99 Alakazam ~
+1 ex10-32 Stantler
+1 ex15-97 Rayquaza ex
+3 ex11-93 Holon Mentor
+3 ex14-72 Castaway
+1 ex2-87 Lanette's Net Search
+1 ex13-85 Holon Adventurer
+1 ex11-97 Holon Scientist
+1 ex3-87 Mr. Briney's Compassion
+1 ex9-84 Scott
+4 ex11-98 Holon Transceiver
+4 ex14-85 Windstorm
+2 ex7-84 Pokemon Retriever
+3 ex3-82 Balloon Berry
+3 ex12-75 Giant Stump
+1 ex11-96 Holon Ruins
+5 ex1-107 Psychic Energy
+5 ex1-106 Water Energy
+2 ex1-109 Lightning Energy
+
+[52] TYRANITAR DELTA  (The Stambler Open [Autumn 2024], 2024-11-16)
+3 ex15-52 Larvitar
+2 ex11-51 Pupitar
+2 ex15-99 Tyranitar ex
+1 ex11-16 Tyranitar
+2 ex13-77 Pidgey
+1 ex13-49 Pidgeotto
+3 ex6-10 Pidgeot
+2 ex13-44 Holon's Castform
+1 ex11-87 Weedle
+1 ex11-1 Beedrill
+1 ex15-20 Mantine
+1 ex15-101 Mew ~
+1 ex11-71 Holon's Voltorb
+1 ex15-97 Rayquaza ex
+1 ex8-9 Jirachi
+4 ex7-86 Rocket's Admin.
+2 ex11-93 Holon Mentor
+1 ex11-97 Holon Scientist
+1 ex5-92 Steven's Advice
+1 ex11-95 Holon Researcher
+1 ex13-85 Holon Adventurer
+4 ex11-98 Holon Transceiver
+4 ex14-85 Windstorm
+4 ex2-88 Rare Candy
+3 ex7-85 Pow! Hand Extension
+2 ex7-84 Pokemon Retriever
+1 ex4-85 Warp Point
+1 ex7-92 Swoop! Teleporter
+4 ex1-109 Lightning Energy
+2 ex10-100 Warp Energy
+1 ex8-95 Scramble Energy
+1 ex10-99 Cyclone Energy
+
+[53] BOMBCATTY  (Surprise! Rocket Battle, 2026-12-12)
+4 ex1-44 Skitty
+4 ex1-5 Delcatty
+1 ex14-91 Delcatty ex
+3 ex7-80 Voltorb
+3 ex6-107 Electrode ex
+1 ex12-16 Girafarig
+4 ex7-86 Rocket's Admin.
+4 ex2-89 Wally's Training
+4 ex6-92 Great Ball
+4 ex7-85 Pow! Hand Extension
+4 ex8-88 Master Ball
+4 ex14-85 Windstorm
+3 ex7-91 Surprise! Time Machine
+4 ex8-95 Scramble Energy
+4 ex10-99 Cyclone Energy
+3 ex11-105 Holon Energy GL
+3 ex1-109 Lightning Energy
+2 ex1-104 Grass Energy
+1 ex8-93 Boost Energy
+
+[54] SCIZOR  ()
+4 ex10-108 Scizor ex
+4 ex10-46 Scyther
+1 ex7-59 Houndour
+1 ex10-7 Houndoom
+1 ex8-9 Jirachi
+4 ex5-92 Steven's Advice
+4 ex6-98 Prof. Oak's Research
+3 ex7-83 Copycat
+3 ex7-86 Rocket's Admin.
+4 ex1-80 Energy Removal 2
+4 ex1-86 Poke Ball
+3 ex1-87 Pokemon Reversal
+1 ex7-92 Swoop! Teleporter
+3 ex4-74 Strength Charm
+2 ex12-72 Cursed Stone
+4 ex7-94 Dark Metal Energy
+4 ex1-94 Metal Energy
+3 ex8-93 Boost Energy
+3 ex10-100 Warp Energy
+2 ex10-99 Cyclone Energy
+1 ex1-95 Rainbow Energy
+1 ex8-95 Scramble Energy
+
+[55] EXEGGUTOR RAYQUAZA DELTA  ()
+4 ex13-65 Exeggcute
+4 ex13-41 Exeggutor
+3 ex15-97 Rayquaza ex
+2 ex14-94 Jirachi ex
+1 ex13-44 Holon's Castform
+1 pop5-3 Mew
+1 ex10-32 Stantler
+1 ex15-101 Mew ~
+1 ex11-70 Holon's Magnemite
+1 ex15-19 Lickitung
+3 ex14-72 Castaway
+3 ex7-86 Rocket's Admin.
+2 ex11-93 Holon Mentor
+1 ex11-97 Holon Scientist
+1 ex2-87 Lanette's Net Search
+1 ex13-85 Holon Adventurer
+1 ex6-98 Prof. Oak's Research
+1 ex5-92 Steven's Advice
+1 ex9-84 Scott
+1 ex11-95 Holon Researcher
+4 ex11-98 Holon Transceiver
+1 ex7-84 Pokemon Retriever
+3 ex14-74 Cessation Crystal
+1 ex3-82 Balloon Berry
+4 ex12-72 Cursed Stone
+4 ex1-107 Psychic Energy
+4 ex1-109 Lightning Energy
+2 ex2-93 Multi Energy
+2 ex10-100 Warp Energy
+1 ex1-105 Fighting Energy
+
+[56] DRAGTRODE  (Brew City Showdown Day 2: EX (2-on-2), 2025-07-20)
+4 ex2-60 Dunsparce
+3 ex7-53 Dratini
+3 ex7-31 Dark Dragonair
+1 ex7-80 Voltorb
+1 ex6-85 Voltorb
+2 ex7-4 Dark Electrode
+1 ex15-101 Mew ~
+1 ex11-22 Holon's Magneton
+1 ex12-26 Spinda
+1 ex12-16 Girafarig
+1 ex12-20 Lunatone
+1 ex4-42 Meowth
+1 ex12-25 Solrock
+3 ex7-15 Dark Dragonite
+4 ex7-88 Rocket's Mission
+3 ex7-86 Rocket's Admin.
+3 ex5-92 Steven's Advice
+2 ex3-87 Mr. Briney's Compassion
+4 ex14-85 Windstorm
+4 ex7-92 Swoop! Teleporter
+3 ex7-89 Rocket's Poke Ball
+1 ex7-84 Pokemon Retriever
+1 ex6-100 VS Seeker
+4 ex7-94 Dark Metal Energy
+4 ex1-93 Darkness Energy
+3 ex1-95 Rainbow Energy
+
+[57] MEGANIUM  (The Holon Cup @ EUIC, 2025-02-23)
+3 ex15-44 Chikorita
+1 ex10-51 Chikorita
+2 ex15-26 Bayleef
+1 ex10-35 Bayleef
+3 ex15-4 Meganium
+2 ex10-106 Meganium ex
+4 ex13-44 Holon's Castform
+2 ex13-77 Pidgey
+1 ex6-45 Pidgeotto
+2 ex6-10 Pidgeot
+1 ex13-37 Chimecho
+1 ex15-97 Rayquaza ex
+1 ex14-94 Jirachi ex
+1 ex8-106 Latios ~
+1 pop5-3 Mew
+1 ex11-70 Holon's Magnemite
+3 ex7-86 Rocket's Admin.
+2 ex11-93 Holon Mentor
+1 ex11-91 Holon Farmer
+1 ex13-85 Holon Adventurer
+1 ex11-95 Holon Researcher
+1 ex5-92 Steven's Advice
+1 ex3-87 Mr. Briney's Compassion
+4 ex2-88 Rare Candy
+4 ex11-98 Holon Transceiver
+3 ex14-85 Windstorm
+1 ex7-84 Pokemon Retriever
+1 ex12-75 Giant Stump
+5 ex1-104 Grass Energy
+2 ex10-100 Warp Energy
+1 ex13-98 ^ Rainbow Energy
+1 ex1-107 Psychic Energy
+1 ex2-93 Multi Energy
+
+[58] KINGDRA DELTA  (Card Party 3 RS-PK, 2025-10-04)
+4 ex13-66 Horsea
+2 ex15-22 Seadra
+4 ex15-94 Kingdra ex
+4 ex13-44 Holon's Castform
+2 ex6-81 Spearow
+2 ex14-18 Fearow
+1 ex15-65 Swablu
+1 ex15-90 Altaria ex
+1 ex13-37 Chimecho
+1 ex11-70 Holon's Magnemite
+4 ex7-86 Rocket's Admin.
+3 ex11-93 Holon Mentor
+2 ex11-95 Holon Researcher
+1 ex11-97 Holon Scientist
+1 ex11-91 Holon Farmer
+1 ex13-85 Holon Adventurer
+1 ex5-92 Steven's Advice
+4 ex11-98 Holon Transceiver
+4 ex2-88 Rare Candy
+3 ex14-85 Windstorm
+2 ex4-85 Warp Point
+8 ex1-105 Fighting Energy
+4 ex11-104 Holon Energy FF
+
+[59] BOMBCHAMP  (EX Mega Battle  October 2022, 2022-10-02)
+4 ex5-64 Machop
+2 ex16-33 Machoke
+3 ex12-9 Machamp
+2 ex12-68 Voltorb
+2 ex6-107 Electrode ex
+2 ex6-73 Pidgey
+2 ex6-10 Pidgeot
+2 ex8-9 Jirachi
+4 ex7-86 Rocket's Admin.
+2 ex5-92 Steven's Advice
+2 ex11-93 Holon Mentor
+2 ex10-89 Professor Elm's Training Method
+1 ex11-97 Holon Scientist
+1 ex13-85 Holon Adventurer
+4 ex11-98 Holon Transceiver
+4 ex2-88 Rare Candy
+4 ex14-85 Windstorm
+3 ex7-85 Pow! Hand Extension
+1 ex7-84 Pokemon Retriever
+1 ex10-92 Solid Rage
+4 ex1-105 Fighting Energy
+4 ex12-82 React Energy
+3 ex8-94 Heal Energy
+1 ex1-95 Rainbow Energy
+
+[60] EXEGGUTOR ELECTRODE  (Sunday Afternoon EX (Double Elim.), 2022-03-20)
+3 ex13-65 Exeggcute
+1 ex6-33 Exeggcute
+4 ex6-5 Exeggutor
+3 ex5-80 Voltorb
+3 ex6-107 Electrode ex
+4 ex3-88 TV Reporter
+4 ex7-86 Rocket's Admin.
+3 ex10-89 Professor Elm's Training Method
+2 ex14-72 Castaway
+4 ex7-85 Pow! Hand Extension
+3 ex1-86 Poke Ball
+3 ex6-92 Great Ball
+2 ex14-85 Windstorm
+4 ex14-74 Cessation Crystal
+1 ex10-83 Energy Root
+1 ex5-91 Magnetic Storm
+4 ex4-88 Double Rainbow Energy
+4 ex8-95 Scramble Energy
+3 ex1-107 Psychic Energy
+2 ex8-94 Heal Energy
+2 ex1-109 Lightning Energy
+
+[61] NIDOQUEEN  (Sunday Afternoon EX (Double Elim.), 2022-01-16)
+4 ex6-70 Nidoran 
+3 ex6-40 Nidorina
+4 ex6-9 Nidoqueen
+3 ex6-73 Pidgey
+2 ex6-45 Pidgeotto
+3 ex6-10 Pidgeot
+1 ex11-22 Holon's Magneton
+4 ex7-86 Rocket's Admin.
+4 ex5-92 Steven's Advice
+4 ex6-88 Celio's Network
+2 ex3-87 Mr. Briney's Compassion
+4 ex6-92 Great Ball
+1 ex6-100 VS Seeker
+4 ex2-88 Rare Candy
+1 ex7-84 Pokemon Retriever
+4 ex5-88 Desert Ruins
+6 ex1-104 Grass Energy
+4 ex4-88 Double Rainbow Energy
+1 ex8-95 Scramble Energy
+1 ex8-94 Heal Energy
+
+[62] SHIFTRY  (The Holon Open - December, 2026-12-27)
+4 ex12-61 Seedot
+4 ex12-41 Nuzleaf
+3 ex14-97 Shiftry ex
+2 ex6-73 Pidgey
+1 ex13-77 Pidgey
+1 ex6-45 Pidgeotto
+4 ex6-10 Pidgeot
+2 ex13-44 Holon's Castform
+2 pop2-17 Celebi ex
+1 ex11-65 Dratini
+1 ex7-15 Dark Dragonite
+1 ex16-92 Absol ex
+1 ex11-70 Holon's Magnemite
+1 ex12-8 Lapras
+1 ex10-34 Aipom
+3 ex7-86 Rocket's Admin.
+3 ex11-93 Holon Mentor
+2 ex5-92 Steven's Advice
+2 ex10-89 Professor Elm's Training Method
+1 ex11-97 Holon Scientist
+1 ex13-85 Holon Adventurer
+4 ex11-98 Holon Transceiver
+4 ex2-88 Rare Candy
+1 ex7-84 Pokemon Retriever
+2 ex12-75 Giant Stump
+4 ex7-94 Dark Metal Energy
+4 ex1-93 Darkness Energy
+
+[63] LUDICARGO  (Tumba Antiga - Rubi e Safira, 2026-12-06)
+3 ex8-35 Lotad
+1 ex14-55 Lotad
+1 ex14-37 Lombre
+1 ex8-34 Lombre
+3 ex8-10 Ludicolo
+1 ex8-19 Ludicolo
+2 ex10-73 Slugma
+2 ex8-20 Magcargo
+1 ex10-41 Magcargo
+2 ex13-44 Holon's Castform
+1 ex14-50 Diglett
+1 ex14-5 Dugtrio
+4 ex7-86 Rocket's Admin.
+4 ex6-88 Celio's Network
+4 ex2-87 Lanette's Net Search
+3 ex5-92 Steven's Advice
+1 ex3-87 Mr. Briney's Compassion
+4 ex2-88 Rare Candy
+2 ex4-85 Warp Point
+1 ex7-91 Surprise! Time Machine
+1 ex14-85 Windstorm
+1 ex7-84 Pokemon Retriever
+1 ex6-100 VS Seeker
+2 ex10-85 Fluffy Berry
+1 ex3-83 Buffer Piece
+2 ex9-75 Battle Frontier
+5 ex1-106 Water Energy
+4 ex4-88 Double Rainbow Energy
+1 ex8-95 Scramble Energy
+
+[64] FLYGON DELTA  (The Stambler Open [Winter 2024], 2024-01-13)
+4 ex13-84 Trapinch
+2 ex15-42 Vibrava
+2 ex15-92 Flygon ex
+2 ex13-7 Flygon
+4 ex13-44 Holon's Castform
+1 ex14-68 Treecko
+1 ex14-19 Grovyle
+1 ex14-96 Sceptile ex
+1 ex13-65 Exeggcute
+1 ex13-41 Exeggutor
+1 ex14-61 Spearow
+1 ex14-18 Fearow
+1 ex15-101 Mew ~
+1 ex13-37 Chimecho
+1 ex11-70 Holon's Magnemite
+4 ex7-86 Rocket's Admin.
+2 ex11-95 Holon Researcher
+2 ex5-92 Steven's Advice
+2 ex11-93 Holon Mentor
+1 ex11-97 Holon Scientist
+1 ex13-85 Holon Adventurer
+1 ex11-91 Holon Farmer
+1 ex7-83 Copycat
+4 ex11-98 Holon Transceiver
+4 ex14-85 Windstorm
+4 ex2-88 Rare Candy
+4 ex1-107 Psychic Energy
+4 ex13-98 ^ Rainbow Energy
+1 ex10-99 Cyclone Energy
+1 ex10-100 Warp Energy
+
+[65] ARCANINE EX  (Sunday Afternoon EX (Double Elim.), 2022-07-10)
+4 ex12-55 Growlithe
+4 ex12-83 Arcanine ex
+1 ex10-60 Houndour
+1 ex10-7 Houndoom
+1 ex11-21 Holon's Electrode
+1 ex10-34 Aipom
+4 ex7-86 Rocket's Admin.
+4 ex10-89 Professor Elm's Training Method
+4 ex10-86 Mary's Request
+2 ex7-83 Copycat
+2 ex9-84 Scott
+4 ex6-92 Great Ball
+4 ex1-80 Energy Removal 2
+2 ex4-85 Warp Point
+2 ex4-74 Strength Charm
+2 ex14-75 Crystal Beach
+2 ex9-75 Battle Frontier
+12 ex1-108 Fire Energy
+4 ex12-82 React Energy
+
+[66] SCEPTILE  ()
+3 ex14-68 Treecko
+1 ex3-80 Treecko
+2 ex14-19 Grovyle
+2 ex14-96 Sceptile ex
+1 ex4-93 Sceptile ex
+2 ex1-20 Sceptile
+3 ex13-44 Holon's Castform
+1 ex6-73 Pidgey
+1 ex13-77 Pidgey
+4 ex6-10 Pidgeot
+2 ex8-9 Jirachi
+1 ex4-64 Team Magma's Numel
+1 ex4-19 Team Magma's Camerupt
+1 ex15-101 Mew ~
+1 ex11-71 Holon's Voltorb
+1 ex12-42 Roselia
+1 ex15-97 Rayquaza ex
+3 ex7-86 Rocket's Admin.
+2 ex5-92 Steven's Advice
+2 ex11-93 Holon Mentor
+1 ex11-97 Holon Scientist
+1 ex2-87 Lanette's Net Search
+1 ex13-85 Holon Adventurer
+4 ex11-98 Holon Transceiver
+4 ex14-85 Windstorm
+4 ex2-88 Rare Candy
+2 ex7-84 Pokemon Retriever
+2 ex4-85 Warp Point
+1 ex7-85 Pow! Hand Extension
+1 ex12-75 Giant Stump
+3 ex1-104 Grass Energy
+1 ex10-100 Warp Energy
+
+[67] BOMBMENCE  (EX Yokohama Open, 2025-01-04)
+4 ex11-57 Bagon
+4 ex15-38 Shelgon
+4 ex11-14 Salamence
+2 ex12-68 Voltorb
+4 ex6-107 Electrode ex
+1 ex13-44 Holon's Castform
+1 ex15-101 Mew ~
+1 ex12-20 Lunatone
+1 ex8-9 Jirachi
+1 ex12-25 Solrock
+4 ex7-86 Rocket's Admin.
+2 ex11-93 Holon Mentor
+1 ex11-97 Holon Scientist
+1 ex11-95 Holon Researcher
+1 ex13-85 Holon Adventurer
+1 ex5-92 Steven's Advice
+4 ex11-98 Holon Transceiver
+3 ex14-85 Windstorm
+2 ex7-85 Pow! Hand Extension
+1 ex4-85 Warp Point
+1 ex7-84 Pokemon Retriever
+2 ex5-88 Desert Ruins
+4 ex13-98 ^ Rainbow Energy
+4 ex1-94 Metal Energy
+2 ex8-94 Heal Energy
+2 ex1-108 Fire Energy
+2 ex10-100 Warp Energy
+
+[68] AGGRON SWAMPERT  (Sunday Afternoon EX (Double Elim.), 2022-07-10)
+3 ex14-57 Mudkip
+1 ex14-24 Marshtomp
+2 ex14-98 Swampert ex
+1 ex14-27 Swampert
+3 ex8-9 Jirachi
+2 ex2-56 Aron
+1 ex1-37 Lairon
+2 ex14-89 Aggron ex
+1 ex10-73 Slugma
+1 ex8-20 Magcargo
+1 ex2-94 Aerodactyl ex
+4 ex7-86 Rocket's Admin.
+3 ex10-89 Professor Elm's Training Method
+2 ex3-88 TV Reporter
+2 ex11-93 Holon Mentor
+1 ex11-97 Holon Scientist
+4 ex2-88 Rare Candy
+4 ex11-98 Holon Transceiver
+3 ex14-85 Windstorm
+2 ex2-91 Mysterious Fossil
+1 ex7-84 Pokemon Retriever
+1 ex7-85 Pow! Hand Extension
+1 ex12-75 Giant Stump
+4 ex10-100 Warp Energy
+4 ex1-95 Rainbow Energy
+4 ex1-94 Metal Energy
+2 ex10-99 Cyclone Energy
+
+[69] DARK TYRANITAR  (Sunday Evening EX (Double Elim.), 2022-04-03)
+2 ex7-63 Larvitar
+2 ex11-73 Larvitar
+2 ex7-41 Dark Pupitar
+3 ex6-73 Pidgey
+1 ex6-45 Pidgeotto
+2 ex6-10 Pidgeot
+1 ex13-14 Pidgeot
+3 ex7-19 Dark Tyranitar
+2 ex8-9 Jirachi
+1 ex12-68 Voltorb
+1 ex6-107 Electrode ex
+1 ex11-70 Holon's Magnemite
+4 ex7-86 Rocket's Admin.
+2 ex10-89 Professor Elm's Training Method
+2 ex11-93 Holon Mentor
+1 ex11-97 Holon Scientist
+1 ex13-85 Holon Adventurer
+4 ex2-88 Rare Candy
+4 ex11-98 Holon Transceiver
+3 ex7-85 Pow! Hand Extension
+2 ex7-89 Rocket's Poke Ball
+2 ex14-85 Windstorm
+4 ex1-93 Darkness Energy
+3 ex11-104 Holon Energy FF
+3 ex8-95 Scramble Energy
+2 ex1-108 Fire Energy
+2 ex8-94 Heal Energy
+
+[70] TEAM MAGMA  (Endseason 26, 2026-11-28)
+4 ex4-9 Team Magma's Groudon
+4 ex4-23 Team Magma's Zangoose
+4 ex14-72 Castaway
+4 ex10-86 Mary's Request
+3 ex4-82 Team Magma Conspirator
+2 ex3-87 Mr. Briney's Compassion
+2 ex7-86 Rocket's Admin.
+1 ex9-84 Scott
+4 ex1-80 Energy Removal 2
+2 ex7-84 Pokemon Retriever
+2 ex6-100 VS Seeker
+4 ex4-84 Team Magma Technical Machine 01
+4 ex14-74 Cessation Crystal
+4 ex12-72 Cursed Stone
+8 ex1-105 Fighting Energy
+4 ex4-87 Magma Energy
+4 ex1-93 Darkness Energy
+
+[71] MACHAMP  (Sunday Evening EX (Double Elim.), 2022-04-10)
+4 ex12-57 Machop
+3 ex5-41 Machoke
+3 ex5-9 Machamp
+1 ex12-9 Machamp
+2 ex6-73 Pidgey
+1 ex6-45 Pidgeotto
+1 pop2-2 Pidgeot
+1 ex6-10 Pidgeot
+1 ex6-47 Porygon
+1 ex11-25 Porygon2
+4 ex7-86 Rocket's Admin.
+3 ex6-88 Celio's Network
+3 ex5-92 Steven's Advice
+1 ex2-89 Wally's Training
+1 ex3-87 Mr. Briney's Compassion
+4 ex4-72 Dual Ball
+3 ex2-88 Rare Candy
+2 ex7-84 Pokemon Retriever
+1 ex6-100 VS Seeker
+1 ex14-85 Windstorm
+1 ex4-85 Warp Point
+1 ex1-92 Switch
+4 ex8-89 Meteor Falls
+11 ex1-105 Fighting Energy
+2 ex10-100 Warp Energy
+
+[72] DRAGONITE EX DELTA  (The Holon Open - January, 2026-01-25)
+4 ex11-65 Dratini
+2 ex11-41 Dragonair
+3 ex15-91 Dragonite ex
+2 ex8-9 Jirachi
+2 ex13-44 Holon's Castform
+1 ex15-55 Natu
+1 ex15-25 Xatu
+1 ex2-55 Xatu
+1 ex11-70 Holon's Magnemite
+1 ex15-96 Latios ex
+4 ex7-86 Rocket's Admin.
+3 ex9-84 Scott
+3 ex11-93 Holon Mentor
+1 ex11-97 Holon Scientist
+1 ex11-95 Holon Researcher
+1 ex13-85 Holon Adventurer
+4 ex11-98 Holon Transceiver
+4 ex2-88 Rare Candy
+3 ex4-85 Warp Point
+1 ex7-84 Pokemon Retriever
+1 ex7-85 Pow! Hand Extension
+1 ex7-92 Swoop! Teleporter
+2 ex14-75 Crystal Beach
+2 ex9-75 Battle Frontier
+1 ex12-72 Cursed Stone
+4 ex13-98 ^ Rainbow Energy
+4 ex10-100 Warp Energy
+2 ex1-104 Grass Energy
+
+[73] JOLTEON RAYQUAZA DELTA  ()
+4 ex11-69 Eevee
+3 ex11-109 Jolteon ex
+1 ex10-102 Espeon ex
+1 ex10-112 Umbreon ex
+2 ex15-97 Rayquaza ex
+2 ex16-92 Absol ex
+1 ex11-22 Holon's Magneton
+1 ex12-8 Lapras
+1 ex12-16 Girafarig
+1 ex16-101 Jolteon ~
+1 ex14-12 Tauros
+4 ex7-86 Rocket's Admin.
+4 ex10-89 Professor Elm's Training Method
+3 ex11-93 Holon Mentor
+1 ex11-97 Holon Scientist
+1 ex11-95 Holon Researcher
+1 ex13-85 Holon Adventurer
+4 ex11-98 Holon Transceiver
+4 ex6-99 Super Scoop Up
+2 ex14-85 Windstorm
+2 ex4-85 Warp Point
+1 ex7-84 Pokemon Retriever
+1 ex12-75 Giant Stump
+10 ex1-109 Lightning Energy
+4 ex2-93 Multi Energy
