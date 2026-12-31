@@ -63,7 +63,7 @@ const LOCAL=(()=>{
    else if(kind==6){const[p,act]=ints(0,2),x=action(this.now,p,act);if(this.asked)last().act=x;else{this.items.push({t:'move',p,state:this.now,why:this.why??null,act:x,decision:this.answers.length});this.answers.push([act])}this.why=null;this.asked=false}
    else if(kind==9)this.words=[0,96].map(o=>{let s='';for(;o<b.length&&b[o];o++)s+=String.fromCharCode(b[o]);return s});
    else if(kind==4)this.ask=[ints(0,14),shorts(56,i(8))];
-   else if(kind==7){const[h,list]=this.ask,n=h[2],who=h[12],scores=ints(0,b.length-2*h[13]>>2),idea=shorts(b.length-2*h[13],h[13]),q=this.words[0],x={t:'choice',p:h[0],state:this.now,title:q?cap(q.split('|')[0]):this.words[1]&&h[1]==14?`Use ${this.words[1]}?`:TITLE[h[1]]||'Choose',options:list.map(v=>option(this.words,this.now,h,v)),least:h[3],most:h[4],scores:scores.length==n?scores:[],asked:who==1,decision:this.answers.length};
+   else if(kind==7){const[h,list]=this.ask,n=h[2],who=h[12],scores=ints(0,b.length-2*h[13]>>2),idea=shorts(b.length-2*h[13],h[13]),q=this.words[0],x={t:'choice',p:h[0],state:this.now,title:q?cap(q.split('|')[0]).replace('pokemon','Pokemon'):this.words[1]&&h[1]==14?`Use ${this.words[1]}?`:TITLE[h[1]]||'Choose',options:list.map(v=>option(this.words,this.now,h,v)),least:h[3],most:h[4],scores:scores.length==n?scores:[],asked:who==1,decision:this.answers.length};
     if(who==1)x.idea=idea;else{const got=who?this.forced[this.answers.length]:idea;this.answers.push(got);x.picks=got}this.items.push(x)}
    else if(kind==8){this.items.push({t:'end',state:this.now,p:this.now.winner});this.done='end'}
    if(this.items.length==1&&this.before.length)this.items[0].before=this.before;this.tell()}

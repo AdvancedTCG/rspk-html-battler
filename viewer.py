@@ -204,7 +204,7 @@ class Duel:
         q = s.words[0]; title = {0: "Choose the Active Pokemon", 1: "Choose Pokemon for the Bench", 2: "How many cards to draw?", 3: "Choose the new Active Pokemon", 4: "Choose Energy", 5: "Switch with which Pokemon?", 6: "Choose one of the rival's Benched Pokemon",
             7: "Choose one of the rival's Pokemon", 8: "Choose one of your Pokemon", 9: "Choose one of your Benched Pokemon", 10: "Choose from the deck", 11: "Choose from the discard pile", 12: "Choose from the hand", 13: "Where to put a damage counter?", 14: "Yes or no?",
             15: "Choose a type", 16: "Choose an attack", 17: "Choose from the rival's hand", 18: "Choose an HP number", 19: "Choose a Prize card"}.get(h[1], "Choose")
-        if q: title = q.split("|")[0].capitalize()
+        if q: title = q.split("|")[0].capitalize().replace("pokemon", "Pokemon")
         elif s.words[1] and h[1] == 14: title = "Use %s?" % s.words[1]
         return title
     def option(s, t, h, v):
@@ -272,7 +272,7 @@ class Page(http.server.BaseHTTPRequestHandler):
         try:
             if u.path == "/": return s.send(open(HERE + "/viewer.html", "rb").read(), "text/html; charset=utf-8")
             if u.path == "/cards": return s.send(CARDS)
-            if u.path == "/setup": return s.send(dict(decks=[d["name"].title() for d in G.decks], kinds=KINDS, ais=[dict(id=x["id"], name=x["name"]) for x in brains()], facts=duels.FACTS, now=[about(x) for x in NOW.values()]))
+            if u.path == "/setup": return s.send(dict(page=os.path.getmtime(HERE + "/viewer.html"), decks=[d["name"].title() for d in G.decks], kinds=KINDS, ais=[dict(id=x["id"], name=x["name"]) for x in brains()], facts=duels.FACTS, now=[about(x) for x in NOW.values()]))
             if u.path.startswith("/card/"):
                 i = PICTURES.get(u.path[6:])
                 if not i:
