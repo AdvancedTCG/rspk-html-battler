@@ -1,6 +1,6 @@
 # RSPK HTML Battler
 
-Play Pokemon TCG duels in your browser against a strong battle AI, or watch two AIs play each other. The cards are those from Ruby & Sapphire to Power Keepers (RSPK), with the duel rules of that time and 250 ready-made decks.
+Play Pokemon TCG duels in your browser against a strong battle AI, or watch two AIs play each other. The cards are those from Ruby & Sapphire to Power Keepers (RSPK), with the duel rules of that time and 275 ready-made decks, 25 of them built by the AI itself.
 
 You don't need the RSPK game or any ROM for this.
 
@@ -20,7 +20,7 @@ The page has everything in it: the cards, the decks, the duel engine as WebAssem
 
 ## How to play
 
-1. Pick your deck, the rival's deck and the AI. Under "Decks in use" you can switch decks off, by kind (Limitless, other tournaments, theme, starter) or one by one. "True champion" is the strongest, and "Original game, easy level" is the gentlest.
+1. Pick your deck, the rival's deck and the AI. Under "Decks in use" you can switch decks off, by kind (Limitless, other tournaments, built by the AI, theme, starter) or one by one. "True champion" is the strongest, and "Original game, easy level" is the gentlest.
 2. On your turn, choose one of the listed moves. The viewer can also show what the AI would do in your place.
 3. You can go back to an earlier decision and try something else.
 
@@ -86,7 +86,7 @@ To get a newer version, download the ZIP again. Copy your `runs` folder over if 
 | `engine/*.c` | The AI and the runner. `brain.c` scores positions, `think.c` plans, `see.c` and `net.c` are the network, `chain.c` plays by rules, `host.c` runs the duels |
 | `engine/pack.py`, `build.py` | Make a new `engine/rspk` from the RSPK repo: `make rspk` there, then `python3 engine/pack.py RSPK/build/ex` here |
 | `engine/check.py` | Compares the engine with the real game code in a processor emulator. Needs `pip install unicorn`, and the engine folder that `build.py` makes, because it needs the whole game file |
-| `engine/all.txt`, `limitless.txt` | Deck lists for tests: all 368, and the 74 tournament decks |
+| `engine/all.txt`, `limitless.txt` | Deck lists for tests: all 393 (the last 25 were built by the AI), and the 74 tournament decks |
 | `rank.py`, `Rank the decks.cmd` | ELO ranking of all decks |
 | `worker.py`, `Test worker.cmd` | Plays test jobs from `runs/worker` on all processor threads |
 | `training/` | Makes jobs, trains the network, measures one AI against another. See its README |

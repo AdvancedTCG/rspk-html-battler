@@ -13,7 +13,7 @@ G = duels.Game(HERE + "/engine/rspk"); G.decks = list({tuple(sorted(d["cards"]))
 def kinds():
     """What kind of deck each one is, from the full list in engine/all.txt"""
     known = {tuple(sorted(d["cards"])): d["source"] for d in G.read_decks(open(HERE + "/engine/all.txt", encoding="utf-8").read())}
-    return ["starter" if "starters" in d["source"] else {"limitless": "limitless", "themes": "theme", "starters": "starter"}.get(known.get(tuple(sorted(d["cards"]))), "more") for d in G.decks]
+    return ["starter" if "starters" in d["source"] else {"limitless": "limitless", "themes": "theme", "starters": "starter", "ai": "ai"}.get(known.get(tuple(sorted(d["cards"]))), "more") for d in G.decks]
 KINDS = kinds()
 NONE = 0xFFFF; FACTS = len(duels.FACTS); STEPS = 14; STEP = 8; WHY = 20 + STEPS * STEP + 4 * (FACTS + 1)
 

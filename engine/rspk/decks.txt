@@ -6313,3 +6313,581 @@
 2 ex7-92 Swoop! Teleporter
 1 ex7-84 Pokemon Retriever
 7 ex1-107 Psychic Energy
+[253] MILOTIC & SCIZOR
+4 ex9-96 Milotic ex
+2 ex5-61 Feebas
+1 ex9-50 Feebas
+4 ex10-46 Scyther
+2 ex10-108 Scizor ex
+4 ex4-85 Warp Point
+4 ex10-89 Professor Elm's Training Method
+4 ex14-72 Castaway
+3 ex1-87 Pokemon Reversal
+3 ex7-86 Rocket's Admin.
+3 ex10-86 Mary's Request
+2 ex4-74 Strength Charm
+1 ex5-92 Steven's Advice
+1 ex6-92 Great Ball
+1 ex7-83 Copycat
+1 ex12-72 Cursed Stone
+1 ex14-75 Crystal Beach
+1 ex14-85 Windstorm
+1 ex15-80 Professor Oak's Research
+12 ex1-106 Water Energy
+4 ex1-94 Metal Energy
+1 ex1-95 Rainbow Energy
+[254] REACTIVE FLYGON
+3 ex15-97 Rayquaza ex
+4 ex3-79 Trapinch
+3 ex12-87 Flygon ex
+2 ex15-42 Vibrava
+4 ex1-87 Pokemon Reversal
+4 ex5-92 Steven's Advice
+4 ex7-86 Rocket's Admin.
+4 ex14-75 Crystal Beach
+3 ex6-98 Prof. Oak's Research
+2 ex1-80 Energy Removal 2
+2 ex2-88 Rare Candy
+2 ex4-85 Warp Point
+2 ex7-83 Copycat
+2 ex11-98 Holon Transceiver
+1 ex1-86 Poke Ball
+1 ex12-75 Giant Stump
+1 ex14-72 Castaway
+12 ex1-109 Lightning Energy
+3 ex12-82 React Energy
+1 ex1-95 Rainbow Energy
+[255] GROUDON & SCIZOR
+2 np-38 Groudon ex
+1 ex14-93 Groudon ex
+1 ex7-98 Rocket's Hitmonchan ex
+2 ex10-108 Scizor ex
+1 ex10-46 Scyther
+1 ex10-32 Stantler
+4 ex1-80 Energy Removal 2
+4 ex7-85 Pow! Hand Extension
+4 ex14-72 Castaway
+3 ex5-92 Steven's Advice
+3 ex6-99 Super Scoop Up
+3 ex7-86 Rocket's Admin.
+2 ex3-82 Balloon Berry
+2 ex14-74 Cessation Crystal
+2 ex14-75 Crystal Beach
+2 ex15-80 Professor Oak's Research
+1 ex1-82 Energy Switch
+1 ex4-78 Team Aqua Hideout
+1 ex4-85 Warp Point
+1 ex7-83 Copycat
+1 ex12-72 Cursed Stone
+1 pop4-9 Pokemon Fan Club
+14 ex1-105 Fighting Energy
+3 ex1-109 Lightning Energy
+[256] HITMONCHAN & SCIZOR
+1 ex14-93 Groudon ex
+1 np-38 Groudon ex
+4 ex7-98 Rocket's Hitmonchan ex
+2 ex10-108 Scizor ex
+1 ex10-46 Scyther
+1 ex10-32 Stantler
+1 ex4-25 Team Aqua's Carvanha
+1 ex6-107 Electrode ex
+1 ex12-68 Voltorb
+4 ex1-80 Energy Removal 2
+4 ex7-85 Pow! Hand Extension
+4 ex14-72 Castaway
+3 ex5-92 Steven's Advice
+3 ex15-80 Professor Oak's Research
+2 ex4-85 Warp Point
+2 ex6-99 Super Scoop Up
+2 ex7-86 Rocket's Admin.
+2 ex14-74 Cessation Crystal
+1 ex3-82 Balloon Berry
+1 ex4-78 Team Aqua Hideout
+1 ex12-72 Cursed Stone
+1 ex14-75 Crystal Beach
+1 pop4-9 Pokemon Fan Club
+14 ex1-105 Fighting Energy
+1 ex1-109 Lightning Energy
+1 ex8-94 Heal Energy
+[257] RAIKOU & PIDGEOT
+2 ex6-10 Pidgeot
+2 ex6-45 Pidgeotto
+2 ex6-73 Pidgey
+2 ex15-97 Rayquaza ex
+3 ex8-108 Rocket's Raikou ex
+4 ex7-84 Pokemon Retriever
+4 ex7-86 Rocket's Admin.
+4 ex11-98 Holon Transceiver
+3 ex2-88 Rare Candy
+3 ex14-85 Windstorm
+2 ex5-91 Magnetic Storm
+2 ex11-93 Holon Mentor
+1 ex4-85 Warp Point
+1 ex6-99 Super Scoop Up
+1 ex10-89 Professor Elm's Training Method
+1 ex11-95 Holon Researcher
+1 ex11-97 Holon Scientist
+1 ex16-79 Phoebe's Stadium
+20 ex1-109 Lightning Energy
+1 ex12-82 React Energy
+[258] QUAGSIRE & STANTLER
+1 ex13-44 Holon's Castform
+1 ex8-9 Jirachi
+4 ex10-32 Stantler
+4 ex7-26 Quagsire
+4 ex7-81 Wooper
+4 ex7-86 Rocket's Admin.
+4 ex8-88 Master Ball
+3 ex7-92 Swoop! Teleporter
+3 ex14-75 Crystal Beach
+2 ex1-89 Professor Birch
+2 ex3-88 TV Reporter
+2 ex5-92 Steven's Advice
+2 ex6-88 Celio's Network
+2 ex14-85 Windstorm
+1 ex1-82 Energy Switch
+1 ex5-88 Desert Ruins
+1 ex9-84 Scott
+16 ex1-106 Water Energy
+3 ex12-82 React Energy
+[259] POLIWRATH
+1 ex8-9 Jirachi
+4 ex6-11 Poliwrath
+4 ex10-67 Poliwag
+2 ex6-46 Poliwhirl
+2 ex6-48 Raticate
+1 ex7-72 Rattata
+4 ex10-86 Mary's Request
+3 ex1-80 Energy Removal 2
+3 ex2-88 Rare Candy
+3 ex7-83 Copycat
+3 ex10-89 Professor Elm's Training Method
+3 ex14-75 Crystal Beach
+2 ex4-85 Warp Point
+2 ex6-92 Great Ball
+2 ex7-86 Rocket's Admin.
+2 ex15-80 Professor Oak's Research
+1 ex4-74 Strength Charm
+1 ex6-98 Prof. Oak's Research
+1 ex6-99 Super Scoop Up
+1 ex7-84 Pokemon Retriever
+1 ex14-85 Windstorm
+12 ex1-106 Water Energy
+1 ex1-94 Metal Energy
+1 ex2-93 Multi Energy
+[260] SUICUNE & STANTLER
+4 ex7-105 Rocket's Suicune ex
+2 ex10-32 Stantler
+4 ex1-80 Energy Removal 2
+3 ex3-82 Balloon Berry
+3 ex3-88 TV Reporter
+3 ex7-86 Rocket's Admin.
+3 ex12-77 Strange Cave
+3 ex14-72 Castaway
+2 ex5-85 Ancient Technical Machine [Rock]
+2 ex9-79 Mr. Stone's Project
+2 ex9-84 Scott
+2 ex12-72 Cursed Stone
+1 ex1-86 Poke Ball
+1 ex4-74 Strength Charm
+1 ex6-88 Celio's Network
+1 ex6-99 Super Scoop Up
+1 ex7-85 Pow! Hand Extension
+1 ex10-89 Professor Elm's Training Method
+1 ex11-93 Holon Mentor
+16 ex1-106 Water Energy
+3 ex2-93 Multi Energy
+1 ex13-98 Rainbow Energy
+[261] CAMERUPT & TOGETIC
+4 ex3-70 Numel
+4 ex9-92 Camerupt ex
+1 ex10-32 Stantler
+3 ex5-78 Togepi
+3 ex7-14 Togetic
+4 ex1-80 Energy Removal 2
+4 ex3-88 TV Reporter
+3 ex3-82 Balloon Berry
+3 ex12-77 Strange Cave
+3 ex14-72 Castaway
+2 ex7-86 Rocket's Admin.
+2 ex9-84 Scott
+1 ex1-86 Poke Ball
+1 ex4-74 Strength Charm
+1 ex5-85 Ancient Technical Machine [Rock]
+1 ex6-88 Celio's Network
+1 ex9-79 Mr. Stone's Project
+1 ex12-72 Cursed Stone
+14 ex1-108 Fire Energy
+4 ex2-93 Multi Energy
+[262] SWAMPERT EX II
+2 ex12-31 Dunsparce
+3 ex1-59 Mudkip
+3 ex4-95 Swampert ex
+3 ex14-38 Marshtomp
+1 pop4-11 Mudkip
+4 ex1-86 Poke Ball
+4 ex4-85 Warp Point
+4 ex6-98 Prof. Oak's Research
+4 ex8-88 Master Ball
+4 ex14-74 Cessation Crystal
+3 ex2-88 Rare Candy
+3 ex7-83 Copycat
+3 ex14-72 Castaway
+2 ex14-75 Crystal Beach
+1 ex1-80 Energy Removal 2
+1 ex11-95 Holon Researcher
+1 ex13-85 Holon Adventurer
+9 ex1-106 Water Energy
+4 ex1-105 Fighting Energy
+1 ex12-82 React Energy
+[263] BUTTERFREE
+4 ex6-2 Butterfree
+4 ex6-56 Caterpie
+3 ex6-39 Metapod
+4 ex7-72 Rattata
+2 ex6-48 Raticate
+4 ex1-80 Energy Removal 2
+4 ex2-88 Rare Candy
+4 ex6-98 Prof. Oak's Research
+3 ex1-87 Pokemon Reversal
+3 ex5-92 Steven's Advice
+3 ex7-83 Copycat
+3 ex7-86 Rocket's Admin.
+2 ex1-86 Poke Ball
+2 ex4-85 Warp Point
+2 ex14-75 Crystal Beach
+7 ex1-104 Grass Energy
+4 ex12-82 React Energy
+1 ex11-104 Holon Energy FF
+1 ex13-98 Rainbow Energy
+[264] FEAROW & SUICUNE
+3 ex6-24 Fearow
+2 ex6-81 Spearow
+1 ex14-61 Spearow
+1 ex10-32 Stantler
+3 ex4-94 Suicune ex
+4 ex3-82 Balloon Berry
+4 ex3-88 TV Reporter
+4 ex7-86 Rocket's Admin.
+4 ex12-77 Strange Cave
+4 ex14-72 Castaway
+3 ex1-80 Energy Removal 2
+2 ex12-72 Cursed Stone
+1 ex4-74 Strength Charm
+1 ex5-85 Ancient Technical Machine [Rock]
+1 ex6-88 Celio's Network
+1 ex9-84 Scott
+1 ex14-75 Crystal Beach
+1 pop4-9 Pokemon Fan Club
+16 ex1-106 Water Energy
+3 ex2-93 Multi Energy
+[265] SCIZOR EX III
+1 ex11-22 Holon's Magneton
+1 ex8-9 Jirachi
+4 ex10-46 Scyther
+4 ex10-108 Scizor ex
+4 ex5-89 Island Cave
+4 ex10-86 Mary's Request
+4 ex10-89 Professor Elm's Training Method
+3 ex1-80 Energy Removal 2
+3 ex1-85 Oran Berry
+3 ex7-86 Rocket's Admin.
+2 ex1-91 Potion
+2 ex7-83 Copycat
+2 ex7-92 Swoop! Teleporter
+2 ex14-72 Castaway
+1 ex1-82 Energy Switch
+1 ex3-83 Buffer Piece
+1 ex4-74 Strength Charm
+1 ex5-92 Steven's Advice
+1 ex12-72 Cursed Stone
+1 ex12-77 Strange Cave
+5 ex1-106 Water Energy
+4 ex1-94 Metal Energy
+2 ex7-94 Dark Metal Energy
+2 ex8-93 Boost Energy
+1 ex10-99 Cyclone Energy
+1 ex11-105 Holon Energy GL
+[266] BANETTE & ROSELIA
+2 ex12-42 Roselia
+4 ex12-85 Banette ex
+4 ex14-40 Shuppet
+4 ex3-88 TV Reporter
+4 ex5-88 Desert Ruins
+3 ex6-88 Celio's Network
+3 ex7-86 Rocket's Admin.
+3 ex10-86 Mary's Request
+3 ex11-93 Holon Mentor
+2 ex1-80 Energy Removal 2
+2 ex5-92 Steven's Advice
+2 ex14-75 Crystal Beach
+1 ex1-92 Switch
+1 ex4-85 Warp Point
+1 ex5-89 Island Cave
+1 ex6-98 Prof. Oak's Research
+1 ex9-84 Scott
+1 ex10-89 Professor Elm's Training Method
+1 ex13-85 Holon Adventurer
+1 ex14-74 Cessation Crystal
+12 ex1-107 Psychic Energy
+3 ex10-99 Cyclone Energy
+1 ex1-95 Rainbow Energy
+[267] DUSTOX EX
+1 ex12-31 Dunsparce
+1 ex11-21 Holon's Electrode
+4 ex8-82 Wurmple
+4 ex12-86 Dustox ex
+2 ex1-26 Cascoon
+1 ex12-30 Cascoon
+4 ex5-92 Steven's Advice
+4 ex10-89 Professor Elm's Training Method
+3 ex1-87 Pokemon Reversal
+3 ex7-86 Rocket's Admin.
+2 ex2-88 Rare Candy
+2 ex7-83 Copycat
+2 ex8-85 Crystal Shard
+2 ex12-72 Cursed Stone
+1 ex1-80 Energy Removal 2
+1 ex1-85 Oran Berry
+1 ex2-89 Wally's Training
+1 ex3-88 TV Reporter
+1 ex4-85 Warp Point
+1 ex6-92 Great Ball
+1 ex7-91 Surprise! Time Machine
+1 ex9-75 Battle Frontier
+1 ex13-85 Holon Adventurer
+1 ex14-75 Crystal Beach
+1 pop4-9 Pokemon Fan Club
+14 ex1-104 Grass Energy
+[268] BANETTE & DUNSPARCE
+2 ex12-31 Dunsparce
+4 ex14-40 Shuppet
+3 ex12-85 Banette ex
+4 ex1-80 Energy Removal 2
+4 ex3-88 TV Reporter
+4 ex4-85 Warp Point
+4 ex5-92 Steven's Advice
+3 ex10-89 Professor Elm's Training Method
+3 ex14-75 Crystal Beach
+2 ex1-87 Pokemon Reversal
+2 ex5-88 Desert Ruins
+2 ex7-86 Rocket's Admin.
+2 ex9-84 Scott
+2 ex10-86 Mary's Request
+1 ex1-91 Potion
+1 ex5-89 Island Cave
+1 ex6-88 Celio's Network
+12 ex1-107 Psychic Energy
+2 ex1-95 Rainbow Energy
+2 ex10-99 Cyclone Energy
+[269] BANETTE & TYRANITAR
+4 ex11-73 Larvitar
+2 ex7-41 Dark Pupitar
+1 ex7-19 Dark Tyranitar
+4 ex14-40 Shuppet
+3 ex12-85 Banette ex
+1 ex14-1 Banette
+4 ex3-88 TV Reporter
+3 ex1-80 Energy Removal 2
+3 ex5-92 Steven's Advice
+3 ex9-84 Scott
+3 ex10-89 Professor Elm's Training Method
+2 ex1-87 Pokemon Reversal
+2 ex5-89 Island Cave
+2 ex10-86 Mary's Request
+1 ex4-85 Warp Point
+1 ex11-95 Holon Researcher
+1 ex11-98 Holon Transceiver
+1 ex14-75 Crystal Beach
+13 ex1-107 Psychic Energy
+4 ex10-99 Cyclone Energy
+1 ex1-95 Rainbow Energy
+1 ex8-93 Boost Energy
+[270] BANETTE & PIDGEOT
+4 ex6-73 Pidgey
+2 ex6-10 Pidgeot
+2 ex6-45 Pidgeotto
+4 ex14-40 Shuppet
+3 ex12-85 Banette ex
+4 ex3-88 TV Reporter
+4 ex9-84 Scott
+4 ex14-75 Crystal Beach
+3 ex4-85 Warp Point
+3 ex5-92 Steven's Advice
+3 ex10-89 Professor Elm's Training Method
+2 ex1-80 Energy Removal 2
+2 ex1-91 Potion
+2 ex5-88 Desert Ruins
+2 ex10-86 Mary's Request
+1 ex1-87 Pokemon Reversal
+1 ex5-89 Island Cave
+1 ex7-86 Rocket's Admin.
+11 ex1-107 Psychic Energy
+1 ex1-94 Metal Energy
+1 ex10-99 Cyclone Energy
+[271] BANETTE & PELIPPER
+4 ex14-40 Shuppet
+3 ex12-85 Banette ex
+1 ex14-1 Banette
+3 ex2-84 Wingull
+3 ex14-26 Pelipper
+4 ex1-80 Energy Removal 2
+4 ex14-75 Crystal Beach
+3 ex3-88 TV Reporter
+3 ex5-89 Island Cave
+3 ex5-92 Steven's Advice
+3 ex9-84 Scott
+3 ex10-89 Professor Elm's Training Method
+2 ex1-87 Pokemon Reversal
+2 ex4-85 Warp Point
+2 ex10-86 Mary's Request
+1 ex1-91 Potion
+1 ex7-92 Swoop! Teleporter
+11 ex1-107 Psychic Energy
+3 ex10-99 Cyclone Energy
+1 ex1-95 Rainbow Energy
+[272] BANETTE & SCEPTILE
+1 ex7-51 Cubone
+4 ex12-85 Banette ex
+2 ex5-72 Shuppet
+2 ex14-40 Shuppet
+3 ex14-68 Treecko
+2 ex14-96 Sceptile ex
+1 ex14-19 Grovyle
+4 ex3-88 TV Reporter
+4 ex4-85 Warp Point
+4 ex14-75 Crystal Beach
+3 ex1-80 Energy Removal 2
+3 ex5-92 Steven's Advice
+3 ex9-84 Scott
+3 ex10-86 Mary's Request
+2 ex1-87 Pokemon Reversal
+2 ex5-89 Island Cave
+2 ex10-89 Professor Elm's Training Method
+1 ex1-91 Potion
+1 ex2-87 Lanette's Net Search
+10 ex1-107 Psychic Energy
+3 ex10-99 Cyclone Energy
+[273] RAYQUAZA & MAGNETON
+1 ex1-53 Electrike
+4 ex11-48 Magneton
+3 ex11-74 Magnemite
+1 ex11-12 Mewtwo
+3 ex15-97 Rayquaza ex
+1 ex8-108 Rocket's Raikou ex
+4 ex1-80 Energy Removal 2
+4 ex14-72 Castaway
+3 ex11-98 Holon Transceiver
+3 ex12-72 Cursed Stone
+2 ex3-82 Balloon Berry
+2 ex7-84 Pokemon Retriever
+2 ex7-86 Rocket's Admin.
+2 ex11-93 Holon Mentor
+1 ex2-87 Lanette's Net Search
+1 ex9-79 Mr. Stone's Project
+1 ex11-92 Holon Lass
+1 ex11-97 Holon Scientist
+1 ex12-75 Giant Stump
+1 ex14-85 Windstorm
+18 ex1-109 Lightning Energy
+1 ex11-106 Holon Energy WP
+[274] LATIOS & STANTLER
+1 ex11-70 Holon's Magnemite
+3 ex15-96 Latios ex
+1 ex13-15 Raichu
+1 ex13-79 Pikachu
+4 ex10-32 Stantler
+4 ex1-85 Oran Berry
+4 ex11-98 Holon Transceiver
+3 ex4-85 Warp Point
+3 ex6-98 Prof. Oak's Research
+3 ex12-72 Cursed Stone
+3 ex14-72 Castaway
+2 ex7-84 Pokemon Retriever
+2 ex8-85 Crystal Shard
+2 ex11-93 Holon Mentor
+2 ex11-95 Holon Researcher
+2 ex13-85 Holon Adventurer
+1 ex1-87 Pokemon Reversal
+1 ex3-87 Mr. Briney's Compassion
+1 ex4-72 Dual Ball
+1 ex7-83 Copycat
+1 ex11-97 Holon Scientist
+1 ex14-74 Cessation Crystal
+12 ex1-106 Water Energy
+1 ex4-88 Double Rainbow Energy
+1 ex10-99 Cyclone Energy
+[275] NINETALES & KIRLIA
+4 ex15-61 Ralts
+3 ex15-33 Kirlia
+2 ex14-68 Treecko
+3 ex5-22 Ninetales
+2 ex5-81 Vulpix
+1 ex15-70 Vulpix
+4 ex4-74 Strength Charm
+4 ex8-88 Master Ball
+4 ex10-86 Mary's Request
+4 ex14-75 Crystal Beach
+3 ex1-87 Pokemon Reversal
+3 ex7-86 Rocket's Admin.
+2 ex1-80 Energy Removal 2
+2 ex6-98 Prof. Oak's Research
+2 ex7-83 Copycat
+1 ex1-92 Switch
+1 ex12-72 Cursed Stone
+12 ex1-108 Fire Energy
+3 ex10-100 Warp Energy
+[276] DEWGONG & PIDGEOT
+1 ex15-101 Mew Star
+2 ex6-10 Pidgeot
+2 ex6-45 Pidgeotto
+2 ex6-73 Pidgey
+4 ex6-78 Seel
+3 ex6-3 Dewgong
+4 ex2-88 Rare Candy
+4 ex6-88 Celio's Network
+3 ex5-85 Ancient Technical Machine [Rock]
+3 ex5-88 Desert Ruins
+3 ex7-89 Rocket's Poke Ball
+2 ex3-87 Mr. Briney's Compassion
+2 ex5-92 Steven's Advice
+2 ex7-83 Copycat
+2 ex7-86 Rocket's Admin.
+2 ex7-90 Rocket's Tricky Gym
+1 ex2-89 Wally's Training
+1 ex9-84 Scott
+1 ex14-75 Crystal Beach
+4 ex1-93 Darkness Energy
+4 ex1-106 Water Energy
+4 ex8-94 Heal Energy
+2 ex4-88 Double Rainbow Energy
+1 ex1-105 Fighting Energy
+1 ex8-95 Scramble Energy
+[277] POLITOED EX II
+2 ex10-34 Aipom
+2 ex13-44 Holon's Castform
+1 ex14-94 Jirachi ex
+1 ex13-11 Latias
+1 ex15-96 Latios ex
+1 ex15-101 Mew Star
+4 ex6-75 Poliwag
+3 ex10-107 Politoed ex
+2 ex6-46 Poliwhirl
+1 ex5-22 Ninetales
+1 ex15-70 Vulpix
+3 ex2-88 Rare Candy
+3 ex7-86 Rocket's Admin.
+3 ex10-86 Mary's Request
+3 ex12-72 Cursed Stone
+2 ex2-87 Lanette's Net Search
+2 ex3-82 Balloon Berry
+2 ex7-84 Pokemon Retriever
+2 ex13-85 Holon Adventurer
+2 ex14-72 Castaway
+2 ex14-74 Cessation Crystal
+1 ex4-85 Warp Point
+1 ex5-92 Steven's Advice
+1 ex14-85 Windstorm
+10 ex1-106 Water Energy
+3 ex2-93 Multi Energy
+1 ex8-95 Scramble Energy

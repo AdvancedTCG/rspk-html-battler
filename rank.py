@@ -8,7 +8,7 @@ import json, math, multiprocessing as mp, os, random, shutil, signal, struct, sy
 os.environ["DECKS"] = "all.txt"
 import rules as R, duels
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = HERE + "/runs/ranking"
-KINDS = {"limitless": "Limitless", "themes": "Theme deck", "starters": "Starter", "more": "Other tournament", "game": "In the game"}
+KINDS = {"limitless": "Limitless", "themes": "Theme deck", "starters": "Starter", "more": "Other tournament", "ai": "Built by the AI", "game": "In the game"}
 D = R.DECKS; N = len(D)
 
 def init(folder):

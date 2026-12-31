@@ -41,7 +41,7 @@ async function init(){[CARDS,SETUP]=await Promise.all([get('/cards'),get('/setup
 // Small things that the browser remembers
 const keep=(k,v)=>{try{if(v===undefined)return localStorage[k];localStorage[k]=v}catch(e){}};
 // ---- Which decks take part: ticked by kind or one by one, and kept for next time ----
-const KINDS=[['limitless','Limitless tournament decks'],['more','More tournament decks (Giant Stump, Retro Library, PTCG Archive)'],['theme','Theme decks'],['starter','Starter decks']],off=new Set(JSON.parse(keep('viewer-decks-off')||'[]')),unfolded=new Set();
+const KINDS=[['limitless','Limitless tournament decks'],['more','More tournament decks (Giant Stump, Retro Library, PTCG Archive)'],['ai','Decks built by the AI'],['theme','Theme decks'],['starter','Starter decks']],off=new Set(JSON.parse(keep('viewer-decks-off')||'[]')),unfolded=new Set();
 const inUse=()=>SETUP.decks.map((d,i)=>i).filter(i=>!off.has(SETUP.decks[i]));
 function kinds(){const named=SETUP.decks.map((d,i)=>[d,i]).sort((a,b)=>a[0].localeCompare(b[0])),of=k=>named.filter(([d,i])=>SETUP.kinds[i]==k),use=inUse();
  $('count').textContent=`${use.length} of ${SETUP.decks.length}`;$('go').disabled=!use.length;$('go').title=use.length?'':'Tick at least one deck first';
