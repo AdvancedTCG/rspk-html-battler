@@ -6,7 +6,7 @@ You don't need the RSPK game or any ROM for this.
 
 ## Play it: the zip
 
-1. Get `rspk-html-battler.zip` from whoever shared this with you, or make it yourself as shown below. Right-click it and choose **Extract All**.
+1. Download `rspk-html-battler.zip` from the [latest release](../../releases/latest). Right-click it and choose **Extract All**.
 2. Double-click **Play.html**. It opens in your browser, and nothing has to be installed.
 
 It needs a new version of Chrome, Edge, Firefox or Safari on a computer. Card pictures come from the internet, unless the zip has a `cards` folder.
@@ -35,7 +35,7 @@ If the AI does something silly, write a note and press **Save this moment**. Tha
 | "This browser is too old for the battle engine" | Use a new version of Chrome, Edge, Firefox or Safari |
 | Names but no card pictures | The pictures come from images.pokemontcg.io. Check the internet connection. If the zip has a `cards` folder, extract the whole zip and keep that folder next to `Play.html` |
 
-The duel is lost when you close or reload the page. To get a newer version, ask for the new zip.
+The duel is lost when you close or reload the page. To get a newer version, download the latest release again.
 
 ## The AI
 
