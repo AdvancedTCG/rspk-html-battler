@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Makes the zip that anyone can play: one web page with the viewer, the cards, the decks, the duel engine and the AI in it.
 
-    python3 release.py                     makes release/battle-viewer.zip. Card pictures come from the internet
+    python3 release.py                     makes release/rspk-html-battler.zip. Card pictures come from the internet
     python3 release.py --pictures A.zip..  puts card pictures (NAME.webp, NAME.png) into the zip as well, for playing offline
     python3 release.py --version 1.0       the name of the version
 
@@ -38,12 +38,12 @@ def main():
                 sizes=dict(brain=duels.SIZE, facts=V.FACTS, steps=V.STEPS, step=V.STEP, why=V.WHY, judge=duels.USE_JUDGE), engine=base64.b64encode(gzip.compress(b"".join(b for _, b in parts), 9, mtime=0)).decode())
     page = open(HERE + "/viewer.html", encoding="utf-8").read(); code = "<script>\nconst DATA=" + json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/") + ";\n" + open(HERE + "/web/local.js", encoding="utf-8").read() + "</script>\n"
     at = page.index("<script>"); page = page[:at] + code + page[at:]
-    os.makedirs(HERE + "/release", exist_ok=True); out = HERE + "/release/battle-viewer.zip"
+    os.makedirs(HERE + "/release", exist_ok=True); out = HERE + "/release/rspk-html-battler.zip"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("Battle Viewer/Play.html", page); z.write(HERE + "/web/Read me.txt", "Battle Viewer/Read me.txt")
+        z.writestr("RSPK HTML Battler/Play.html", page); z.write(HERE + "/web/Read me.txt", "RSPK HTML Battler/Read me.txt"); z.write(HERE + "/LICENSE", "RSPK HTML Battler/License.txt"); z.write(HERE + "/NOTICE.md", "RSPK HTML Battler/Notice.txt")
         known = V.KNOWN; n = 0
         for f, src in pictures.items():
-            if f.rsplit(".", 1)[0] in known: n += 1; z.writestr(zipfile.ZipInfo("Battle Viewer/cards/" + f), zipfile.ZipFile(src).read(f))
+            if f.rsplit(".", 1)[0] in known: n += 1; z.writestr(zipfile.ZipInfo("RSPK HTML Battler/cards/" + f), zipfile.ZipFile(src).read(f))
     print("%s: %.1f MB, %d cards, %d decks, %d pictures" % (out, os.path.getsize(out) / 1e6, len(V.CARDS), len(V.G.decks), n))
 
 if __name__ == "__main__": main()

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Battle Viewer</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>RSPK HTML Battler</title>
 <style>
 :root{--bg:#f4f3ef;--panel:#fff;--ink:#1c1b19;--soft:#66645e;--line:#dcdad3;--blue:#1f66c1;--tint:#e6effa;--good:#0a7a3c;--bad:#b3352b;--felt:#e4e9e1}
 @media(prefers-color-scheme:dark){:root{--bg:#161615;--panel:#21211f;--ink:#efeeea;--soft:#a5a29a;--line:#393834;--blue:#74aef5;--tint:#24344a;--good:#4cc07f;--bad:#ee8278;--felt:#1f2822}}
@@ -22,7 +22,7 @@ textarea{width:100%;min-height:54px}
 @media(max-width:900px){#duel{grid-template-columns:1fr;height:auto}#left,#right{height:auto}#right{border-left:0;border-top:1px solid var(--line)}.sides{grid-template-columns:1fr}}
 #decks{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:16px}#decks summary{cursor:pointer;font-weight:600}#decks label{display:inline-flex;gap:6px;align-items:center;margin:0;color:var(--ink);cursor:pointer}#decks input[type=checkbox]{flex:none;margin:0}.kind{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}.kind button{padding:3px 10px}#kinds{margin-top:10px}.names{columns:3 190px;padding:0 0 10px 22px;font-size:13px}.names label{display:flex!important;padding:2px 0;break-inside:avoid}#right ul{margin:4px 0;padding-left:18px}#few{color:var(--bad)}
 </style>
-<div id="start"><h1>Battle Viewer</h1><p class="soft" id="intro">Play against an AI, or watch two AIs and see what they weighed at every move. Duels run on the duel code of the RSPK game itself.</p>
+<div id="start"><h1>RSPK HTML Battler</h1><p class="soft" id="intro">Play against an AI, or watch two AIs and see what they weighed at every move. Duels run on the duel code of the RSPK game itself.</p>
 <div class="sides"><div class="box"><h2>You, or the first AI</h2><label for="a0">Player</label><select id="a0"></select><label for="d0">Deck</label><select id="d0"></select></div><div class="box"><h2>The rival</h2><label for="a1">Player</label><select id="a1"></select><label for="d1">Deck</label><select id="d1"></select></div></div>
 <details id="decks"><summary>Decks in use: <span id="count"></span></summary><div id="kinds"></div></details>
 <label for="seed">Shuffle number (empty: by chance. The same number gives the same duel again)</label><input id="seed" inputmode="numeric" size="14"> <button class="main" id="go">Start the duel</button> <button id="back" hidden>Back to the duel</button></div>

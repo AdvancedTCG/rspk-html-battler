@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-title Battle Viewer
+title RSPK HTML Battler
 wsl -d Ubuntu -- python3 --version >nul 2>nul
 if errorlevel 1 (
   echo The viewer needs WSL with Ubuntu, a free add-on from Microsoft.

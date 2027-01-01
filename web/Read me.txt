@@ -1,4 +1,4 @@
-Battle Viewer
+RSPK HTML Battler
 
 Play Pokemon TCG duels against a battle AI, with the cards from Ruby & Sapphire to Power Keepers.
 
@@ -19,3 +19,6 @@ The duel is lost when you close or reload the page.
 SOMETHING WRONG?
 Write what happened in the box on the right and press "Save this moment". Your browser downloads a small file.
 Send that file to whoever gave you this. The page itself sends nothing.
+
+LICENCE
+Free to use, change and share under the MIT licence (License.txt), except for the parts that belong to others (Notice.txt).

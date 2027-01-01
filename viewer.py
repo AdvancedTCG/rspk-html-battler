@@ -250,7 +250,7 @@ def picture(cid):
     try: return open(f, "rb").read()
     except OSError: pass
     try:
-        ask = urllib.request.Request("%s/%s/%s.png" % (SITE, *cid.split("-", 1)), headers={"User-Agent": "battle-viewer"})
+        ask = urllib.request.Request("%s/%s/%s.png" % (SITE, *cid.split("-", 1)), headers={"User-Agent": "rspk-html-battler"})
         with urllib.request.urlopen(ask, timeout=20) as r: b = r.read()
         if b[:4] != b"\x89PNG": return b""
         new = "%s.%d" % (f, threading.get_ident())
@@ -300,7 +300,7 @@ class Page(http.server.BaseHTTPRequestHandler):
         s.send({}, code=404)
 
 if __name__ == "__main__":
-    FOLDER = tempfile.mkdtemp(prefix="battle-viewer-")            # Linux can't always run a program from a Windows folder
+    FOLDER = tempfile.mkdtemp(prefix="rspk-html-battler-")            # Linux can't always run a program from a Windows folder
     for f in ("runner", "rom", "ram"): shutil.copy(HERE + "/engine/rspk/" + f, FOLDER)
     os.chmod(FOLDER + "/runner", 0o755)
     PICTURES = {n[:-5]: (f, n) for f in glob.glob(HERE + "/cards/*.zip") for n in zipfile.ZipFile(f).namelist()}

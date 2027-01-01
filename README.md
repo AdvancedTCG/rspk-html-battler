@@ -6,14 +6,14 @@ You don't need the RSPK game or any ROM for this.
 
 ## Play it: the zip
 
-1. Get `battle-viewer.zip` from whoever invited you. Right-click it and choose **Extract All**.
+1. Get `rspk-html-battler.zip` from whoever shared this with you, or make it yourself as shown below. Right-click it and choose **Extract All**.
 2. Double-click **Play.html**. It opens in your browser, and nothing has to be installed.
 
 It needs a new version of Chrome, Edge, Firefox or Safari on a computer. Card pictures come from the internet, unless the zip has a `cards` folder.
 
 **Making the zip** (needs Python 3):
 
-    python3 release.py                              release/battle-viewer.zip, about 1 MB
+    python3 release.py                              release/rspk-html-battler.zip, about 1 MB
     python3 release.py --pictures A.zip B.zip       with card pictures (`ex1-1.webp`, ...), for playing offline
 
 The page has everything in it: the cards, the decks, the duel engine as WebAssembly and the AI. It plays the same duels as the program below.
@@ -92,8 +92,12 @@ To get a newer version, download the ZIP again. Copy your `runs` folder over if 
 | `training/` | Makes jobs, trains the network, measures one AI against another. See its README |
 | `rules.py`, `chains.py`, `lab.py` | The rule-based AIs from before the network. The viewer still offers some of them |
 
-`runner` must fit `data.xz`: both come from the same RSPK build, and `pack.py` makes them together. This version is from RSPK commit `7e1a9ae`.
+`runner` must fit `data.xz`: both come from the same RSPK build, and `pack.py` makes them together. This version is from RSPK commit `82676ad`, with two later changes: the Swoop! Teleporter fix and the clearer questions when damage moves. The RSPK repo is private, so others can change the viewer, the AI settings and the training, but not rebuild `engine/rspk`.
 
 **What stays out of this repo:** ROMs, card scans, saved duels and personal details. `python3 tools/check_repo.py` finds ROMs and generated files. Turn on the check for every commit with `git config core.hooksPath .githooks`.
+
+## Licence and credits
+
+The viewer, the duel engine, the AI and its network are under the [MIT licence](LICENSE). It doesn't cover the card names, texts and pictures, which belong to others. See [NOTICE.md](NOTICE.md).
 
 This is an unofficial fan project. It isn't connected to Nintendo, Creatures, GAME FREAK or The Pokemon Company.
