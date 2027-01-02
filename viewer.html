@@ -187,10 +187,11 @@ addEventListener('click',async e=>{const x=items[at],t=k=>e.target.closest(`[dat
  if(live(x)&&x.t=='move'){if((v=t('h'))!=null){const [p,i]=v.split('-').map(Number);if(p!=x.p)return;const H=x.state.sides[p].hand,k=x.options.find(a=>a.hand>=0&&H[a.hand]==H[i])?.hand,o=x.options.filter(a=>a.hand==k);if(k==null)return;if(o.length==1&&o[0].on<0)return send([o[0].act]);sel={hand:k};return draw()}
   if((v=t('s'))!=null){const [p,i]=v.split('-').map(Number);if(p!=x.p)return;const o=(sel?slotActs(x):x.options.filter(a=>a.hand<0)).filter(a=>a.on==i);if(o.length==1&&sel)return send([o[0].act]);$('right').scrollTop=0}}
  if(live(x)&&x.t=='choice'&&(v=t('s'))!=null){const [p,i]=v.split('-').map(Number),o=x.options.find(o=>o.side==p&&o.slot==i);if(o)toggle(x,o.value)}});
-addEventListener('mouseover',e=>{const c=e.target.closest('[data-c]'),z=$('zoom');if(!c){z.hidden=true;return}const q=c.dataset.q&&items[at].state.sides[+c.dataset.q[0]].field[+c.dataset.q[2]];
+addEventListener('mouseover',e=>{const c=e.target.closest('[data-c]'),z=$('zoom');if(!c){z.hidden=true;return}const q=c.dataset.q&&items[at]?.state.sides[+c.dataset.q[0]].field[+c.dataset.q[2]];
  z.innerHTML=pic(c.dataset.c)+about(c.dataset.c)+(c.dataset.g?`<p class="soft">${esc(c.dataset.g)}</p>`:'')+(q?`<p class="soft">Attached: ${esc([...q.energy,...(q.tool!=65535?[q.tool]:[])].map(nm).join(', ')||'nothing')}${q.cards.length>1?'. Evolved from '+esc(q.cards.slice(0,-1).map(nm).join(', ')):''}</p>`:'');
  z.hidden=false;const r=c.getBoundingClientRect(),w=330,h=z.offsetHeight;z.style.left=(r.right+w+12<innerWidth?r.right+8:Math.max(4,r.left-w-8))+'px';z.style.top=Math.max(4,Math.min(innerHeight-h-4,r.top))+'px'});
 </script>
+<script src="/peerjs.min.js"></script>
 <script src="/online.js"></script>
 <script>
 init().catch(e=>{console.error(e);$('intro').textContent=alone?'This browser is too old for the battle engine. Try a new version of Chrome, Edge, Firefox or Safari.':'The viewer program is not answering. Start it with "Start viewer.cmd".'});

@@ -37,7 +37,8 @@ def main():
     data = dict(version=arg.version, engineId=V.ENGINE, cards=V.CARDS, decks=[dict(name=d["name"].title(), cards=d["cards"], kind=k) for d, k in zip(V.G.decks, V.KINDS)], ais=ais, facts=duels.FACTS, pics=kind, parts=[(n, len(b)) for n, b in parts],
                 sizes=dict(brain=duels.SIZE, facts=V.FACTS, steps=V.STEPS, step=V.STEP, why=V.WHY, judge=duels.USE_JUDGE), engine=base64.b64encode(gzip.compress(b"".join(b for _, b in parts), 9, mtime=0)).decode())
     page = open(HERE + "/viewer.html", encoding="utf-8").read(); code = "<script>\nconst DATA=" + json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/") + ";\n" + open(HERE + "/web/local.js", encoding="utf-8").read() + "</script>\n"
-    tag = '<script src="/online.js"></script>'; assert page.count(tag) == 1; page = page.replace(tag, "<script>\n" + open(HERE + "/web/online.js", encoding="utf-8").read() + "</script>")
+    for f in ("peerjs.min.js", "online.js"):
+        tag = '<script src="/%s"></script>' % f; assert page.count(tag) == 1; page = page.replace(tag, "<script>\n" + open(HERE + "/web/" + f, encoding="utf-8").read() + "</script>")
     at = page.index("<script>"); page = page[:at] + code + page[at:]
     os.makedirs(HERE + "/release", exist_ok=True); out = HERE + "/release/rspk-html-battler.zip"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:

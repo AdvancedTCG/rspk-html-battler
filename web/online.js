@@ -5,25 +5,24 @@
 // After that they are connected directly (WebRTC), or through a relay of PeerJS when a network doesn't allow that.
 // Uses from viewer.html: $, get, post, keep, SETUP, D, items, waiting, done, open_, deckOf, draw
 const NET=(()=>{
- const SERVICE=keep('battler-service')||'wss://0.peerjs.com/peerjs?key=peerjs',PREFIX='rspk-html-battler-',LETTERS='ABCDEFGHJKMNPQRSTUVWXYZ23456789',VERSION=1;
+ const SERVICE=JSON.parse(keep('battler-service')||'{}'),PREFIX='rspk-html-battler-',LETTERS='ABCDEFGHJKMNPQRSTUVWXYZ23456789',VERSION=1;
+ // SERVICE: empty is the free PeerJS service. For an own PeerServer: {host:'example.org',port:443,path:'/',secure:true}
  const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}]};
  const luck=n=>Array.from(crypto.getRandomValues(new Uint32Array(n)),x=>LETTERS[x%LETTERS.length]).join(''),number=()=>crypto.getRandomValues(new Uint32Array(1))[0],clean=s=>String(s??'').replace(/[\p{C}\s]+/gu,' ').trim().slice(0,20),wait=ms=>new Promise(r=>setTimeout(r,ms));
  // R: the room. duel: {id, seat, setup, g, log, over}. g counts the times that a decision was taken back. log: {a: decision, h: how the table looked, s: whose}
- let R=null,pc=null,dc=null,ws=null,tries=0,running='',given=-1,begun=0;
+ let R=null,pc=null,dc=null,conn=null,finder=null,tries=0,running='',given=-1,begun=0;
  const on=()=>dc?.readyState=='open',send=m=>{if(on())dc.send(JSON.stringify(m))};
  const store=()=>{try{R?.duel&&!R.duel.over?sessionStorage.battler=JSON.stringify({host:R.host,code:R.code,token:R.token,other:R.other,rival:R.rival,duel:R.duel}):sessionStorage.removeItem('battler')}catch(e){}};
  const kept=()=>{try{return JSON.parse(sessionStorage.battler||'null')}catch(e){return null}};
  function room(host,code,old){close();R={host,code,token:old?.token||luck(16),other:old?.other||'',rival:old?.rival||'',duel:old?.duel||null,mine:null,theirs:null,say:'',met:false};tries=0;show()}
- function close(){const was=R;R=null;begun++;unlink();try{ws?.close()}catch(e){}ws=null;if(was)running=''}
- function unlink(){const p=pc,c=dc;pc=dc=null;try{c?.close();p?.close()}catch(e){}}
+ function close(){const was=R;R=null;begun++;unlink();finder?.destroy();finder=null;if(was)running=''}
+ function unlink(){const p=pc,c=dc,k=conn;pc=dc=conn=null;try{k?.close();c?.close();p?.close()}catch(e){}}
  function tell(t,bad){if(R){R.say=t;R.bad=!!bad}show()}
 
  // ---- The connection ----
- function line(mine){unlink();const p=pc=new RTCPeerConnection(ICE);
-  p.onconnectionstatechange=()=>{if(p!=pc)return;if(p.connectionState=='failed'||p.connectionState=='closed')lost();else if(p.connectionState=='disconnected'&&on())tell('The connection is shaky…')
-   else if(p.connectionState=='connected'&&R?.met)tell('')};
-  const use=c=>{dc=c;c.onopen=()=>{if(c==dc)hello()};c.onmessage=e=>{if(c==dc)hear(e.data)};c.onclose=()=>{if(c==dc)lost()}};
-  if(mine)use(p.createDataChannel('duel'));else p.ondatachannel=e=>{if(p==pc)use(e.channel)};return p}
+ function watch(p){pc=p;p.addEventListener('connectionstatechange',()=>{if(p!=pc)return;if(p.connectionState=='failed'||p.connectionState=='closed')lost();else if(p.connectionState=='disconnected'&&on())tell('The connection is shaky…');else if(p.connectionState=='connected'&&R?.met)tell('')})}
+ function use(c){dc=c;c.onopen=()=>{if(c==dc)hello()};c.onmessage=e=>{if(c==dc)hear(e.data)};c.addEventListener('close',()=>{if(c==dc)lost()})}
+ function line(mine){unlink();const p=new RTCPeerConnection(ICE);watch(p);if(mine)use(p.createDataChannel('duel'));else p.ondatachannel=e=>{if(p==pc)use(e.channel)};return p}
  // Everything about the way to this PC goes in one message, so wait until the browser has collected it
  const whole=async p=>{await Promise.race([wait(4000),new Promise(r=>{const f=()=>p.iceGatheringState=='complete'&&r();p.addEventListener('icegatheringstatechange',f);f()})]);return{type:p.localDescription.type,sdp:p.localDescription.sdp}};
  async function offer(){const p=line(true);await p.setLocalDescription(await p.createOffer());return whole(p)}
@@ -33,22 +32,18 @@ const NET=(()=>{
  async function again(r){if(tries++>60)return tell("The connection didn't come back. Leave the room and join again.",true);await wait(Math.min(1500*tries,8000));if(R==r&&!on()&&!r.host)join(r)}
 
  // ---- Finding each other with a code ----
- function service(id,token,hear){const s=new WebSocket(`${SERVICE}&id=${id}&token=${token}&version=1.5.5`),beat=setInterval(()=>s.readyState==1&&s.send('{"type":"HEARTBEAT"}'),5000);
-  s.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}hear(m)};s.addEventListener('close',()=>clearInterval(beat));return s}
- const NOSERVICE='The code service can\'t be reached. Check your internet connection, or use "Connect with two texts" below.';
- function host(r){let open=false;const s=ws=service(PREFIX+r.code,r.token,async m=>{if(R!=r||ws!=s)return;
-   if(m.type=='OPEN'){open=true;if(!on())tell(r.duel?`Waiting for ${r.rival||'your friend'} to come back…`:'Waiting for your friend to join…')}
-   else if(m.type=='ID-TAKEN'){if(r.duel)return;r.code=luck(8);ws=null;host(r);show()}
-   else if(m.type=='OFFER'){const back=a=>s.readyState==1&&s.send(JSON.stringify({type:'ANSWER',dst:m.src,payload:a})),t=String(m.payload?.token||'');
-    if(t!=r.other&&(on()||pc&&pc.connectionState!='new'))return back({full:1});
-    try{r.other=t;tell('Your friend is here. Connecting…');const a=await reply(m.payload.sdp);if(R==r)back({sdp:a})}catch(e){console.error(e);tell('Waiting for your friend to join…')}}});
-  s.onclose=async()=>{if(R!=r||ws!=s)return;if(!open&&!on()&&!r.duel&&!tries++)tell(NOSERVICE,true);await wait(4000);if(R==r&&ws==s)host(r)}}
- function join(r){let got=false;const s=ws=service(PREFIX+luck(16),luck(16),async m=>{if(R!=r||ws!=s)return;const no=t=>{got=true;s.close();unlink();r.duel?again(r):tell(t,true)};
-   if(m.type=='OPEN'){tell(r.duel?'The connection is lost. Trying again…':'Looking for your friend…');try{const o=await offer();if(R==r&&ws==s&&s.readyState==1)s.send(JSON.stringify({type:'OFFER',dst:PREFIX+r.code,payload:{sdp:o,token:r.token}}))}catch(e){no('This browser can\'t make a direct connection.')}}
-   else if(m.type=='EXPIRE'||m.type=='LEAVE')no('Nobody is waiting with that code. Check the code, and that your friend still has the page open.');
-   else if(m.type=='ANSWER'){if(m.payload?.full)return no('Somebody else has already joined with that code.');got=true;try{await pc.setRemoteDescription(m.payload.sdp)}catch(e){return no('The answer of the other page is broken.')}
-    await wait(25000);if(R==r&&ws==s&&!on())no("You found each other, but your networks don't allow a connection. Another network often helps, such as a phone's hotspot.");else s.close()}});
-  s.onclose=()=>{if(R==r&&ws==s&&!got&&!on())r.duel?again(r):tell(NOSERVICE,true)}}
+ const NOSERVICE='The code service can\'t be reached. Check your internet connection, or use "Connect with two texts" below.',find=(id,token)=>new Peer(PREFIX+id,{...SERVICE,token,config:ICE,debug:0});
+ // PeerJS made the connection. From here on it is used like one from the two texts
+ function take(c,failed){unlink();conn=c;let open=false;const end=()=>{if(conn==c&&!open){open=true;conn=null;try{c.close()}catch(e){}failed()}};c.on('open',()=>{if(conn!=c)return;open=true;watch(c.peerConnection);use(c.dataChannel);hello()});c.on('error',end);c.on('close',end);setTimeout(end,30000)}
+ function host(r){let open=false;const p=finder=find(r.code,r.token),mine=()=>R==r&&finder==p,waiting=()=>tell(r.duel?`Waiting for ${r.rival||'your friend'} to come back…`:'Waiting for your friend to join…');
+  p.on('open',()=>{open=true;if(mine()&&!on())waiting()});
+  p.on('connection',c=>{if(!mine())return c.close();const t=String(c.metadata?.token||'');if(t!=r.other&&(on()||conn)){c.on('open',()=>{c.dataChannel.send('{"t":"full"}');setTimeout(()=>c.close(),1000)});return}
+   r.other=t;tell('Your friend is here. Connecting…');take(c,waiting)});
+  const retry=async()=>{await wait(4000);if(!mine())return;if(p.destroyed)host(r);else if(p.disconnected)p.reconnect()};
+  p.on('error',e=>{if(!mine()||!p.destroyed)return;if(e.type=='unavailable-id'&&!r.duel&&!open){r.code=luck(8);host(r);return show()}if(!on()&&!r.duel&&!tries++)tell(NOSERVICE,true);retry()});p.on('disconnected',()=>{if(mine()&&!p.destroyed)retry()})}
+ function join(r){finder?.destroy();let over=false;const p=finder=find(luck(16),luck(16)),no=t=>{if(over||R!=r||finder!=p)return;over=true;unlink();p.destroy();r.duel?again(r):tell(t,true)};tell(r.duel?'The connection is lost. Trying again…':'Looking for your friend…');
+  p.on('open',()=>{if(R==r&&finder==p)take(p.connect(PREFIX+r.code,{metadata:{token:r.token},serialization:'raw',reliable:true}),()=>no("You found each other, but your networks don't allow a connection. Another network often helps, such as a phone's hotspot."))});
+  p.on('error',e=>{if(!on())no(e.type=='peer-unavailable'?'Nobody is waiting with that code. Check the code, and that your friend still has the page open.':NOSERVICE)})}
 
  // ---- Finding each other with two texts, without any service ----
  const pipe=async(b,s)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());
@@ -61,7 +56,8 @@ const NET=(()=>{
  const deckOk=c=>Array.isArray(c)&&c.length==60&&c.every(x=>Number.isInteger(x)&&x>=0&&x<CARDS.length),logOk=l=>Array.isArray(l)&&l.length<5000&&l.every(x=>x&&Array.isArray(x.a)&&x.a.length<=128&&x.a.every(Number.isInteger)&&(x.s==0||x.s==1));
  const setupOk=s=>s&&Number.isInteger(s.seed)&&s.seed>0&&s.seed<2**32&&s.cards?.length==2&&s.cards.every(deckOk)&&s.decks?.length==2&&s.names?.length==2,tidy=s=>({seed:s.seed,cards:s.cards,decks:s.decks.map(x=>String(x).slice(0,60)),names:s.names.map(clean)});
  function hear(raw){let m;try{m=JSON.parse(raw)}catch(e){return}if(!R||!m)return;const d=R.duel,now=d&&!d.over&&m.g===d.g;
-  if(m.t=='hello'){if(m.v!=VERSION||m.engine!=SETUP.engine){const r=R;send({t:'version'});return setTimeout(()=>{if(R==r){const t='You have different versions of the battler. Both of you need the newest download.';close();R=null;show(t)}},300)}
+  if(m.t=='full'){const r=R;R=null;show('Somebody else has already joined with that code.');if(r)unlink();finder?.destroy();finder=null}
+  else if(m.t=='hello'){if(m.v!=VERSION||m.engine!=SETUP.engine){const r=R;send({t:'version'});return setTimeout(()=>{if(R==r){const t='You have different versions of the battler. Both of you need the newest download.';close();R=null;show(t)}},300)}
    R.rival=clean(m.name)||'Your friend';if(R.rival==R.name)R.rival+=' (rival)';R.met=true;tell('');const o=m.duel;
    if(o&&setupOk(o.setup)&&logOk(o.log)&&(o.seat==0||o.seat==1)&&Number.isInteger(o.g)){const mine=d&&!d.over?d:null;
     if(!mine||mine.id!=o.id&&!R.host||mine.id==o.id&&(o.g>mine.g||o.g==mine.g&&o.log.length>mine.log.length)){const same=mine?.id==o.id&&mine.g==o.g;R.duel={id:String(o.id).slice(0,40),seat:1-o.seat,setup:tidy(o.setup),g:o.g,log:o.log,over:false};store();if(!same||running!=o.id+o.g)begin();else pump()}}
@@ -109,7 +105,7 @@ const NET=(()=>{
  const able=()=>typeof RTCPeerConnection!='undefined'||(show("This browser can't make direct connections. Try Chrome, Edge or Firefox."),false);
  $('host').onclick=()=>{if(able()){room(true,luck(8));tell('Getting a code ready…');host(R)}};
  $('join').onsubmit=e=>{e.preventDefault();const c=$('joincode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!=8)return show('A code has 8 letters and numbers.');if(able()){room(false,c);tell('Looking for your friend…');join(R)}};
- $('copy').onclick=e=>copy(R.code,e.target);$('leave').onclick=()=>{send({t:'bye'});if(R.duel)over();const w=ws;ws=R=null;begun++;running='';w?.close();setTimeout(()=>R||unlink(),300);try{sessionStorage.removeItem('battler')}catch(e){}for(const i of[1,2,3,4])$('text'+i).value='';show()};
+ $('copy').onclick=e=>copy(R.code,e.target);$('leave').onclick=()=>{send({t:'bye'});if(R.duel)over();const w=finder;finder=R=null;begun++;running='';setTimeout(()=>{w?.destroy();if(!R)unlink()},300);try{sessionStorage.removeItem('battler')}catch(e){}for(const i of[1,2,3,4])$('text'+i).value='';show()};
  $('ready').onclick=()=>{if(R.mine)R.mine=null;else{const i=+deckOf('d2');R.mine={name:SETUP.decks[i],cards:SETUP.lists[i]};R.luck=number()}send({t:'ready',deck:R.mine,luck:R.luck});show();both()};
  $('resume').onclick=()=>{const o=kept();if(!o||!able())return;room(o.host,o.code,o);if(!o.code)return lost();tell('Connecting again…');R.host?host(R):join(R)};
  const text=async(host,f)=>{if(!able())return;try{await f()}catch(e){if(typeof e!='string')console.error(e);const t=typeof e=='string'?e:"That didn't work. Start again with a new invitation.";R?tell(t,true):show(t)}};

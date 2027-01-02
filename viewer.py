@@ -280,7 +280,7 @@ class Page(http.server.BaseHTTPRequestHandler):
         if not s.ours(): return s.send({}, code=403)
         try:
             if u.path == "/": return s.send(open(HERE + "/viewer.html", "rb").read(), "text/html; charset=utf-8")
-            if u.path == "/online.js": return s.send(open(HERE + "/web/online.js", "rb").read(), "text/javascript; charset=utf-8")
+            if u.path in ("/online.js", "/peerjs.min.js"): return s.send(open(HERE + "/web" + u.path, "rb").read(), "text/javascript; charset=utf-8")
             if u.path == "/cards": return s.send(CARDS)
             if u.path == "/setup": return s.send(dict(page=os.path.getmtime(HERE + "/viewer.html"), decks=[d["name"].title() for d in G.decks], kinds=KINDS, ais=[dict(id=x["id"], name=x["name"]) for x in brains()], facts=duels.FACTS, lists=[d["cards"] for d in G.decks], engine=ENGINE, now=[about(x) for x in NOW.values()]))
             if u.path.startswith("/card/"):
