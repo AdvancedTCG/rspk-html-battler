@@ -49,7 +49,7 @@ const LOCAL=(()=>{
   constructor(setup,forced,human){Object.assign(this,{id:Math.random().toString(36).slice(2),setup,human,forced,answers:[],items:[],before:[],done:'',waiting:false,wake:[],buf:new Uint8Array(0),count:0});this.run(forced,false)}
   run(answers,quiet){this.buf=new Uint8Array(0);const s=this.setup,whole=b=>{const a=new Int32Array(S.brain);a.set(b);return a},job=new Uint8Array(8+8*S.brain+240),v=new DataView(job.buffer);
    v.setUint32(0,s.seed,true);job.set([s.ai[0].level??1,s.ai[1].level??1,3,0],4);job.set(new Uint8Array(whole(s.ai[0].brain).buffer),8);job.set(new Uint8Array(whole(s.ai[1].brain).buffer),8+4*S.brain);job.set(new Uint8Array(Uint16Array.from(s.cards.flat()).buffer),8+8*S.brain);
-   const view=Int32Array.of(...this.human,answers.length,1,...whole(s.coach));thread.postMessage({job,view:new Uint8Array(view.buffer),answers,quiet})}
+   const view=Int32Array.of(...this.human,answers.length,s.coach?1:0,...whole(s.coach||s.ai[0].brain));thread.postMessage({job,view:new Uint8Array(view.buffer),answers,quiet})}
   tell(){for(const f of this.wake.splice(0))f()}
   hear(d){if(this.done)return;if(d.error){console.error(d.error);this.done='The duel stopped early: the engine crashed.';this.waiting=false;return this.tell()}
    if(d.ask!=null){this.waiting=true;return this.tell()}
@@ -59,29 +59,34 @@ const LOCAL=(()=>{
    if(kind==1)this.now=table(b);
    else if(kind==2){if(this.items.length)(last().events??=[]).push(ints(0,4));else this.before.push(ints(0,4))}
    else if(kind==5)this.why=this.reasons(b);
-   else if(kind==3){const[p,who,m]=ints(0,3),options=Array.from({length:m},(_,k)=>action(this.now,p,b[12+3*k]|b[13+3*k]<<8|b[14+3*k]<<16));this.items.push({t:'move',p,state:this.now,why:this.why??null,options,asked:who==1,decision:this.answers.length});if(known(who))this.answers.push(this.forced[this.answers.length]);this.why=null;this.asked=true}
+   else if(kind==3){const[p,who,m]=ints(0,3),options=Array.from({length:m},(_,k)=>action(this.now,p,b[12+3*k]|b[13+3*k]<<8|b[14+3*k]<<16));this.items.push({t:'move',p,state:this.now,why:this.why??null,options,asked:who==1,decision:this.answers.length});if(known(who)&&!this.told())return;this.why=null;this.asked=true}
    else if(kind==6){const[p,act]=ints(0,2),x=action(this.now,p,act);if(this.asked)last().act=x;else{this.items.push({t:'move',p,state:this.now,why:this.why??null,act:x,decision:this.answers.length});this.answers.push([act])}this.why=null;this.asked=false}
    else if(kind==9)this.words=[0,96].map(o=>{let s='';for(;o<b.length&&b[o];o++)s+=String.fromCharCode(b[o]);return s});
    else if(kind==4)this.ask=[ints(0,14),shorts(56,i(8))];
-   else if(kind==7){const[h,list]=this.ask,n=h[2],who=h[12],scores=ints(0,b.length-2*h[13]>>2),idea=shorts(b.length-2*h[13],h[13]),q=this.words[0],x={t:'choice',p:h[0],state:this.now,title:q?cap(q.split('|')[0]).replace('pokemon','Pokemon'):this.words[1]&&h[1]==14?`Use ${this.words[1]}?`:TITLE[h[1]]||'Choose',options:list.map(v=>option(this.words,this.now,h,v)),least:h[3],most:h[4],scores:scores.length==n?scores:[],asked:who==1,decision:this.answers.length};
-    if(who==1)x.idea=idea;else{const got=who?this.forced[this.answers.length]:idea;this.answers.push(got);x.picks=got}this.items.push(x)}
+   else if(kind==7){const[h,list]=this.ask,n=h[2],who=h[12],scores=ints(0,b.length-2*h[13]>>2),idea=shorts(b.length-2*h[13],h[13]),q=this.words[0],x={t:'choice',p:h[0],kind:h[1],state:this.now,title:q?cap(q.split('|')[0]).replace('pokemon','Pokemon'):this.words[1]&&h[1]==14?`Use ${this.words[1]}?`:TITLE[h[1]]||'Choose',options:list.map(v=>option(this.words,this.now,h,v)),least:h[3],most:h[4],scores:scores.length==n?scores:[],asked:who==1,decision:this.answers.length};
+    if(who==1)x.idea=idea,this.items.push(x);else if(who){this.items.push(x);if(!this.told())return;x.picks=this.answers.at(-1)}else{this.answers.push(idea);x.picks=idea;this.items.push(x)}}
    else if(kind==8){this.items.push({t:'end',state:this.now,p:this.now.winner});this.done='end'}
    if(this.items.length==1&&this.before.length)this.items[0].before=this.before;this.tell()}
   reasons(b){const v=new DataView(b.buffer),i=o=>v.getInt32(o,true),now=this.now,p=now.player,who=i(0),F=S.facts,out={coach:!!who,plays:action(now,p,i(4)),rule:0,lines:[],net:+((who?this.setup.coach:this.setup.ai[p].brain)[S.judge]<0)};
    for(let n=i(12),k=0;k<n;k++){const o=16+k*S.why,[score,first,guesses,ends,steps]=[0,4,8,12,16].map(q=>i(o+q));if(!guesses)continue;
     out.lines.push({score,first,text:action(now,p,first).text,ends,stop:k==n-1,line:Array.from({length:steps},(_,j)=>{const q=o+20+S.step*j;return say(b[q],b[q+1],b[q+2],v.getUint16(q+4,true),v.getUint16(q+6,true))}),worth:Array.from({length:F+1},(_,j)=>i(o+20+S.steps*S.step+4*j))})}
    out.lines.sort((a,b)=>b.score-a.score);return out}
-  answer(k,a){const x=this.items.at(-1);if(!this.waiting||k!=this.answers.length)return false;const ok=x.t=='move'?a.length==1&&(a[0]==9||x.options.some(o=>o.act==a[0])):a.length>=x.least&&a.length<=x.most&&new Set(a).size==a.length&&a.every(v=>x.options.some(o=>o.value==v));
+  allowed(x,a){return x.t=='move'?a.length==1&&(a[0]==9||x.options.some(o=>o.act==a[0])):a.length>=x.least&&a.length<=x.most&&new Set(a).size==a.length&&a.every(v=>x.options.some(o=>o.value==v))}
+  // A decision that was known from the start. Online it may come from the other page, so it is checked
+  told(){const a=this.forced[this.answers.length];if(this.setup.people&&!this.allowed(this.items.at(-1),a)){this.done='The duel stopped: a move in it is not allowed.';this.waiting=false;this.tell();return false}this.answers.push(a);return true}
+  answer(k,a){const x=this.items.at(-1);if(!this.waiting||k!=this.answers.length)return false;const ok=this.allowed(x,a);
    if(ok){this.waiting=false;if(x.t=='choice')x.picks=a;this.answers.push(a);this.run(this.answers.slice(),true)}return ok}
  }
- const about=x=>({id:x.id,seed:x.setup.seed,decks:x.setup.decks,ais:x.setup.ai.map(a=>a.name),human:x.human,forced:x.forced.length});
+ const about=x=>({id:x.id,seed:x.setup.seed,decks:x.setup.decks,ais:x.setup.ai.map(a=>a.name),human:x.human,forced:x.forced.length,people:x.setup.people||'',names:x.setup.names,open:!!x.setup.open});
  async function start(setup,forced,human){if(duel){const busy=!duel.waiting&&duel.done!='end';duel.done='stopped';duel.tell();duel=null;if(busy)await fresh()}duel=new Duel(setup,forced,human);return about(duel)}
  const calls={
-  '/cards':()=>C,'/setup':()=>({decks:DATA.decks.map(d=>d.name),kinds:DATA.decks.map(d=>d.kind),ais:DATA.ais.map(({id,name})=>({id,name})),facts:DATA.facts,now:duel&&duel.done!='stopped'?[about(duel)]:[]}),
+  '/cards':()=>C,'/setup':()=>({decks:DATA.decks.map(d=>d.name),kinds:DATA.decks.map(d=>d.kind),ais:DATA.ais.map(({id,name})=>({id,name})),facts:DATA.facts,lists:DATA.decks.map(d=>d.cards),engine:DATA.engineId,now:duel&&duel.done!='stopped'?[about(duel)]:[]}),
   '/items':async q=>{const x=duel,a=+q.get('from');if(!x||x.id!=q.get('id'))return{gone:true};if(x.items.length<=a+1&&!x.done&&!(x.waiting&&x.items.length>a&&!q.has('seen')))await new Promise(f=>{x.wake.push(f);setTimeout(f,2000)});return{items:x.items.slice(a,a+40),more:x.items.length>a+40,waiting:x.waiting,done:x.done}},
-  '/new':d=>{const pick=i=>DATA.decks[/^\d+$/.test(i)&&+i<DATA.decks.length?+i:Math.floor(Math.random()*DATA.decks.length)],decks=d.decks.map(pick),ai=d.ais.map(x=>DATA.ais.find(a=>a.id==x)||DATA.ais[0]);return start({seed:(+d.seed>>>0)||1+Math.floor(Math.random()*4294967294),cards:decks.map(x=>x.cards),decks:decks.map(x=>x.name.toUpperCase()),ai,coach:DATA.ais[0].brain},[],[+(d.you===0),+(d.you===1)])},
+  '/new':d=>{if(d.people){const L=d.cards?d.cards.map((c,i)=>({name:d.decks[i],cards:c})):d.decks.map(i=>DATA.decks[i]),ai=DATA.ais.find(a=>a.id=='original');
+    return start({people:d.people,open:!!d.open,names:d.names,seed:(+d.seed>>>0)||1+Math.floor(Math.random()*4294967294),cards:L.map(x=>x.cards),decks:L.map(x=>x.name.toUpperCase()),ai:[ai,ai],coach:null},d.answers||[],[1,1])}
+   const pick=i=>DATA.decks[/^\d+$/.test(i)&&+i<DATA.decks.length?+i:Math.floor(Math.random()*DATA.decks.length)],decks=d.decks.map(pick),ai=d.ais.map(x=>DATA.ais.find(a=>a.id==x)||DATA.ais[0]);return start({seed:(+d.seed>>>0)||1+Math.floor(Math.random()*4294967294),cards:decks.map(x=>x.cards),decks:decks.map(x=>x.name.toUpperCase()),ai,coach:DATA.ais[0].brain},[],[+(d.you===0),+(d.you===1)])},
   '/answer':d=>({ok:!!duel&&duel.id==d.id&&duel.answer(d.decision,d.picks)}),
-  '/again':d=>start(duel.setup,duel.answers.slice(0,d.decision),[+(d.you===0),+(d.you===1)]),
+  '/again':d=>start(duel.setup,duel.answers.slice(0,d.decision),duel.setup.people?[1,1]:[+(d.you===0),+(d.you===1)]),
   '/flag':d=>{const x=duel,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({note:String(d.note||'').slice(0,2000),item:x.items[d.item],answers:x.answers,human:x.human,setup:x.setup,version:DATA.version})],{type:'application/json'}));a.download='rspk-html-battler-'+new Date().toISOString().slice(0,19).replace(/:/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);return{ok:true}}};
  const call=async(path,d)=>{ready??=begin();await ready;const u=new URL(path,'http://x');return structuredClone(await calls[u.pathname](d||u.searchParams))};
  call.card=id=>DATA.pics?`cards/${id}.${DATA.pics}`:`https://images.pokemontcg.io/${id.replace('-','/')}.png`;

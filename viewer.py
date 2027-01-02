@@ -14,7 +14,7 @@ def kinds():
     """What kind of deck each one is, from the full list in engine/all.txt"""
     known = {tuple(sorted(d["cards"])): d["source"] for d in G.read_decks(open(HERE + "/engine/all.txt", encoding="utf-8").read())}
     return ["starter" if "starters" in d["source"] else {"limitless": "limitless", "themes": "theme", "starters": "starter", "ai": "ai"}.get(known.get(tuple(sorted(d["cards"]))), "more") for d in G.decks]
-KINDS = kinds()
+KINDS = kinds(); ENGINE = G.info.get("wasm", "")[:12]           # two pages can only play online with the same engine
 NONE = 0xFFFF; FACTS = len(duels.FACTS); STEPS = 14; STEP = 8; WHY = 20 + STEPS * STEP + 4 * (FACTS + 1)
 
 def cards():
@@ -143,7 +143,7 @@ class Duel:
                 h = struct.unpack_from("<14i", b); options = list(struct.unpack_from("<%dh" % h[2], b, 56)); ask = h, options
             elif kind == 7:
                 h, options = ask; p, k, n, least, most, other = h[:6]; who = h[12]; scores = list(struct.unpack_from("<%di" % ((len(b) - 2 * h[13]) // 4), b)); idea = list(struct.unpack_from("<%dh" % h[13], b, len(b) - 2 * h[13]))
-                x = dict(t="choice", p=p, state=now, title=s.question(h), options=[s.option(now, h, v) for v in options], least=least, most=most, scores=scores if len(scores) == n else [], asked=who == 1, decision=len(s.answers))
+                x = dict(t="choice", p=p, kind=k, state=now, title=s.question(h), options=[s.option(now, h, v) for v in options], least=least, most=most, scores=scores if len(scores) == n else [], asked=who == 1, decision=len(s.answers))
                 if who:
                     if who == 1: x["idea"] = idea
                     s.add(x); got = s.reply(who)
@@ -160,7 +160,10 @@ class Duel:
         return x
     def reply(s, who):
         k = len(s.answers)
-        if who == 2: a = s.forced[k]; s.answers.append(a)
+        if who == 2:
+            a = s.forced[k]
+            if s.setup.get("people") and not s.allowed(s.items[-1], a): s.done = "The duel stopped: a move in it is not allowed."; raise EOFError        # online it comes from the other page
+            s.answers.append(a)
         else:
             if k % 16 == 15: s.save()
             with s.lock:
@@ -170,15 +173,16 @@ class Duel:
                 if s.done: raise EOFError
             a = s.answers[k]
         s.p.stdin.write(struct.pack("<%di" % (len(a) + 1), len(a), *a)); s.p.stdin.flush(); return a
+    def allowed(s, x, a): return a[0] in [o["act"] for o in x["options"]] + [9] if x["t"] == "move" and len(a) == 1 else x["t"] == "choice" and x["least"] <= len(a) <= x["most"] and len(set(a)) == len(a) and set(a) <= {o["value"] for o in x["options"]}
     def answer(s, k, a):
         with s.lock:
             if not s.waiting or k != len(s.answers): return False
-            x = s.items[-1]; ok = a[0] in [o["act"] for o in x["options"]] + [9] if x["t"] == "move" and len(a) == 1 else x["t"] == "choice" and x["least"] <= len(a) <= x["most"] and len(set(a)) == len(a) and set(a) <= {o["value"] for o in x["options"]}
+            ok = s.allowed(s.items[-1], a)
             if ok: s.answers.append(a); s.lock.notify_all()
             return bool(ok)
     def save(s):
         """A duel with a person in it is kept in runs/played, for the AI to learn from. Only the decks, the moves and the tables, and only on this PC"""
-        if not any(s.human) or len(s.answers) < 12: return
+        if not any(s.human) or s.setup.get("people") or len(s.answers) < 12: return
         try:
             with s.lock: d = json.dumps(dict(setup=s.setup, human=s.human, forced=len(s.forced), answers=s.answers, items=s.items, done=s.done))
             os.makedirs(HERE + "/runs/played", exist_ok=True); s.file = getattr(s, "file", "") or "%s/runs/played/%s.json.gz" % (HERE, time.strftime("%Y-%m-%d_%H-%M-%S"))
@@ -233,6 +237,11 @@ class Duel:
 # ---- The page's requests ----
 NOW = {}
 def new(d):
+    if d.get("people"):         # two people: here (local), or one of them in another browser (online). Then the decks come as cards
+        decks = [dict(name=str(n), cards=[int(c) for c in x]) for n, x in zip(d["decks"], d["cards"])] if d.get("cards") else [G.decks[int(i)] for i in d["decks"]]
+        if len(decks) != 2 or any(len(x["cards"]) != 60 or not all(0 <= c < len(CARDS) for c in x["cards"]) for x in decks): raise ValueError("not a deck")
+        ai = next(x for x in brains() if x["id"] == "original")
+        return start(dict(people=str(d["people"]), open=bool(d.get("open")), names=[str(n) for n in d["names"]], seed=int(d.get("seed") or 0) & 0xFFFFFFFF or random.randrange(1, 1 << 32), cards=[x["cards"] for x in decks], decks=[x["name"] for x in decks], ai=[ai, ai], coach=None), d.get("answers") or (), [1, 1])
     ais = {x["id"]: x for x in brains()}; r = random.Random(); decks = [G.decks[int(i)] if str(i).isdigit() and int(i) < len(G.decks) else r.choice(G.decks) for i in d["decks"]]
     ai = [ais.get(x, ais["champion"]) for x in d["ais"]]; you = d.get("you")
     setup = dict(seed=int(d.get("seed") or 0) & 0xFFFFFFFF or r.randrange(1, 1 << 32), cards=[x["cards"] for x in decks], decks=[x["name"] for x in decks], ai=ai, coach=next(iter(ais.values()))["brain"])
@@ -240,7 +249,7 @@ def new(d):
 def start(setup, forced, human):
     for x in list(NOW.values()): x.stop(); NOW.pop(x.id, None)
     x = Duel(setup, forced, human); NOW[x.id] = x; return about(x)
-def about(x): return dict(id=x.id, seed=x.setup["seed"], decks=x.setup["decks"], ais=[a["name"] for a in x.setup["ai"]], human=x.human, forced=len(x.forced))
+def about(x): return dict(id=x.id, seed=x.setup["seed"], decks=x.setup["decks"], ais=[a["name"] for a in x.setup["ai"]], human=x.human, forced=len(x.forced), people=x.setup.get("people", ""), names=x.setup.get("names"), open=x.setup.get("open", False))
 
 SITE = "https://images.pokemontcg.io"
 def picture(cid):
@@ -271,8 +280,9 @@ class Page(http.server.BaseHTTPRequestHandler):
         if not s.ours(): return s.send({}, code=403)
         try:
             if u.path == "/": return s.send(open(HERE + "/viewer.html", "rb").read(), "text/html; charset=utf-8")
+            if u.path == "/online.js": return s.send(open(HERE + "/web/online.js", "rb").read(), "text/javascript; charset=utf-8")
             if u.path == "/cards": return s.send(CARDS)
-            if u.path == "/setup": return s.send(dict(page=os.path.getmtime(HERE + "/viewer.html"), decks=[d["name"].title() for d in G.decks], kinds=KINDS, ais=[dict(id=x["id"], name=x["name"]) for x in brains()], facts=duels.FACTS, now=[about(x) for x in NOW.values()]))
+            if u.path == "/setup": return s.send(dict(page=os.path.getmtime(HERE + "/viewer.html"), decks=[d["name"].title() for d in G.decks], kinds=KINDS, ais=[dict(id=x["id"], name=x["name"]) for x in brains()], facts=duels.FACTS, lists=[d["cards"] for d in G.decks], engine=ENGINE, now=[about(x) for x in NOW.values()]))
             if u.path.startswith("/card/"):
                 i = PICTURES.get(u.path[6:])
                 if not i:
@@ -293,7 +303,7 @@ class Page(http.server.BaseHTTPRequestHandler):
         if not x: return s.send(dict(gone=True))
         if s.path == "/answer": return s.send(dict(ok=x.answer(d["decision"], [int(v) for v in d["picks"]])))
         if s.path == "/again":                                    # the same duel up to a decision, then with these people
-            k = max(0, min(int(d["decision"]), len(x.answers))); you = d.get("you", -1); return s.send(start(x.setup, x.answers[:k], [int(you == 0), int(you == 1)]))
+            k = max(0, min(int(d["decision"]), len(x.answers))); you = d.get("you", -1); return s.send(start(x.setup, x.answers[:k], [1, 1] if x.setup.get("people") else [int(you == 0), int(you == 1)]))
         if s.path == "/flag":
             os.makedirs(HERE + "/runs/flags", exist_ok=True); n = "%s/runs/flags/%s.json" % (HERE, time.strftime("%Y-%m-%d_%H-%M-%S"))
             i = int(d["item"]); json.dump(dict(note=str(d.get("note", ""))[:2000], item=x.items[i], answers=x.answers, human=x.human, setup=x.setup), open(n, "w")); return s.send(dict(ok=True))

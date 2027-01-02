@@ -1,6 +1,6 @@
 # RSPK HTML Battler
 
-Play Pokemon TCG duels in your browser against a strong battle AI, or watch two AIs play each other. The cards are those from Ruby & Sapphire to Power Keepers (RSPK), with the duel rules of that time and 275 ready-made decks, 25 of them built by the AI itself.
+Play Pokemon TCG duels in your browser against a strong battle AI or a friend, on one device or online, or watch two AIs play each other. The cards are those from Ruby & Sapphire to Power Keepers (RSPK), with the duel rules of that time and 275 ready-made decks, 25 of them built by the AI itself.
 
 You don't need the RSPK game or any ROM for this.
 
@@ -24,18 +24,34 @@ The page has everything in it: the cards, the decks, the duel engine as WebAssem
 2. On your turn, choose one of the listed moves. The viewer can also show what the AI would do in your place.
 3. You can go back to an earlier decision and try something else.
 
-You play against the AI on your own PC. Playing against another person isn't possible.
+## Play against a friend
 
-If the AI does something silly, write a note and press **Save this moment**. That makes a small file (a download, or in `runs/flags` with the server version), which you can pass on. Nothing is sent anywhere by itself.
+**On one device:** choose "Two players, this device". The page covers the table and asks you to pass the device each time the other player has to choose. Switch "Hide the hands" off to play with open hands.
+
+**Online:** choose "Online with a friend". One of you presses **Get a code** and sends the code, the other one types it under "Join a friend". Both pick a deck and press **Ready**.
+
+* Both of you need the same version of the battler.
+* If the connection drops, it comes back by itself. After a reload, press "Go on with the duel". Closing the tab ends the duel for you.
+* You can ask to take back a move. The other player has to allow it.
+* There is no game server. Your computers are connected directly, so your friend's computer can see your internet address (IP), as in most peer to peer games. Only finding each other goes through a free public service, [PeerJS](https://peerjs.com), and its relay helps when a network doesn't allow a direct connection.
+* If that service is down, use "Connect with two texts instead": you send each other two long texts, for example in a chat.
+* Both pages know all the cards and only hide them. Somebody who knows how can look at yours, so play with people you trust.
+
+## Notes on a move
+
+If the AI does something silly, write a note and press **Save this moment**. That makes a small file (a download, or in `runs/flags` with the server version), which you can pass on. Nothing is sent anywhere by itself. In a duel between two people this is possible when it has ended.
 
 ## If something goes wrong
 
 | What you see | What to do |
 |---|---|
 | "This browser is too old for the battle engine" | Use a new version of Chrome, Edge, Firefox or Safari |
+| "Nobody is waiting with that code" | Check the code. Your friend has to keep the page with the code open |
+| "Your networks don't allow a connection" | Try another network for one of you, such as a phone's hotspot |
+| "You have different versions" | Both download the latest release |
 | Names but no card pictures | The pictures come from images.pokemontcg.io. Check the internet connection. If the zip has a `cards` folder, extract the whole zip and keep that folder next to `Play.html` |
 
-The duel is lost when you close or reload the page. To get a newer version, download the latest release again.
+A duel against the AI or on one device is lost when you close or reload the page. To get a newer version, download the latest release again.
 
 ## The AI
 
@@ -77,7 +93,7 @@ To get a newer version, download the ZIP again. Copy your `runs` folder over if 
 
 ## For maintainers
 
-**After a new RSPK build:** `python3 engine/pack.py RSPK/build/ex`, then `python3 engine/web.py RSPK/build/ex` (needs clang, llvm and lld), then `python3 release.py`. `web/local.js` does in the page what `viewer.py` does on a PC, so a change in one usually belongs in the other too.
+**After a new RSPK build:** `python3 engine/pack.py RSPK/build/ex`, then `python3 engine/web.py RSPK/build/ex` (needs clang, llvm and lld), then `python3 release.py`. `web/local.js` does in the page what `viewer.py` does on a PC, so a change in one usually belongs in the other too. `web/online.js` is the online play: both pages play the same duel from the same start number and only send each other their decisions. To use your own [PeerServer](https://github.com/peers/peerjs-server) for the codes, change `SERVICE` at its top.
 
 | File or folder | What it is |
 |---|---|

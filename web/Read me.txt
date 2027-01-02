@@ -1,6 +1,6 @@
 RSPK HTML Battler
 
-Play Pokemon TCG duels against a battle AI, with the cards from Ruby & Sapphire to Power Keepers.
+Play Pokemon TCG duels against a battle AI or a friend, with the cards from Ruby & Sapphire to Power Keepers.
 
 HOW TO START
 1. Extract the whole zip first (Windows: right-click it, "Extract All").
@@ -14,11 +14,17 @@ Pick your deck, the rival's deck and an AI. "Decks in use" switches kinds of dec
 On your turn, click a card with a blue edge or one of the moves on the right. You can take a move back at any time.
 "Show the champion's advice" shows what the AI would do in your place.
 The AI may think for a few seconds on its turn.
-The duel is lost when you close or reload the page.
+A duel against the AI or on one device is lost when you close or reload the page.
+
+PLAY WITH A FRIEND
+On one device: pick "Two players, this device". The page tells you when to pass the device.
+Online: pick "Online with a friend". One gets a code and sends it, the other types it in. Then both pick a deck and press Ready.
+Both need the same version of this page. You are connected directly, so your friend's computer can see your internet address (IP).
+Both pages know all the cards and only hide them, so play with people you trust.
 
 SOMETHING WRONG?
 Write what happened in the box on the right and press "Save this moment". Your browser downloads a small file.
-Send that file to whoever gave you this. The page itself sends nothing.
+Send that file to whoever gave you this. The page sends nothing by itself, except your moves to your friend when you play online.
 
 LICENCE
 Free to use, change and share under the MIT licence (License.txt), except for the parts that belong to others (Notice.txt).
